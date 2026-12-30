@@ -100,6 +100,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
@@ -252,6 +254,35 @@
         
         
         <div data-ice="description"><p>Runs once a frame, checks for collisions between objects and handles them accordingly.</p>
+</div>
+      </div>
+    </td>
+    <td>
+      
+      
+    </td>
+  </tr>
+<tr data-ice="target">
+    <td>
+      <span class="access" data-ice="access">public</span>
+      
+      
+      
+      <span class="override" data-ice="override"></span>
+    </td>
+    <td>
+      <div>
+        <p>
+          
+          
+          
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span><span class="code" data-ice="signature">(damagedBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object">Object</a></span>, lastHitBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a></span><{player: <span=""><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a>, increment: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span>, kill: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span>}&gt;</{player:></span>
+        </p>
+      </div>
+      <div>
+        
+        
+        <div data-ice="description"><p>Computes the score awards for everyone who damaged a player before their death.</p>
 </div>
       </div>
     </td>
@@ -626,6 +657,35 @@
         
         
         <div data-ice="description"><p>Removes the given cookie.</p>
+</div>
+      </div>
+    </td>
+    <td>
+      
+      
+    </td>
+  </tr>
+<tr data-ice="target">
+    <td>
+      <span class="access" data-ice="access">public</span>
+      
+      
+      
+      <span class="override" data-ice="override"></span>
+    </td>
+    <td>
+      <div>
+        <p>
+          
+          
+          
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span><span class="code" data-ice="signature">(damagedBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object">Object</a></span>, lastHitBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span> | <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/null">null</a></span></span>
+        </p>
+      </div>
+      <div>
+        
+        
+        <div data-ice="description"><p>Finds the player who dealt the most damage to a victim.</p>
 </div>
       </div>
     </td>
@@ -1801,13 +1861,13 @@
           
           
           
-          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-updateScores">updateScores</a></span></span><span class="code" data-ice="signature">(teamSlot: <span>*</span>, increment: <span>*</span>)</span>
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-updateScores">updateScores</a></span></span><span class="code" data-ice="signature">(teamSlot: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span>, increment: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span>, playerId: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
         </p>
       </div>
       <div>
         
         
-        <div data-ice="description"><p>Updates the team scoreboard on screen.</p>
+        <div data-ice="description"><p>Updates the team scoreboard and the local player&apos;s individual score on screen.</p>
 </div>
       </div>
     </td>
@@ -2186,6 +2246,89 @@ Run using</p>
   
 </div>
 <div class="detail" data-ice="detail">
+  <h3 data-ice="anchor" id="static-function-computeKillAwards">
+    <span class="access" data-ice="access">public</span>
+    
+    
+    
+    
+    
+    <span class="code" data-ice="name">computeKillAwards</span><span class="code" data-ice="signature">(damagedBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object">Object</a></span>, lastHitBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a></span><{player: <span=""><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a>, increment: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span>, kill: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span>}&gt;</{player:></span>
+    <span class="right-info">
+      
+      
+      <span data-ice="source"><span><a href="file/src/server/utils/score.js.html#lineNumber38">source</a></span></span>
+    </span>
+  </h3>
+
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {computeKillAwards} from &apos;<span><a href="file/src/server/utils/score.js.html#lineNumber38">atomblast.io/src/server/utils/score.js</a></span>&apos;</code></pre></div>
+  
+  
+  <div data-ice="description"><p>Computes the score awards for everyone who damaged a player before their death.
+Every contributor receives GLOBAL.ASSIST_SCORE; the top damage dealer receives
+enough extra points to bring their total up to GLOBAL.KILL_SCORE.</p>
+</div>
+
+  
+
+  <div data-ice="properties"><div data-ice="properties">
+  <h4 data-ice="title">Params:</h4>
+  <table class="params">
+    <thead>
+    <tr><td>Name</td><td>Type</td><td>Attribute</td><td>Description</td></tr>
+    </thead>
+    <tbody>
+    
+    <tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">damagedBy</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object">Object</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>Map of playerId -&gt; damage dealt.</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">lastHitBy</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>Socket ID of the player who landed the killing blow.</p>
+</td>
+    </tr>
+</tbody>
+  </table>
+</div>
+</div>
+
+  <div class="return-params" data-ice="returnParams">
+    <h4>Return:</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td class="return-type code" data-ice="returnType"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a></span><{player: <span=""><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a>, increment: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span>, kill: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span>}&gt;</{player:></td>
+          <td class="return-desc" data-ice="returnDescription"><p>Awards to distribute.</p>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    <div data-ice="returnProperties">
+</div>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+</div>
+<div class="detail" data-ice="detail">
   <h3 data-ice="anchor" id="static-function-createCompound">
     <span class="access" data-ice="access">public</span>
     
@@ -2197,11 +2340,11 @@ Run using</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber24">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber23">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber24">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber23">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Checks if a compound can be created, deducts craft material, and returns the new compound.
@@ -2626,7 +2769,7 @@ Does NOT add the new compound to the objects array.</p>
       <td data-ice="appendix"></td>
       <td data-ice="description"><p>This socket.
 Must include the player id and amount to damage.
-Amount may be negative (for health boost).</p>
+Amount must be positive (health boosts are applied directly in compound.js).</p>
 </td>
     </tr>
 </tbody>
@@ -2663,11 +2806,11 @@ Amount may be negative (for health boost).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber222">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber175">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {damageTile} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber222">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {damageTile} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber175">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -2928,11 +3071,11 @@ Amount may be negative (for health boost).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber543">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber553">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {displayWinner} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber543">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {displayWinner} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber553">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Displays the winner panel after a game has concluded.</p>
@@ -3099,6 +3242,88 @@ Amount may be negative (for health boost).</p>
 </div>
 
   
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+</div>
+<div class="detail" data-ice="detail">
+  <h3 data-ice="anchor" id="static-function-findTopDamager">
+    <span class="access" data-ice="access">public</span>
+    
+    
+    
+    
+    
+    <span class="code" data-ice="name">findTopDamager</span><span class="code" data-ice="signature">(damagedBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object">Object</a></span>, lastHitBy: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span> | <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/null">null</a></span></span>
+    <span class="right-info">
+      
+      
+      <span data-ice="source"><span><a href="file/src/server/utils/score.js.html#lineNumber14">source</a></span></span>
+    </span>
+  </h3>
+
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {findTopDamager} from &apos;<span><a href="file/src/server/utils/score.js.html#lineNumber14">atomblast.io/src/server/utils/score.js</a></span>&apos;</code></pre></div>
+  
+  
+  <div data-ice="description"><p>Finds the player who dealt the most damage to a victim.
+On a tie, the player who landed the final hit wins.</p>
+</div>
+
+  
+
+  <div data-ice="properties"><div data-ice="properties">
+  <h4 data-ice="title">Params:</h4>
+  <table class="params">
+    <thead>
+    <tr><td>Name</td><td>Type</td><td>Attribute</td><td>Description</td></tr>
+    </thead>
+    <tbody>
+    
+    <tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">damagedBy</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object">Object</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>Map of playerId -&gt; damage dealt.</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">lastHitBy</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>Socket ID of the player who landed the killing blow.</p>
+</td>
+    </tr>
+</tbody>
+  </table>
+</div>
+</div>
+
+  <div class="return-params" data-ice="returnParams">
+    <h4>Return:</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td class="return-type code" data-ice="returnType"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span> | <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/null">null</a></span></td>
+          <td class="return-desc" data-ice="returnDescription"><p>ID of the top damage dealer, or null if there was none.</p>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    <div data-ice="returnProperties">
+</div>
+  </div>
 
   
 
@@ -3550,11 +3775,11 @@ Adopted from <a href="https://stackoverflow.com/questions/6491463/accessing-nest
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber343">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber344">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber343">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber344">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -4178,11 +4403,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber123">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber124">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initRoom} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber123">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initRoom} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber124">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Run when the first person joins a new room that has not been initialized yet.</p>
@@ -4490,11 +4715,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber361">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber362">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseDownHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber361">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseDownHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber362">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Called on mouse down from app.js</p>
@@ -4551,11 +4776,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber351">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber352">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseUpHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber351">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseUpHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber352">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Called on mouse up from app.js</p>
@@ -4612,11 +4837,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber384">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber385">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {movePlayer} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber384">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {movePlayer} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber385">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Moves the player by changing its velocity.</p>
@@ -5069,11 +5294,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber336">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber337">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {setIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber336">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {setIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber337">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Sets the value of inGame</p>
@@ -5507,11 +5732,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber275">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber228">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {splash} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber275">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {splash} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber228">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>TODO</p>
@@ -5619,11 +5844,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber82">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber79">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {tickCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber82">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {tickCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber79">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Checks compound behavior based on compound type. Runs once a frame.</p>
@@ -5816,11 +6041,11 @@ Only updates the entry for the particular ID given.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber509">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber519">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateLobby} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber509">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateLobby} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber519">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Run on new player join to sync lobby information</p>
@@ -5873,18 +6098,18 @@ Only updates the entry for the particular ID given.</p>
     
     
     
-    <span class="code" data-ice="name">updateScores</span><span class="code" data-ice="signature">(teamSlot: <span>*</span>, increment: <span>*</span>)</span>
+    <span class="code" data-ice="name">updateScores</span><span class="code" data-ice="signature">(teamSlot: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span>, increment: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span>, playerId: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber501">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber504">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateScores} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber501">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateScores} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber504">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
-  <div data-ice="description"><p>Updates the team scoreboard on screen.</p>
+  <div data-ice="description"><p>Updates the team scoreboard and the local player&apos;s individual score on screen.</p>
 </div>
 
   
@@ -5899,15 +6124,24 @@ Only updates the entry for the particular ID given.</p>
     
     <tr data-ice="property" data-depth="0">
       <td data-ice="name" class="code" data-depth="0">teamSlot</td>
-      <td data-ice="type" class="code"><span>*</span></td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span></td>
       <td data-ice="appendix"></td>
-      <td data-ice="description"></td>
+      <td data-ice="description"><p>Index of the scoring player&apos;s team.</p>
+</td>
     </tr>
 <tr data-ice="property" data-depth="0">
       <td data-ice="name" class="code" data-depth="0">increment</td>
-      <td data-ice="type" class="code"><span>*</span></td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">number</a></span></td>
       <td data-ice="appendix"></td>
-      <td data-ice="description"></td>
+      <td data-ice="description"><p>Points awarded.</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">playerId</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>Socket ID of the scoring player.</p>
+</td>
     </tr>
 </tbody>
   </table>

@@ -1,7 +1,7 @@
 {
-  "coverage": "49.46%",
-  "expectCount": 188,
-  "actualCount": 93,
+  "coverage": "49.73%",
+  "expectCount": 191,
+  "actualCount": 95,
   "files": {
     "src/client/js/app.js": {
       "expectCount": 23,
@@ -124,7 +124,7 @@
       ]
     },
     "src/client/js/obj/player.js": {
-      "expectCount": 24,
+      "expectCount": 25,
       "actualCount": 4,
       "undocumentLines": [
         7,
@@ -142,11 +142,12 @@
         49,
         50,
         51,
-        53,
+        52,
         54,
         55,
-        144,
-        156
+        56,
+        145,
+        157
       ]
     },
     "src/client/js/obj/tiles.js": {
@@ -173,7 +174,7 @@
       "undocumentLines": [
         19,
         34,
-        412
+        413
       ]
     },
     "src/server/server.js": {
@@ -227,8 +228,13 @@
       "expectCount": 3,
       "actualCount": 2,
       "undocumentLines": [
-        222
+        175
       ]
+    },
+    "src/server/utils/score.js": {
+      "expectCount": 2,
+      "actualCount": 2,
+      "undocumentLines": []
     },
     "src/server/utils/serverinit.js": {
       "expectCount": 3,

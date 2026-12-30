@@ -102,6 +102,12 @@ window.esdocSearchIndex = [
     "function"
   ],
   [
+    "atomblast.io/src/server/utils/score.js~computekillawards",
+    "function/index.html#static-function-computeKillAwards",
+    "<span>computeKillAwards</span> <span class=\"search-result-import-path\">atomblast.io/src/server/utils/score.js</span>",
+    "function"
+  ],
+  [
     "atomblast.io/src/client/js/app.js~cookieinputs",
     "variable/index.html#static-variable-cookieInputs",
     "<span>cookieInputs</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/app.js</span>",
@@ -183,6 +189,12 @@ window.esdocSearchIndex = [
     "atomblast.io/src/client/js/lib/cookies.js~erasecookie",
     "function/index.html#static-function-eraseCookie",
     "<span>eraseCookie</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/lib/cookies.js</span>",
+    "function"
+  ],
+  [
+    "atomblast.io/src/server/utils/score.js~findtopdamager",
+    "function/index.html#static-function-findTopDamager",
+    "<span>findTopDamager</span> <span class=\"search-result-import-path\">atomblast.io/src/server/utils/score.js</span>",
     "function"
   ],
   [
@@ -1236,6 +1248,12 @@ window.esdocSearchIndex = [
     "member"
   ],
   [
+    "src/client/js/obj/player.js~player#score",
+    "class/src/client/js/obj/player.js~Player.html#instance-member-score",
+    "src/client/js/obj/player.js~Player#score",
+    "member"
+  ],
+  [
     "src/client/js/obj/player.js~player#setup",
     "class/src/client/js/obj/player.js~Player.html#instance-method-setup",
     "src/client/js/obj/player.js~Player#setup",
@@ -1371,6 +1389,12 @@ window.esdocSearchIndex = [
     "src/server/utils/ondamage.js",
     "file/src/server/utils/ondamage.js.html",
     "src/server/utils/ondamage.js",
+    "file"
+  ],
+  [
+    "src/server/utils/score.js",
+    "file/src/server/utils/score.js.html",
+    "src/server/utils/score.js",
     "file"
   ],
   [

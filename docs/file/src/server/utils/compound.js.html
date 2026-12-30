@@ -100,6 +100,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
@@ -118,8 +120,7 @@
  */
 import { GLOBAL, getCurrTile, generateID } from &apos;../../client/js/global&apos;
 import { canCraft } from &apos;./atoms&apos;
-import { incrementField, setField, deleteObject } from &apos;../server&apos;
-import { damage } from &apos;./ondamage&apos;
+import { getField, incrementField, setField, deleteObject } from &apos;../server&apos;
 import { addExperience } from &apos;./experience&apos;
 
 /**
@@ -159,11 +160,9 @@ export function createCompound (data, room, thisPlayer, socket) {
 		incrementField(data.blueprint.params.speedFactor * (1 / thisPlayer.speedMult), [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;speedMult&apos;])
 	}
 	else if (data.blueprint.type === &apos;health&apos;) {
-		damage({
-			damage: -data.blueprint.params.healthModifier,
-			sender: thisPlayer.id
-		}, room, socket)
-		if (thisPlayer.health &gt; GLOBAL.MAX_HEALTH) {
+		incrementField(data.blueprint.params.healthModifier, [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;health&apos;])
+		let newHealth = getField([&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;health&apos;])
+		if (newHealth &gt; GLOBAL.MAX_HEALTH) {
 			setField(GLOBAL.MAX_HEALTH, [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;health&apos;])
 		}
 	}

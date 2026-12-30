@@ -100,6 +100,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
@@ -120,7 +122,7 @@
 import { GLOBAL } from &apos;./global.js&apos;
 import * as cookies from &apos;./lib/cookies.js&apos;
 import { BLUEPRINTS, TOOLTIPS } from &apos;./obj/blueprints.js&apos;
-import { beginConnection, disconnect, teamColors } from &apos;./socket.js&apos;
+import { beginConnection, disconnect, teamColors, socket } from &apos;./socket.js&apos;
 import { player, setIngame, startGame, mouseUpHandler, mouseDownHandler } from &apos;./pixigame.js&apos;
 import swal from &apos;sweetalert&apos;
 import VirtualJoystick from &apos;./lib/mobilejoystick.js&apos;
@@ -610,10 +612,20 @@ export function updateCompoundButtons(selectedSlot) {
 }
 
 /**
- * Updates the team scoreboard on screen.
+ * Updates the team scoreboard and the local player&apos;s individual score on screen.
+ * @param {number} teamSlot Index of the scoring player&apos;s team.
+ * @param {number} increment Points awarded.
+ * @param {string} playerId Socket ID of the scoring player.
  */
-export function updateScores(teamSlot, increment) {
-	document.getElementById(&apos;team-score-&apos; + teamSlot).innerHTML = parseInt(document.getElementById(&apos;team-score-&apos; + teamSlot).innerHTML) + increment
+export function updateScores(teamSlot, increment, playerId) {
+	if (teamSlot !== undefined &amp;&amp; teamSlot &gt;= 0) {
+		let teamScore = document.getElementById(&apos;team-score-&apos; + teamSlot)
+		teamScore.innerHTML = parseInt(teamScore.innerHTML, 10) + increment
+	}
+	if (playerId === socket.id) {
+		let playerScore = document.getElementById(&apos;player-score-value&apos;)
+		playerScore.innerHTML = parseInt(playerScore.innerHTML, 10) + increment
+	}
 }
 
 /**

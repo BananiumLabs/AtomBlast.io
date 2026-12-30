@@ -100,6 +100,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
@@ -210,7 +212,8 @@ export function roomMatchmaker (socket, room, team) {
 		setField({
 			room: room,
 			players: [],
-			joinable: true
+			joinable: true,
+			score: 0
 		}, [&apos;teams&apos;, team])
 
 		validJoin = true
@@ -229,7 +232,7 @@ export function roomMatchmaker (socket, room, team) {
 		// Instantiate team in the room if it has not been done already
 		if (getField([&apos;teams&apos;, team, &apos;players&apos;]).length === 1) {
 			// Equivalent to teams[socket.handshake.query.team].players.push(socket.id);
-			getField([&apos;rooms&apos;, room, &apos;teams&apos;]).push({ name: team, players: [socket.id] })
+			getField([&apos;rooms&apos;, room, &apos;teams&apos;]).push({ name: team, players: [socket.id], score: 0 })
 		}
 
 		// console.log(getField([&apos;rooms&apos;, room, &apos;teams&apos;]))

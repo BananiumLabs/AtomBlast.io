@@ -100,6 +100,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
@@ -112,8 +114,42 @@
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/client/js/app.test.js</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">test(&apos;Placeholder test&apos;, () =&gt; {
-	expect()
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { GLOBAL } from &apos;./global&apos;
+import { computeKillAwards, findTopDamager } from &apos;../../server/utils/score&apos;
+
+test(&apos;no damage contributors produces no awards&apos;, () =&gt; {
+	expect(findTopDamager({}, &apos;a&apos;)).toBeNull()
+	expect(computeKillAwards({}, &apos;a&apos;)).toEqual([])
+})
+
+test(&apos;sole attacker receives the kill award&apos;, () =&gt; {
+	expect(findTopDamager({ a: 40 }, &apos;a&apos;)).toBe(&apos;a&apos;)
+	expect(computeKillAwards({ a: 40 }, &apos;a&apos;)).toEqual([
+		{ player: &apos;a&apos;, increment: GLOBAL.KILL_SCORE, kill: true }
+	])
+})
+
+test(&apos;top damage dealer gets kill score and other contributors get assist score&apos;, () =&gt; {
+	let awards = computeKillAwards({ a: 20, b: 60, c: 30 }, &apos;b&apos;)
+	expect(awards).toEqual([
+		{ player: &apos;a&apos;, increment: GLOBAL.ASSIST_SCORE, kill: false },
+		{ player: &apos;b&apos;, increment: GLOBAL.KILL_SCORE, kill: true },
+		{ player: &apos;c&apos;, increment: GLOBAL.ASSIST_SCORE, kill: false }
+	])
+	expect(findTopDamager({ a: 20, b: 60, c: 30 }, &apos;b&apos;)).toBe(&apos;b&apos;)
+})
+
+test(&apos;ties are broken in favor of the final hitter&apos;, () =&gt; {
+	expect(findTopDamager({ a: 50, b: 50 }, &apos;b&apos;)).toBe(&apos;b&apos;)
+	expect(findTopDamager({ b: 50, a: 50 }, &apos;b&apos;)).toBe(&apos;b&apos;)
+	expect(findTopDamager({ a: 50, b: 50 }, &apos;unknown&apos;)).toBe(&apos;a&apos;)
+})
+
+test(&apos;non-positive damage entries are ignored&apos;, () =&gt; {
+	expect(findTopDamager({ a: 0, b: -5 }, &apos;a&apos;)).toBeNull()
+	expect(computeKillAwards({ a: 0, b: -5, c: 10 }, &apos;c&apos;)).toEqual([
+		{ player: &apos;c&apos;, increment: GLOBAL.KILL_SCORE, kill: true }
+	])
 })
 </code></pre>
 
