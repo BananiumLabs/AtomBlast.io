@@ -96,7 +96,8 @@ export function roomMatchmaker (socket, room, team) {
 		setField({
 			room: room,
 			players: [],
-			joinable: true
+			joinable: true,
+			score: 0
 		}, ['teams', team])
 
 		validJoin = true
@@ -115,7 +116,7 @@ export function roomMatchmaker (socket, room, team) {
 		// Instantiate team in the room if it has not been done already
 		if (getField(['teams', team, 'players']).length === 1) {
 			// Equivalent to teams[socket.handshake.query.team].players.push(socket.id);
-			getField(['rooms', room, 'teams']).push({ name: team, players: [socket.id] })
+			getField(['rooms', room, 'teams']).push({ name: team, players: [socket.id], score: 0 })
 		}
 
 		// console.log(getField(['rooms', room, 'teams']))

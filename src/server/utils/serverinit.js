@@ -109,6 +109,7 @@ export function initPlayer(socket, room, team) {
 		vx: 0,
 		vy: 0,
 		experience: 0,
+		score: 0,
 		damagedBy: {},
 		shield: 0,
 		isSpectating: false

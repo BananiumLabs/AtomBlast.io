@@ -80,6 +80,11 @@
       ]
     ]
   },
+  "babel": {
+    "presets": [
+      "es2015"
+    ]
+  },
   "husky": {
     "hooks": {
       "pre-commit": "npm run -s lint && printf \"Generating Documentation...\" && npm run docs && printf \"===Documentation Generation Ended===\" ",

@@ -30,7 +30,7 @@ app.use(express.static(`${__dirname}/../client`))
 //             players: ['id1', 'id2'...],
 //			   dead: false
 //         ],
-//         players: { id, name, room, team, health, posX, posY, vx, vy, dead, experience, damagedBy, stronghold, defense, spectating },
+//         players: { id, name, room, team, health, posX, posY, vx, vy, dead, experience, score, damagedBy, stronghold, shield, spectating },
 //         atoms: { typeID, id, posX, posY, vx, vy, team },
 //         compounds: {	id, posX, posY, vx, vy, blueprint, sendingTeam, sender },
 //		   tiles: { id, type, globalX, globalY, captured, owner, health }

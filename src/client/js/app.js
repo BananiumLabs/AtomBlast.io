@@ -6,7 +6,7 @@
 import { GLOBAL } from './global.js'
 import * as cookies from './lib/cookies.js'
 import { BLUEPRINTS, TOOLTIPS } from './obj/blueprints.js'
-import { beginConnection, disconnect, teamColors } from './socket.js'
+import { beginConnection, disconnect, teamColors, socket } from './socket.js'
 import { player, setIngame, startGame, mouseUpHandler, mouseDownHandler } from './pixigame.js'
 import swal from 'sweetalert'
 import VirtualJoystick from './lib/mobilejoystick.js'
@@ -496,10 +496,20 @@ export function updateCompoundButtons(selectedSlot) {
 }
 
 /**
- * Updates the team scoreboard on screen.
+ * Updates the team scoreboard and the local player's individual score on screen.
+ * @param {number} teamSlot Index of the scoring player's team.
+ * @param {number} increment Points awarded.
+ * @param {string} playerId Socket ID of the scoring player.
  */
-export function updateScores(teamSlot, increment) {
-	document.getElementById('team-score-' + teamSlot).innerHTML = parseInt(document.getElementById('team-score-' + teamSlot).innerHTML) + increment
+export function updateScores(teamSlot, increment, playerId) {
+	if (teamSlot !== undefined && teamSlot >= 0) {
+		let teamScore = document.getElementById('team-score-' + teamSlot)
+		teamScore.innerHTML = parseInt(teamScore.innerHTML, 10) + increment
+	}
+	if (playerId === socket.id) {
+		let playerScore = document.getElementById('player-score-value')
+		playerScore.innerHTML = parseInt(playerScore.innerHTML, 10) + increment
+	}
 }
 
 /**

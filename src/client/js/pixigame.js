@@ -326,6 +326,7 @@ export function startGame (emit, teams) {
 		}
 		document.getElementById('score').style.fontSize = '3vw'
 		document.getElementById('score').innerHTML += '-'
+		document.getElementById('player-score-value').innerHTML = '0'
 	}
 }
 

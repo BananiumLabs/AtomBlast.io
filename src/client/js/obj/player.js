@@ -45,6 +45,7 @@ export class Player extends GameObject {
 		this.health = health // Set the health of the player
 		this.isMoving = false
 		this.experience = experience // Sets the experience of the player(Passed in)
+		this.score = 0
 		this.speedMult = 1 // Speed multiplier. Increased/decreased by different compounds
 		this.shield = 0
 		this.stronghold = 'none'

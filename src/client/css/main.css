@@ -387,7 +387,7 @@ select:focus {
 
 #atom-count-wrapper {
     position: absolute;
-    top: 2rem;
+    top: 6rem;
     right: 2rem;
     max-width: 30vw;
 }
@@ -401,6 +401,13 @@ select:focus {
     top: 2rem;
     left: 50%;
     transform: translateX(-50%);
+}
+
+#player-score {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 3vw;
 }
 
 #timer {

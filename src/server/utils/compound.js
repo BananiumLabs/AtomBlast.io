@@ -4,8 +4,7 @@
  */
 import { GLOBAL, getCurrTile, generateID } from '../../client/js/global'
 import { canCraft } from './atoms'
-import { incrementField, setField, deleteObject } from '../server'
-import { damage } from './ondamage'
+import { getField, incrementField, setField, deleteObject } from '../server'
 import { addExperience } from './experience'
 
 /**
@@ -45,11 +44,9 @@ export function createCompound (data, room, thisPlayer, socket) {
 		incrementField(data.blueprint.params.speedFactor * (1 / thisPlayer.speedMult), ['rooms', room, 'players', thisPlayer.id, 'speedMult'])
 	}
 	else if (data.blueprint.type === 'health') {
-		damage({
-			damage: -data.blueprint.params.healthModifier,
-			sender: thisPlayer.id
-		}, room, socket)
-		if (thisPlayer.health > GLOBAL.MAX_HEALTH) {
+		incrementField(data.blueprint.params.healthModifier, ['rooms', room, 'players', thisPlayer.id, 'health'])
+		let newHealth = getField(['rooms', room, 'players', thisPlayer.id, 'health'])
+		if (newHealth > GLOBAL.MAX_HEALTH) {
 			setField(GLOBAL.MAX_HEALTH, ['rooms', room, 'players', thisPlayer.id, 'health'])
 		}
 	}

@@ -1,8 +1,8 @@
 import { GLOBAL } from '../../client/js/global'
 import { getField, setField, incrementField } from '../server'
 import { getTeamNumber, smartEmit } from './serverutils'
-import { tmpdir } from 'os'
 import { spawnAtom } from './atoms'
+import { computeKillAwards, findTopDamager } from './score'
 
 /**
  * ondamage.js
@@ -21,37 +21,34 @@ import { spawnAtom } from './atoms'
  * @param {string} room This room.
  * @param {*} socket This socket.
  * Must include the player id and amount to damage.
- * Amount may be negative (for health boost).
+ * Amount must be positive (health boosts are applied directly in compound.js).
  */
 export function damage (data, room, socket) {
 	let thisRoom = getField(['rooms', room])
 	let thisPlayer = thisRoom.players[data.player]
 
-	if (thisPlayer !== undefined) {
-		// thisPlayer.health -= data.damage;
-		if (data.damage > thisPlayer.shield) {
-			setField(thisPlayer.health - data.damage + thisPlayer.shield, ['rooms', room, 'players', data.player, 'health'])
+	if (thisPlayer !== undefined && !thisPlayer.dead && !thisPlayer.spectating && data.damage > 0) {
+		let effectiveDamage = Math.max(0, data.damage - (thisPlayer.shield || 0))
+
+		if (effectiveDamage > 0) {
+			setField(Math.max(0, thisPlayer.health - effectiveDamage), ['rooms', room, 'players', data.player, 'health'])
+
 			// Send damage indicator data
 			smartEmit(socket, room, 'serverSendDamageIndicator', {
-				damage: data.damage - thisPlayer.shield,
+				damage: effectiveDamage,
 				posX: thisPlayer.posX,
 				posY: thisPlayer.posY
 			})
-		}
-		else {
-			smartEmit(socket, room, 'serverSendDamageIndicator', {
-				damage: data.damage - thisPlayer.shield,
-				posX: thisPlayer.posX,
-				posY: thisPlayer.posY
-			})
-		}
 
-		// Add damage to database
-		if (thisPlayer.damagedBy[data.sentBy] === undefined) {
-			setField(0, ['rooms', room, 'players', data.player, 'damagedBy', data.sentBy])
+			// Track damage dealt by enemy players for kill and assist scoring
+			if (data.sentBy !== undefined && data.sentBy !== data.player) {
+				let attacker = thisRoom.players[data.sentBy]
+				if (attacker !== undefined && attacker.team !== thisPlayer.team) {
+					let dealt = thisPlayer.damagedBy[data.sentBy] || 0
+					setField(dealt + effectiveDamage, ['rooms', room, 'players', data.player, 'damagedBy', data.sentBy])
+				}
+			}
 		}
-		// thisPlayer.damagedBy[data.sentBy] += data.damage;
-		setField(thisPlayer.damagedBy[data.sentBy] + data.damage, ['rooms', room, 'players', data.player, 'damagedBy', data.sentBy])
 
 		// Check if the player has died.
 		if (thisPlayer.health <= 0) {
@@ -81,10 +78,33 @@ export function damage (data, room, socket) {
 
 			smartEmit(socket, room, 'serverSendPlayerDeath', { posX: pl.posX, posY: pl.posY, vx: pl.vx, vy: pl.vy }, data.player)
 
-			// Announce death. TODO make some cool messages
+			// Award kill and assist points based on damage dealt, then reset attribution
+			let killerID = findTopDamager(thisPlayer.damagedBy, data.sentBy)
+			let killer = (killerID !== null) ? thisRoom.players[killerID] : null
+			for (let award of computeKillAwards(thisPlayer.damagedBy, data.sentBy)) {
+				let scorer = thisRoom.players[award.player]
+				if (scorer === undefined) {
+					continue
+				}
+				let teamSlot = getTeamNumber(room, scorer.team)
+
+				incrementField(award.increment, ['rooms', room, 'players', award.player, 'score'])
+				if (teamSlot >= 0) {
+					incrementField(award.increment, ['rooms', room, 'teams', teamSlot, 'score'])
+				}
+				smartEmit(socket, room, 'serverSendScoreUpdate', {
+					player: award.player,
+					teamSlot: teamSlot,
+					increment: award.increment,
+					kill: award.kill
+				})
+			}
+			setField({}, ['rooms', room, 'players', data.player, 'damagedBy'])
+
+			// Announce death, crediting the player who dealt the most damage
 			smartEmit(socket, room, 'serverAnnouncement', {
-				message: pl.name + ' was obliterated by ' + getField(['rooms', room, 'players', data.sentBy, 'name']),
-				sendingTeam: pl.team
+				message: (killer !== undefined && killer !== null) ? pl.name + ' was obliterated by ' + killer.name : pl.name + ' was obliterated',
+				sendingTeam: (killer !== undefined && killer !== null) ? killer.team : pl.team
 			})
 
 			// Check if the nucleus has died
@@ -145,73 +165,6 @@ export function damage (data, room, socket) {
 					}
 				}
 			}
-			// // Award points (TODO)_
-			// if (data.id !== undefined) {
-			// 	// Read damagedBy to award points, clear in the process
-			// 	let max = null
-			// 	let dataToSend
-			// 	for (let pl in thisPlayer.damagedBy) {
-			// 		dataToSend = {
-			// 			player: pl,
-			// 			teamSlot: getTeamNumber(room, thisRoom.compounds[data.id].sendingTeam),
-			// 			increment: GLOBAL.ASSIST_SCORE,
-			// 			kill: false
-			// 		}
-
-			// 		// Add to team score, checking if team score is initialized
-			// 		setField((thisRoom.teams[dataToSend.teamSlot].score === undefined) ? dataToSend.increment : thisRoom.teams[dataToSend.teamSlot].score + dataToSend.increment, ['rooms', room, 'teams', dataToSend.teamSlot, 'score'])
-
-			// 		socket.to(room).broadcast.emit('serverSendScoreUpdate', dataToSend)
-			// 		socket.emit('serverSendScoreUpdate', dataToSend)
-			// 		if (max === null || thisPlayer.damagedBy[pl] > thisPlayer.damagedBy[max]) {
-			// 			max = pl
-			// 		}
-			// 	}
-
-			// 	// Add to score of person who dealt the most damage
-			// 	dataToSend.player = max
-			// 	dataToSend.increment = GLOBAL.KILL_SCORE - GLOBAL.ASSIST_SCORE
-			// 	dataToSend.kill = true
-			// 	socket.to(room).broadcast.emit('serverSendScoreUpdate', dataToSend)
-			// 	socket.emit('serverSendScoreUpdate', dataToSend)
-
-			// 	// Add to team score
-			// 	incrementField(dataToSend.increment, ['rooms', room, 'teams', dataToSend.teamSlot, 'score'])
-
-			// 	// Clear damagedBy values
-			// 	for (let pl in thisPlayer.damagedBy) {
-			// 		setField(0, ['rooms', room, 'players', data.player, 'damagedBy', pl])
-			// 	}
-
-			// 	// Check if a team won
-			// 	let highScores = [] // Possible winning teams
-			// 	let maxScore = 0
-			// 	for (let tm of thisRoom.teams) {
-			// 		if (tm.score >= GLOBAL.WINNING_SCORE) {
-			// 			highScores.push(tm)
-			// 			if (maxScore < tm.score) {
-			// 				maxScore = tm.score
-			// 			}
-			// 		}
-			// 	}
-			// 	for (let winningTm of highScores) {
-			// 		if (winningTm.score === maxScore) {
-			// 			let dataToSend = {
-			// 				winner: winningTm
-			// 				// teamScore: thisRoom.teams[dataToSend.teamSlot].score
-			// 				// other data here TODO post ranking
-			// 			}
-			// 			socket.to(room).broadcast.emit('serverSendWinner', dataToSend)
-			// 			socket.emit('serverSendWinner', dataToSend)
-
-			// 			// Close room after delay (kick all players)
-			// 			setTimeout(() => {
-			// 				socket.emit('serverSendDisconnect', {})
-			// 				socket.to(room).broadcast.emit('serverSendDisconnect', {})
-			// 			}, GLOBAL.ROOM_DELETE_DELAY)
-			// 		}
-			// 	}
-			// }
 		}
 	}
 	else {

@@ -141,6 +141,7 @@ function setupSocketObjectRetrieval() {
 							}
 							if (objType === 'players') {
 								objects[objType][obj].health = objRef.health
+								objects[objType][obj].score = objRef.score
 								objects[objType][obj].damagedBy = objRef.damagedBy
 								objects[objType][obj].atomList = objRef.atomList
 								objects[objType][obj].speedMult = objRef.speedMult
@@ -364,7 +365,7 @@ function setupSocketInfo(chat) {
 
 	// Update scores
 	socket.on('serverSendScoreUpdate', (data) => {
-		updateScores(data.teamSlot, data.increment)
+		updateScores(data.teamSlot, data.increment, data.player)
 	})
 
 	// A player has won
