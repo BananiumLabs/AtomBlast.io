@@ -184,7 +184,8 @@ window.onload = () => {
 			'AtomBlast.io by Bananium Labs\n\n' +
 			'Ben Cuan (64bitpandas)\n' +
 			'Vikram Peddinti (DarkFlamex1)\n' +
-			'Eric Qian (EnumC)\n\n' +
+			'Eric Qian (EnumC)\n' +
+			'Muaaz Wahid (MuaazWahid)\n\n' +
 			'With contributions from the AtomBlast community.', 'info')
 	})
 
@@ -319,49 +320,30 @@ window.onmousemove = (e) => {
 }
 
 /**
- * Loop main menu music
+ * Picks a random main menu music track.
+ */
+function selectMenuTrack () {
+	music.src = GLOBAL.MAINMENU_MUSICLIST[Math.floor(Math.random() * GLOBAL.MAINMENU_MUSICLIST.length)]
+}
+
+/**
+ * Sets up main menu music, muted by default (#50).
  */
 function playMusic() {
 	music = document.createElement('audio')
-	HTMLElement.prototype.randomSelectMM = function () {
-		music.src = GLOBAL.MAINMENU_MUSICLIST[Math.floor(Math.random() * GLOBAL.MAINMENU_MUSICLIST.length)]
-	}
-	music.randomSelectMM()
 	music.style.display = 'none'	// fix ios device
-	// music.autoplay = true
 	music.type = 'audio/mpeg'
 	music.id = 'mainmenu'
+	music.muted = true
+	selectMenuTrack()
 
 	music.onended = function () {
-		music.randomSelectMM()
-		music.play()
+		selectMenuTrack()
+		if (!music.muted) {
+			music.play()
+		}
 	}
-	// music.loop = true
-	// audio.onended = function() {
-	// 	audio.remove()
-	// };
 	document.body.appendChild(music)
-	let audioPlay = document.getElementById('mainmenu').play()
-
-	if (audioPlay !== undefined) {
-		audioPlay.then(_ => {
-			console.log('Music started')
-		}).catch(error => {
-			console.warn(error)
-			console.log('Music start prevented. Starting Bypass method.')
-			// How this works is that the iframe with audio
-			let bypassElement = document.createElement('iframe')
-			bypassElement.src = 'assets/sfx/silence.mp3'
-			bypassElement.allow = 'autoplay'
-			bypassElement.type = 'audio/mpeg'
-			bypassElement.id = 'bypassaudio'
-			document.body.appendChild(bypassElement)
-			document.getElementById('bypassaudio').addEventListener('load', function () {
-				document.getElementById('mainmenu').play()
-				document.getElementById('bypassaudio').remove()
-			})
-		})
-	}
 }
 
 function Sound(src) {
@@ -420,10 +402,12 @@ export function bindHandler(id, handlerMethod) {
  */
 export function showElement(el) {
 	document.getElementById(el).style.display = 'block'
-	if (el === 'startMenuWrapper') {
-		music.randomSelectMM()
+	if (el === 'startMenuWrapper' && music !== undefined) {
+		selectMenuTrack()
 		music.currentTime = 0
-		music.play()
+		if (!music.muted) {
+			music.play()
+		}
 	}
 	else if (el === 'lobby') {	// In lobby
 		music.pause()	// Pause main menu music
