@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -114,7 +116,7 @@
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/server/utils/ondamage.js</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { GLOBAL } from &apos;../../client/js/global&apos;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { GLOBAL, distanceBetween } from &apos;../../client/js/global&apos;
 import { getField, setField, incrementField } from &apos;../server&apos;
 import { getTeamNumber, smartEmit } from &apos;./serverutils&apos;
 import { spawnAtom } from &apos;./atoms&apos;
@@ -241,7 +243,8 @@ export function damage (data, room, socket) {
 					if (!team.dead) {
 						let stillAlive = false
 						for (let player of team.players) {
-							if (!getField([&apos;rooms&apos;, room, &apos;players&apos;, player, &apos;spectating&apos;])) {
+							let member = getField([&apos;rooms&apos;, room, &apos;players&apos;, player])
+							if (member !== undefined &amp;&amp; !member.spectating) {
 								stillAlive = true
 							}
 						}
@@ -302,7 +305,8 @@ export function damageTile (tileID, damageAmount, player, room, socket) {
 
 	// Check if tile is fully captured
 	if (getField([&apos;rooms&apos;, room, &apos;tiles&apos;, tileID, &apos;health&apos;]) &lt;= 0) {
-		for (let i = 0; i &lt; 3; i++) {
+		let teams = getField([&apos;rooms&apos;, room, &apos;teams&apos;])
+		for (let i = 0; i &lt; teams.length; i++) {
 			if (getField([&apos;rooms&apos;, room, &apos;teams&apos;, i]).name === getField([&apos;rooms&apos;, room, &apos;players&apos;, player, &apos;team&apos;])) {
 				// Notify clients of texture change
 				let data = {
@@ -339,10 +343,32 @@ export function damageTile (tileID, damageAmount, player, room, socket) {
 }
 
 /**
- * TODO
+ * Deals splash damage to enemy players in a radius and emits an explosion effect (#46).
+ * @param {*} data Contains posX, posY, damage, radius, sentBy, excluded (player id), effect (boolean)
+ * @param {string} room This room.
+ * @param {*} socket This socket.
  */
-export function splash () {
+export function splash (data, room, socket) {
+	let thisRoom = getField([&apos;rooms&apos;, room])
+	let attacker = thisRoom.players[data.sentBy]
+	if (attacker === undefined) {
+		return
+	}
 
+	let radius = data.radius || GLOBAL.SPLASH_RADIUS
+	if (data.effect !== false) {
+		smartEmit(socket, room, &apos;serverSendExplosion&apos;, { posX: data.posX, posY: data.posY, radius: radius })
+	}
+
+	for (let playerID in thisRoom.players) {
+		let target = thisRoom.players[playerID]
+		if (target.team === attacker.team || target.dead || target.spectating || playerID === data.excluded) {
+			continue
+		}
+		if (distanceBetween({ posX: data.posX, posY: data.posY }, target) &lt;= radius) {
+			damage({ damage: data.damage, player: playerID, sentBy: data.sentBy }, room, socket)
+		}
+	}
 }
 </code></pre>
 

@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -123,7 +125,7 @@ import { GLOBAL } from &apos;./global.js&apos;
 import * as cookies from &apos;./lib/cookies.js&apos;
 import { BLUEPRINTS, TOOLTIPS } from &apos;./obj/blueprints.js&apos;
 import { beginConnection, disconnect, teamColors, socket } from &apos;./socket.js&apos;
-import { player, setIngame, startGame, mouseUpHandler, mouseDownHandler } from &apos;./pixigame.js&apos;
+import { player, setIngame, startGame, mouseUpHandler, mouseDownHandler, resetAim } from &apos;./pixigame.js&apos;
 import swal from &apos;sweetalert&apos;
 import VirtualJoystick from &apos;./lib/mobilejoystick.js&apos;
 
@@ -154,10 +156,21 @@ export let joystick = new VirtualJoystick()
 // Starts the game if the name is valid.
 function joinGame() {
 	if (!allBlueprintsSelected()) {
+		errorSound.play()
 		swal(&apos;Blueprint(s) not selected&apos;, &apos;Make sure all your blueprint slots are filled before joining a game!&apos;, &apos;error&apos;)
 	}
 	// check if the nick is valid
-	else if (validNick()) {
+	else {
+		let validationError = validNick()
+		if (validationError !== null) {
+			errorSound.play()
+			nickErrorText.innerHTML = validationError
+			nickErrorText.style.display = &apos;inline&apos;
+			return
+		}
+
+		nickErrorText.style.display = &apos;none&apos;
+
 		// Set cookies for inputs
 		for (let i = 0; i &lt; GLOBAL.INPUT_COUNT; i++) {
 			cookies.setCookie(GLOBAL.COOKIES[i], cookieInputs[i].value, GLOBAL.COOKIE_DAYS)
@@ -183,23 +196,28 @@ function joinGame() {
 		// Connect to server
 		beginConnection()
 	}
-	else {
-		nickErrorText.style.display = &apos;inline&apos;
-	}
 }
 
-/** check if nick is valid alphanumeric characters (and underscores)
- * @returns true if the nickname is valid, false otherwise
+/**
+ * Validates the name, room, and team inputs.
+ * @returns {string|null} A specific error message, or null if all inputs are valid.
  */
 function validNick() {
 	const regex = /^(\w|_|-| |!|\.|\?){2,16}$/
+	let labels = [&apos;Player name&apos;, &apos;Room name&apos;, &apos;Team name&apos;]
 	for (let i = 0; i &lt; GLOBAL.INPUT_COUNT; i++) {
-		if (regex.exec(cookieInputs[i].value) === null &amp;&amp; !(i === 1 &amp;&amp; cookieInputs[7].value !== &apos;private&apos;)) {
-			return false
+		if (i === 1 &amp;&amp; cookieInputs[7].value !== &apos;private&apos;) {
+			continue
+		}
+		if (i === 2 &amp;&amp; document.querySelector(&apos;input[name=&quot;queue-type&quot;]:checked&apos;).id !== &apos;team-option&apos;) {
+			continue
+		}
+		if (regex.exec(cookieInputs[i].value) === null) {
+			return labels[i] + &apos; must be 2 to 16 characters and contain only letters, numbers, spaces, underscores, dashes, or basic punctuation.&apos;
 		}
 	}
 
-	return true
+	return null
 }
 
 /**
@@ -238,10 +256,11 @@ window.onload = () =&gt; {
 		i++
 	}
 
-	// Add listeners to start game to enter key and button click
-
-	document.addEventListener(&apos;pointerdown&apos;, mouseUpHandler)
-	document.addEventListener(&apos;pointerup&apos;, mouseDownHandler)
+	// Only fire compounds when clicking the game canvas, never HUD/menu buttons
+	let canvas = document.getElementById(&apos;gameView&apos;)
+	canvas.addEventListener(window.PointerEvent ? &apos;pointerdown&apos; : &apos;mousedown&apos;, mouseUpHandler)
+	window.addEventListener(window.PointerEvent ? &apos;pointerup&apos; : &apos;mouseup&apos;, mouseDownHandler)
+	window.addEventListener(&apos;blur&apos;, mouseDownHandler)
 
 	bindHandler(&apos;startButton&apos;, function () {
 		joinGame()
@@ -261,29 +280,42 @@ window.onload = () =&gt; {
 	})
 
 	bindHandler(&apos;optionsButton&apos;, function () {
-		errorSound.play()
-		swal(&apos;&apos;, &apos;This feature is not implemented.&apos;, &apos;info&apos;)
+		toggleMusic()
 	})
 
 	bindHandler(&apos;controlsButton&apos;, function () {
-		errorSound.play()
-		swal(&apos;&apos;, &apos;This feature is not implemented.&apos;, &apos;info&apos;)
+		swal(&apos;Controls&apos;,
+			&apos;&lt;div style=&quot;text-align:left&quot;&gt;&apos; +
+			&apos;&lt;b&gt;WASD&lt;/b&gt; or &lt;b&gt;mobile joystick&lt;/b&gt;: Move&lt;br&gt;&apos; +
+			&apos;&lt;b&gt;Mouse&lt;/b&gt; or &lt;b&gt;Arrow keys&lt;/b&gt;: Aim&lt;br&gt;&apos; +
+			&apos;&lt;b&gt;Left click&lt;/b&gt;, &lt;b&gt;Space&lt;/b&gt;, or &lt;b&gt;touch&lt;/b&gt;: Craft &amp;amp; shoot&lt;br&gt;&apos; +
+			&apos;&lt;b&gt;1 - 4&lt;/b&gt;: Select compound slot&lt;br&gt;&apos; +
+			&apos;&lt;b&gt;Esc&lt;/b&gt;: Pause menu / leave chat&lt;br&gt;&apos; +
+			&apos;&lt;b&gt;M&lt;/b&gt; (on menu): Mute / unmute music&lt;br&gt;&apos; +
+			&apos;&lt;b&gt;-help&lt;/b&gt; (in chat): Chat commands&apos; +
+			&apos;&lt;/div&gt;&apos;, &apos;info&apos;)
 	})
 
 	bindHandler(&apos;creditsButton&apos;, function () {
-		swal(&apos;&apos;, &apos;Created by BananiumLabs.com&apos;, &apos;info&apos;)
+		swal(&apos;Credits&apos;,
+			&apos;&lt;div style=&quot;text-align:left&quot;&gt;&apos; +
+			&apos;&lt;b&gt;AtomBlast.io&lt;/b&gt; by Bananium Labs&lt;br&gt;&lt;br&gt;&apos; +
+			&apos;Ben Cuan (64bitpandas)&lt;br&gt;&apos; +
+			&apos;Vikram Peddinti (DarkFlamex1)&lt;br&gt;&apos; +
+			&apos;Eric Qian (EnumC)&lt;br&gt;&lt;br&gt;&apos; +
+			&apos;With contributions from the AtomBlast community.&apos; +
+			&apos;&lt;/div&gt;&apos;, &apos;info&apos;)
 	})
 
 	bindHandler(&apos;btn-start-game&apos;, function () {
-		console.log(&apos;starting game&apos;)
+		cancelLobbyCountdown()
 		startGame(true)
 	})
 
 	bindHandler(&apos;newsBox&apos;, function () {
-		swal(&apos;&apos;, &apos;hello world&apos;, &apos;info&apos;)
+		swal(&apos;About AtomBlast.io&apos;,
+			&apos;A proof-of-concept multiplayer arena game. Collect atoms, craft compounds, capture tiles, and destroy the enemy nucleus!&apos;, &apos;info&apos;)
 	})
-
-	// document.getElementById(&apos;gameView&apos;, onClick, false);
 
 	for (let i = 0; i &lt; selectedBlueprints.length; i++) {
 		bindHandler(&apos;bp-ingame-&apos; + (i + 1), function () {
@@ -343,41 +375,55 @@ window.onload = () =&gt; {
 		})
 	}
 
-	// Behavior when room type is changed
-	if (cookieInputs[7].value !== &apos;private&apos;) {
-		hideElement(&apos;room&apos;)
-	}
-	else {
-		showElement(&apos;room&apos;)
-	}
-
+	// Behavior when room type or queue type is changed
+	updateMenuFields()
 	cookieInputs[7].onchange = () =&gt; {
-		if (cookieInputs[7].value === &apos;private&apos;) {
-			showElement(&apos;room&apos;)
-		}
-		else {
-			hideElement(&apos;room&apos;)
-		}
-
 		cookies.setCookie(GLOBAL.COOKIES[7], cookieInputs[7].value, GLOBAL.COOKIE_DAYS)
+		updateMenuFields()
 	}
-
-	// Server changed
-	cookieInputs[8].onchange = () =&gt; {
-		cookies.setCookie(GLOBAL.COOKIES[8], cookieInputs[8].value, GLOBAL.COOKIE_DAYS)
-	}
-
-	document.getElementById(&apos;team-option&apos;).onchange = document.getElementById(&apos;solo&apos;).onchange = () =&gt; {
-		console.log(&apos;change&apos;)
-		if (document.querySelector(&apos;input[name=&quot;queue-type&quot;]:checked&apos;).id === &apos;team-option&apos;) {
-			showElement(&apos;team&apos;)
-		}
-		else {
-			hideElement(&apos;team&apos;)
-		}
-	}
+	document.getElementById(&apos;team-option&apos;).onchange = document.getElementById(&apos;solo&apos;).onchange = updateMenuFields
 
 	playMusic()
+}
+
+/**
+ * Shows/hides the room and team inputs to match the selected room and queue types.
+ */
+function updateMenuFields() {
+	let isPrivate = cookieInputs[7].value === &apos;private&apos;
+	let isTeamQueue = document.querySelector(&apos;input[name=&quot;queue-type&quot;]:checked&apos;).id === &apos;team-option&apos;
+
+	if (isPrivate) {
+		showElement(&apos;room&apos;)
+		showElement(&apos;private-hint&apos;)
+	}
+	else {
+		hideElement(&apos;room&apos;)
+		hideElement(&apos;private-hint&apos;)
+	}
+
+	if (isTeamQueue) {
+		showElement(&apos;team&apos;)
+	}
+	else {
+		hideElement(&apos;team&apos;)
+	}
+}
+
+/**
+ * Toggles main menu music playback.
+ */
+function toggleMusic() {
+	if (music === undefined) {
+		return
+	}
+	music.muted = !music.muted
+	if (music.muted) {
+		music.pause()
+	}
+	else {
+		music.play()
+	}
 }
 
 /**
@@ -386,6 +432,7 @@ window.onload = () =&gt; {
 window.onmousemove = (e) =&gt; {
 	mouseX = e.clientX
 	mouseY = e.clientY
+	resetAim()
 }
 
 /**
@@ -456,6 +503,8 @@ function Sound(src) {
  * @param {boolean} isError True if the game quit was due to an error; false otherwise.
  */
 export function quitGame(msg, isError) {
+	cancelLobbyCountdown()
+
 	// Disconnect from server
 	disconnect()
 
@@ -463,6 +512,7 @@ export function quitGame(msg, isError) {
 	setIngame(false)
 
 	// menu
+	document.getElementById(&apos;gameView&apos;).style.cursor = &apos;crosshair&apos;
 	hideElement(&apos;gameAreaWrapper&apos;)
 	hideElement(&apos;hud&apos;)
 	hideElement(&apos;menubox&apos;)
@@ -516,14 +566,18 @@ export function hideElement(el) {
  */
 window.tooltipFollow = (button) =&gt; {
 	let tooltip = button.getElementsByClassName(&apos;tooltip&apos;)[0]
-	tooltip.style.top = (mouseY - 150) + &apos;px&apos;
-	tooltip.style.left = (mouseX - 150) + &apos;px&apos;
+	tooltip.style.top = Math.max(0, Math.min(window.innerHeight - 200, mouseY - 150)) + &apos;px&apos;
+	tooltip.style.left = Math.max(0, Math.min(window.innerWidth - 320, mouseX - 150)) + &apos;px&apos;
 }
 
 // Toggle compound stats and info tooltips
 let compoundStats = false
 
 window.onkeydown = (e) =&gt; {
+	if (e.key === &apos;m&apos; || e.key === &apos;M&apos;) {
+		toggleMusic()
+	}
+
 	// Only detect if the blueprint select screen is up
 	if (document.getElementById(&apos;bp-select&apos;).style.display === &apos;block&apos; &amp;&amp; e.key === &apos;Shift&apos;) {
 		compoundStats = !compoundStats
@@ -628,6 +682,40 @@ export function updateScores(teamSlot, increment, playerId) {
 	}
 }
 
+let lobbyCountdown = null
+
+/**
+ * Auto-starts the game shortly after the lobby becomes ready, matching #69.
+ */
+function startLobbyCountdown() {
+	if (lobbyCountdown !== null) {
+		return
+	}
+	let remaining = GLOBAL.LOBBY_COUNTDOWN
+	let btn = document.getElementById(&apos;btn-start-game&apos;)
+	btn.innerHTML = &apos;Start Game (&apos; + remaining + &apos;s)&apos;
+	lobbyCountdown = setInterval(() =&gt; {
+		remaining--
+		if (remaining &lt;= 0) {
+			cancelLobbyCountdown()
+			startGame(true)
+		}
+		else {
+			btn.innerHTML = &apos;Start Game (&apos; + remaining + &apos;s)&apos;
+		}
+	}, 1000)
+}
+
+/**
+ * Cancels the lobby auto-start countdown.
+ */
+function cancelLobbyCountdown() {
+	if (lobbyCountdown !== null) {
+		clearInterval(lobbyCountdown)
+		lobbyCountdown = null
+	}
+}
+
 /**
  * Run on new player join to sync lobby information
  * @param {*} data The data transferred from server
@@ -653,10 +741,11 @@ export function updateLobby(data) {
 
 	// Check if room is startable
 	if (data.canStart) {
-		document.getElementById(&apos;btn-start-game&apos;).innerHTML = &apos;Start Game&apos;
 		document.getElementById(&apos;btn-start-game&apos;).disabled = false
+		startLobbyCountdown()
 	}
 	else {
+		cancelLobbyCountdown()
 		document.getElementById(&apos;btn-start-game&apos;).innerHTML = &apos;Waiting for Players...&apos;
 		document.getElementById(&apos;btn-start-game&apos;).disabled = true
 	}
@@ -702,45 +791,6 @@ function canCraft(blueprint) {
 	}
 
 	return true
-}
-// Anti debugger on non-debug builds
-if (!GLOBAL.DEBUG) {
-	console.log = function () {
-		console.info(&apos;Log disabled. Non-Debug build.&apos;)
-	}
-	// while (true) {
-	// 	setTimeout(function () {
-	// 		eval(&apos;debugger&apos;)
-	// 	}, 200)
-	// }
-	setInterval(function () {
-		var startTime = performance.now(); var check; var diff
-		for (check = 0; check &lt; 1000; check++) {
-			console.log(check)
-			console.clear()
-		}
-		diff = performance.now() - startTime
-		if (diff &gt; 200) {
-			// window.close()
-			//   alert(&apos;Debugger detected!&apos;)
-
-			document.body.innerHTML = &apos;&lt;h1 style=&quot;color:red&quot;&gt;A critical error has been detected. Please contact the developer with the following information.&lt;br&gt;Error: Production build sec violation.&lt;/b&gt;&lt;/h1&gt;&apos;
-			errorSound.play()
-			let counter = 0
-			setTimeout(function () {
-				document.body.innerHTML = &apos;&lt;div style=&quot;--a:1px;--b:calc(var(--a) + var(--a));--c:calc(var(--b) + var(--b));--d:calc(var(--c) + var(--c));--e:calc(var(--d) + var(--d));--f:calc(var(--e) + var(--e));--g:calc(var(--f) + var(--f));--h:calc(var(--g) + var(--g));--i:calc(var(--h) + var(--h));--j:calc(var(--i) + var(--i));--k:calc(var(--j) + var(--j));--l:calc(var(--k) + var(--k));--m:calc(var(--l) + var(--l));--n:calc(var(--m) + var(--m));--o:calc(var(--n) + var(--n));--p:calc(var(--o) + var(--o));--q:calc(var(--p) + var(--p));--r:calc(var(--q) + var(--q));--s:calc(var(--r) + var(--r));--t:calc(var(--s) + var(--s));--u:calc(var(--t) + var(--t));--v:calc(var(--u) + var(--u));--w:calc(var(--v) + var(--v));--x:calc(var(--w) + var(--w));--y:calc(var(--x) + var(--x));--z:calc(var(--y) + var(--y));--vf:calc(var(--z) + 1px);border-width:var(--vf);border-style:solid;&quot;&gt;error&lt;/div&gt;&apos;
-				document.body.style.cssText = null
-				let buffer = &apos;nohax&apos;
-				while (true) {
-					buffer = buffer += buffer
-					// for (;;);
-					if (counter % 10 === 0) {
-						debugger
-					}
-				}
-			}, 100)
-		}
-	}, 500)
 }
 </code></pre>
 

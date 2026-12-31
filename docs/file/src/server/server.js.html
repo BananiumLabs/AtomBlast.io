@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -122,11 +124,9 @@ import colors from &apos;colors&apos; // Console colors :D
 import { GLOBAL } from &apos;../client/js/global&apos;
 import { roomMatchmaker } from &apos;./utils/matchmaker&apos;
 import { initGlobal, initPlayer } from &apos;./utils/serverinit&apos;
-import { frameSync } from &apos;./utils/framesync&apos;
 import { damage } from &apos;./utils/ondamage&apos;
 import { createCompound } from &apos;./utils/compound&apos;
-import { spawnAtomAtVent } from &apos;./utils/atoms&apos;
-import { getTeamColors } from &apos;./utils/serverutils&apos;
+import { getTeamColors, clearRoomLoop } from &apos;./utils/serverutils&apos;
 var config = require(&apos;./config.json&apos;)
 
 const DEBUG = true
@@ -187,9 +187,13 @@ io.on(&apos;connection&apos;, socket =&gt; {
 	let team = socket.handshake.query.team
 
 	// Run matchmaker
-	let matchData = roomMatchmaker(socket, room, team)
+	let matchData = roomMatchmaker(socket, io, room, team)
+	if (!matchData.validJoin) {
+		return
+	}
 	room = matchData.room
 	team = matchData.team
+	socket.room = room
 
 	// Init player
 	initPlayer(socket, room, team)
@@ -260,12 +264,15 @@ io.on(&apos;connection&apos;, socket =&gt; {
 		}
 	})
 
-	socket.to(room).on(&apos;damage&apos;, data =&gt; {
+	// One listener per socket so damage is applied once, not once per player in the room
+	socket.on(&apos;damage&apos;, data =&gt; {
 		damage(data, room, socket)
 	})
 
 	socket.on(&apos;verifyPlayerDeath&apos;, data =&gt; {
-		rooms[room].players[data.id].dead = false
+		if (rooms[room] !== undefined &amp;&amp; rooms[room].players[data.id] !== undefined) {
+			rooms[room].players[data.id].dead = false
+		}
 	})
 
 	// A player spawned a Compound
@@ -319,9 +326,16 @@ io.on(&apos;connection&apos;, socket =&gt; {
 
 		delete rooms[room].players[socket.id] // Remove the server side player
 
+		// Keep the room&apos;s team roster in sync
+		let roomTeam = rooms[room].teams.find(t =&gt; t.name === team)
+		if (roomTeam !== undefined) {
+			roomTeam.players = roomTeam.players.filter(id =&gt; id !== socket.id)
+		}
+
 		// Delete room if there is nobody inside
-		if (Object.keys(rooms[room].players).length === 0) {
+		if (rooms[room] !== undefined &amp;&amp; Object.keys(rooms[room].players).length === 0) {
 			console.log(&apos;[Server] &apos;.bold.blue + &apos;Closing room &apos;.red + (room + &apos;&apos;).bold.red)
+			clearRoomLoop(room)
 			delete io.sockets.adapter.rooms[socket.id]
 			delete rooms[room]
 

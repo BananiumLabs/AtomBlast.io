@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -125,6 +127,7 @@ import { player, spritesheet } from &apos;../pixigame.js&apos;
 import { socket, objects } from &apos;../socket.js&apos;
 import { updateCompoundButtons } from &apos;../app.js&apos;
 import { MAP_LAYOUT, TILE_NAMES } from &apos;./tiles.js&apos;
+import { BLUEPRINTS } from &apos;./blueprints.js&apos;
 import { MapTile } from &apos;./maptile.js&apos;
 
 /**
@@ -204,11 +207,16 @@ export function createRenderCompound (data) {
 export function requestCreateCompound (blueprint, xIn, yIn, streamID) {
 	updateCompoundButtons()
 
+	let blueprintKey = Object.keys(BLUEPRINTS).find(key =&gt; BLUEPRINTS[key] === blueprint)
+	if (blueprintKey === undefined) {
+		return false
+	}
+
 	let centerX = window.innerWidth / 2
 	let centerY = window.innerHeight / 2
-	// console.log(centerX - cursor.x, cursor.y - centerY)
+	// Only send the blueprint reference; the server resolves its stats (#67)
 	socket.emit(&apos;requestCreateCompound&apos;, {
-		blueprint: blueprint,
+		blueprint: blueprintKey,
 		sendingTeam: player.team,
 		sender: socket.id,
 		mousePos: {

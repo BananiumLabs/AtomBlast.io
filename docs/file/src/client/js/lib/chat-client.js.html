@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -140,7 +142,7 @@ export default class ChatClient {
         input.addEventListener(&apos;keyup&apos;, key =&gt; {
             input = document.getElementById(&apos;chatInput&apos;);
             key = key.which || key.keyCode;
-            if (key === global.KEY_ESC) {
+            if (key === GLOBAL.KEY_ESC) {
                 input.value = &apos;&apos;;
                 // self.canvas.cv.focus();
             }
@@ -226,9 +228,10 @@ export default class ChatClient {
      * @param {string} sendingTeam The name of the team that sent this message
      */
     addChatLine(name, message, me, sendingTeam) {
+       let color = &apos;#&apos; + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0];
        this.appendMessage(
-           `&lt;b style=&quot;color: ${&apos;#&apos; + GLOBAL.TEAM_COLORS[teamColors[sendingTeam]]}&quot;&gt;${(name.length &lt; 1) ? GLOBAL.PLACEHOLDER_NAME : name} ${(me) ? &apos;(YOU)&apos; : &apos;&apos;}&lt;/b&gt;: ${message}`,
-           &apos;#&apos; + GLOBAL.TEAM_COLORS[teamColors[sendingTeam]]
+           `&lt;b style=&quot;color: ${color}&quot;&gt;${(name.length &lt; 1) ? GLOBAL.PLACEHOLDER_NAME : name} ${(me) ? &apos;(YOU)&apos; : &apos;&apos;}&lt;/b&gt;: ${message}`,
+           color
         );
     }
 
@@ -239,7 +242,7 @@ export default class ChatClient {
      */
     addChatAnnouncement(message, sendingTeam) {
        this.appendMessage(
-           message, &apos;#&apos; + GLOBAL.TEAM_COLORS[teamColors[sendingTeam]]
+           message, &apos;#&apos; + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0]
         );
     }
 

@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -115,11 +117,12 @@
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/client/js/global.js</h1>
 <pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { MAP_LAYOUT } from &apos;./obj/tiles&apos;
+import config from &apos;../../server/config.json&apos;
 
 // Contains all global constants and functions for both the client and server.
 export const GLOBAL = {
 
-	DEBUG: true, // REMEMBER to toggle this lmao if you dont want your entire pc crashing
+	DEBUG: config.debug, // Controlled by src/server/config.json
 	VERBOSE_SOCKET: false, // true = debug clientside socket -&gt; log if any socket method has been called
 	// Keys and other mathematical constants
 	KEY_ESC: 27,
@@ -133,6 +136,10 @@ export const GLOBAL = {
 	KEY_3: 51,
 	KEY_4: 52,
 	KEY_SPACE: 32,
+	KEY_LEFT: 37,
+	KEY_UP: 38,
+	KEY_RIGHT: 39,
+	KEY_DOWN: 40,
 
 	// Blueprints
 	BP_SELECT: &apos;Blueprint Select - Slot &apos;, // Text for blueprint select header
@@ -167,10 +174,11 @@ export const GLOBAL = {
 		&apos;bp-slot-2&apos;, // 4
 		&apos;bp-slot-3&apos;, // 5
 		&apos;bp-slot-4&apos;, // 6
-		&apos;room-type&apos;, // 7
-		&apos;server&apos; // 8
+		&apos;room-type&apos; // 7
 	],
 	COOKIE_DAYS: 14, // Cookie lifetime
+	LOBBY_COUNTDOWN: 5, // Seconds to auto-start once the lobby is full
+	AIM_STEP: 20, // Pixels to move the aim reticle per frame with arrow keys
 
 	// Player Movement
 	MAX_SPEED: 6,
@@ -205,6 +213,7 @@ export const GLOBAL = {
 	MAX_NUCLEUS_HEALTH: 300,
 	STRONGHOLD_RADIUS: 100,
 	STRONGHOLD_DEFENSE: 5,
+	SPLASH_RADIUS: 50, // Default radius for explosive/splash damage
 
 	// Drawing
 	DRAW_RADIUS: 1000, // Radius around player in which to draw other objects

@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -226,6 +228,35 @@
         
         
         
+      </div>
+    </td>
+    <td>
+      
+      
+    </td>
+  </tr>
+<tr data-ice="target">
+    <td>
+      <span class="access" data-ice="access">public</span>
+      
+      
+      
+      <span class="override" data-ice="override"></span>
+    </td>
+    <td>
+      <div>
+        <p>
+          
+          
+          
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span><span class="code" data-ice="signature">(room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
+        </p>
+      </div>
+      <div>
+        
+        
+        <div data-ice="description"><p>Stops the per-room frame loop when a room is empty.</p>
+</div>
       </div>
     </td>
     <td>
@@ -708,7 +739,7 @@
           
           
           
-          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-frameSync">frameSync</a></span></span><span class="code" data-ice="signature">(socket: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-frameSync">frameSync</a></span></span><span class="code" data-ice="signature">(io: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
         </p>
       </div>
       <div>
@@ -1141,7 +1172,7 @@
           
           
           
-          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span><span class="code" data-ice="signature">(socket: <span>*</span>, roomName: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span><span class="code" data-ice="signature">(io: <span>*</span>, socket: <span>*</span>, roomName: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
         </p>
       </div>
       <div>
@@ -1429,13 +1460,42 @@
           
           
           
-          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-roomMatchmaker">roomMatchmaker</a></span></span><span class="code" data-ice="signature">(socket: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, team: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): <span>*</span></span>
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span><span class="code" data-ice="signature">()</span>
         </p>
       </div>
       <div>
         
         
-        <div data-ice="description"><p>Matchmaking system for public matches.</p>
+        <div data-ice="description"><p>Resets the keyboard aim offset when the mouse moves.</p>
+</div>
+      </div>
+    </td>
+    <td>
+      
+      
+    </td>
+  </tr>
+<tr data-ice="target">
+    <td>
+      <span class="access" data-ice="access">public</span>
+      
+      
+      
+      <span class="override" data-ice="override"></span>
+    </td>
+    <td>
+      <div>
+        <p>
+          
+          
+          
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-roomMatchmaker">roomMatchmaker</a></span></span><span class="code" data-ice="signature">(socket: <span>*</span>, io: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, team: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): {room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, team: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, validJoin: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span>}</span>
+        </p>
+      </div>
+      <div>
+        
+        
+        <div data-ice="description"><p>Matchmaking system for public and private matches.</p>
 </div>
       </div>
     </td>
@@ -1688,13 +1748,13 @@
           
           
           
-          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span><span class="code" data-ice="signature">()</span>
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span><span class="code" data-ice="signature">(data: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, socket: <span>*</span>)</span>
         </p>
       </div>
       <div>
         
         
-        <div data-ice="description"><p>TODO</p>
+        <div data-ice="description"><p>Deals splash damage to enemy players in a radius and emits an explosion effect (#46).</p>
 </div>
       </div>
     </td>
@@ -1975,11 +2035,11 @@
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/socket.js.html#lineNumber43">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/socket.js.html#lineNumber44">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {beginConnection} from &apos;<span><a href="file/src/client/js/socket.js.html#lineNumber43">atomblast.io/src/client/js/socket.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {beginConnection} from &apos;<span><a href="file/src/client/js/socket.js.html#lineNumber44">atomblast.io/src/client/js/socket.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Attempts to connect to the server. Run on &apos;start game&apos; press.</p>
@@ -2025,11 +2085,11 @@
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber364">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber412">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {bindHandler} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber364">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {bindHandler} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber412">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Binds handlerMethod to onclick event for element id.</p>
@@ -2146,6 +2206,67 @@
     <div data-ice="returnProperties">
 </div>
   </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+</div>
+<div class="detail" data-ice="detail">
+  <h3 data-ice="anchor" id="static-function-clearRoomLoop">
+    <span class="access" data-ice="access">public</span>
+    
+    
+    
+    
+    
+    <span class="code" data-ice="name">clearRoomLoop</span><span class="code" data-ice="signature">(room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
+    <span class="right-info">
+      
+      
+      <span data-ice="source"><span><a href="file/src/server/utils/serverutils.js.html#lineNumber60">source</a></span></span>
+    </span>
+  </h3>
+
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {clearRoomLoop} from &apos;<span><a href="file/src/server/utils/serverutils.js.html#lineNumber60">atomblast.io/src/server/utils/serverutils.js</a></span>&apos;</code></pre></div>
+  
+  
+  <div data-ice="description"><p>Stops the per-room frame loop when a room is empty.</p>
+</div>
+
+  
+
+  <div data-ice="properties"><div data-ice="properties">
+  <h4 data-ice="title">Params:</h4>
+  <table class="params">
+    <thead>
+    <tr><td>Name</td><td>Type</td><td>Attribute</td><td>Description</td></tr>
+    </thead>
+    <tbody>
+    
+    <tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">room</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>Name of the room</p>
+</td>
+    </tr>
+</tbody>
+  </table>
+</div>
+</div>
+
+  
 
   
 
@@ -2340,11 +2461,11 @@ enough extra points to bring their total up to GLOBAL.KILL_SCORE.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber23">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber24">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber23">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber24">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Checks if a compound can be created, deducts craft material, and returns the new compound.
@@ -2367,7 +2488,7 @@ Does NOT add the new compound to the objects array.</p>
       <td data-ice="appendix"></td>
       <td data-ice="description"><p>Data sent from the client.</p>
 <ul>
-<li>blueprint: The blueprint of the compound to create</li>
+<li>blueprint: The key of the blueprint in BLUEPRINTS (clients cannot define custom stats)</li>
 <li>sendingTeam: Team of the player who sent this</li>
 <li>mousePos: Mouse position of the player who sent this. Contains x and y components</li>
 <li>sender: Player who sent this</li>
@@ -2442,11 +2563,11 @@ Does NOT add the new compound to the objects array.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber283">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber311">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createPlayer} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber283">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createPlayer} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber311">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Creates a Player instance once the stage is fully set up and ready.</p>
@@ -2516,11 +2637,11 @@ Does NOT add the new compound to the objects array.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber24">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber25">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createRenderAtom} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber24">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createRenderAtom} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber25">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Renders a new atom.</p>
@@ -2597,11 +2718,11 @@ Does NOT add the new compound to the objects array.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber55">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber56">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createRenderCompound} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber55">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createRenderCompound} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber56">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Recreates an already spawned compound on the clientside based on server data.</p>
@@ -2680,11 +2801,11 @@ Does NOT add the new compound to the objects array.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber106">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber112">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createTiles} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber106">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {createTiles} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber112">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -2806,11 +2927,11 @@ Amount must be positive (health boosts are applied directly in compound.js).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber175">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber176">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {damageTile} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber175">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {damageTile} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber176">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -2901,11 +3022,11 @@ Amount must be positive (health boosts are applied directly in compound.js).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber311">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber323">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {deleteObject} from &apos;<span><a href="file/src/server/server.js.html#lineNumber311">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {deleteObject} from &apos;<span><a href="file/src/server/server.js.html#lineNumber323">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Deletes one of the three types of gameObjects synced to the server</p>
@@ -2983,11 +3104,11 @@ Amount must be positive (health boosts are applied directly in compound.js).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber256">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber284">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {destroyPIXI} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber256">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {destroyPIXI} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber284">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Destroy everything in PIXI. DANGEROUS avoid!</p>
@@ -3027,11 +3148,11 @@ Amount must be positive (health boosts are applied directly in compound.js).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/socket.js.html#lineNumber93">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/socket.js.html#lineNumber94">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {disconnect} from &apos;<span><a href="file/src/client/js/socket.js.html#lineNumber93">atomblast.io/src/client/js/socket.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {disconnect} from &apos;<span><a href="file/src/client/js/socket.js.html#lineNumber94">atomblast.io/src/client/js/socket.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Run on disconnect to reset all server-based variables and connections</p>
@@ -3071,11 +3192,11 @@ Amount must be positive (health boosts are applied directly in compound.js).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber553">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber640">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {displayWinner} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber553">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {displayWinner} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber640">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Displays the winner panel after a game has concluded.</p>
@@ -3132,11 +3253,11 @@ Amount must be positive (health boosts are applied directly in compound.js).</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber176">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber183">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {distanceBetween} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber176">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {distanceBetween} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber183">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -3348,18 +3469,19 @@ On a tie, the player who landed the final hit wins.</p>
     
     
     
-    <span class="code" data-ice="name">frameSync</span><span class="code" data-ice="signature">(socket: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
+    <span class="code" data-ice="name">frameSync</span><span class="code" data-ice="signature">(io: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/framesync.js.html#lineNumber13">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/framesync.js.html#lineNumber14">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {frameSync} from &apos;<span><a href="file/src/server/utils/framesync.js.html#lineNumber13">atomblast.io/src/server/utils/framesync.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {frameSync} from &apos;<span><a href="file/src/server/utils/framesync.js.html#lineNumber14">atomblast.io/src/server/utils/framesync.js</a></span>&apos;</code></pre></div>
   
   
-  <div data-ice="description"><p>Runs once a frame, per ROOM. Refactored 4/8/19 from player to room.</p>
+  <div data-ice="description"><p>Runs once a frame, per ROOM. Refactored 4/8/19 from player to room.
+Uses any connected socket in the room so the loop survives the host disconnecting.</p>
 </div>
 
   
@@ -3373,10 +3495,10 @@ On a tie, the player who landed the final hit wins.</p>
     <tbody>
     
     <tr data-ice="property" data-depth="0">
-      <td data-ice="name" class="code" data-depth="0">socket</td>
+      <td data-ice="name" class="code" data-depth="0">io</td>
       <td data-ice="type" class="code"><span>*</span></td>
       <td data-ice="appendix"></td>
-      <td data-ice="description"><p>socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)</p>
+      <td data-ice="description"><p>The socket.io server instance</p>
 </td>
     </tr>
 <tr data-ice="property" data-depth="0">
@@ -3420,11 +3542,11 @@ On a tie, the player who landed the final hit wins.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber221">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber228">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {generateID} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber221">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {generateID} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber228">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Returns a random number between between 10000000 and 99999999, inclusive.
@@ -3552,11 +3674,11 @@ TODO Make every ID guaranteed unique</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber194">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber201">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getCurrTile} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber194">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getCurrTile} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber201">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Gets the tile directly underneath any object.</p>
@@ -3626,11 +3748,11 @@ TODO Make every ID guaranteed unique</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber284">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber296">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getField} from &apos;<span><a href="file/src/server/server.js.html#lineNumber284">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getField} from &apos;<span><a href="file/src/server/server.js.html#lineNumber296">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Returns the value given a path to that value.
@@ -3702,11 +3824,11 @@ Adopted from <a href="https://stackoverflow.com/questions/6491463/accessing-nest
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber209">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber216">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getGlobalLocation} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber209">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getGlobalLocation} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber216">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Gets the coordinates of the tile directly underneath the object.</p>
@@ -3775,11 +3897,11 @@ Adopted from <a href="https://stackoverflow.com/questions/6491463/accessing-nest
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber344">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber374">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber344">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {getIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber374">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -4065,11 +4187,11 @@ If the tile is not capturable, then returns false.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber393">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber441">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {hideElement} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber393">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {hideElement} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber441">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Hides a visible element</p>
@@ -4203,11 +4325,11 @@ If the tile is not capturable, then returns false.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber273">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber285">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {incrementField} from &apos;<span><a href="file/src/server/server.js.html#lineNumber273">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {incrementField} from &apos;<span><a href="file/src/server/server.js.html#lineNumber285">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Shorthand to add or concatenate an amount to a field.
@@ -4272,11 +4394,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber15">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber16">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initGlobal} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber15">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initGlobal} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber16">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Global initialiation. Run once on server start.</p>
@@ -4316,11 +4438,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber59">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber60">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initPlayer} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber59">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initPlayer} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber60">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Run on every player join.</p>
@@ -4399,15 +4521,15 @@ Best used with numbers or strings.</p>
     
     
     
-    <span class="code" data-ice="name">initRoom</span><span class="code" data-ice="signature">(socket: <span>*</span>, roomName: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
+    <span class="code" data-ice="name">initRoom</span><span class="code" data-ice="signature">(io: <span>*</span>, socket: <span>*</span>, roomName: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>)</span>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber124">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/serverinit.js.html#lineNumber126">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initRoom} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber124">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {initRoom} from &apos;<span><a href="file/src/server/utils/serverinit.js.html#lineNumber126">atomblast.io/src/server/utils/serverinit.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Run when the first person joins a new room that has not been initialized yet.</p>
@@ -4424,10 +4546,17 @@ Best used with numbers or strings.</p>
     <tbody>
     
     <tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">io</td>
+      <td data-ice="type" class="code"><span>*</span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>The socket.io server instance</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
       <td data-ice="name" class="code" data-depth="0">socket</td>
       <td data-ice="type" class="code"><span>*</span></td>
       <td data-ice="appendix"></td>
-      <td data-ice="description"><p>socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)</p>
+      <td data-ice="description"><p>socket.io instance of the first player</p>
 </td>
     </tr>
 <tr data-ice="property" data-depth="0">
@@ -4471,11 +4600,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber299">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber327">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isFocused} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber299">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isFocused} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber327">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>If the document is Focused return true otherwise false</p>
@@ -4527,11 +4656,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber185">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/global.js.html#lineNumber192">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isInBounds} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber185">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isInBounds} from &apos;<span><a href="file/src/client/js/global.js.html#lineNumber192">atomblast.io/src/client/js/global.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Returns true if the object parameter is within the map boundaries.</p>
@@ -4672,11 +4801,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber22">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber24">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {loadTextures} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber22">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {loadTextures} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber24">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -4715,11 +4844,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber362">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber392">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseDownHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber362">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseDownHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber392">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Called on mouse down from app.js</p>
@@ -4776,11 +4905,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber352">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber382">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseUpHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber352">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {mouseUpHandler} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber382">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Called on mouse up from app.js</p>
@@ -4837,11 +4966,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber385">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber423">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {movePlayer} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber385">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {movePlayer} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber423">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Moves the player by changing its velocity.</p>
@@ -4898,11 +5027,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber342">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber387">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {quitGame} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber342">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {quitGame} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber387">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Transitions from in-game displays to the main menu.</p>
@@ -4966,11 +5095,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber88">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/obj/create.js.html#lineNumber89">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {requestCreateCompound} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber88">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {requestCreateCompound} from &apos;<span><a href="file/src/client/js/obj/create.js.html#lineNumber89">atomblast.io/src/client/js/obj/create.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Creates a Compound by sending a request to the server.</p>
@@ -5050,6 +5179,50 @@ Best used with numbers or strings.</p>
   
 </div>
 <div class="detail" data-ice="detail">
+  <h3 data-ice="anchor" id="static-function-resetAim">
+    <span class="access" data-ice="access">public</span>
+    
+    
+    
+    
+    
+    <span class="code" data-ice="name">resetAim</span><span class="code" data-ice="signature">()</span>
+    <span class="right-info">
+      
+      
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber414">source</a></span></span>
+    </span>
+  </h3>
+
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {resetAim} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber414">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  
+  
+  <div data-ice="description"><p>Resets the keyboard aim offset when the mouse moves.</p>
+</div>
+
+  
+
+  <div data-ice="properties">
+</div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+</div>
+<div class="detail" data-ice="detail">
   <h3 data-ice="anchor" id="static-function-roomMatchmaker">
     <span class="access" data-ice="access">public</span>
     
@@ -5057,18 +5230,19 @@ Best used with numbers or strings.</p>
     
     
     
-    <span class="code" data-ice="name">roomMatchmaker</span><span class="code" data-ice="signature">(socket: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, team: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): <span>*</span></span>
+    <span class="code" data-ice="name">roomMatchmaker</span><span class="code" data-ice="signature">(socket: <span>*</span>, io: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, team: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>): {room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, team: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, validJoin: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span>}</span>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/matchmaker.js.html#lineNumber13">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/matchmaker.js.html#lineNumber14">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {roomMatchmaker} from &apos;<span><a href="file/src/server/utils/matchmaker.js.html#lineNumber13">atomblast.io/src/server/utils/matchmaker.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {roomMatchmaker} from &apos;<span><a href="file/src/server/utils/matchmaker.js.html#lineNumber14">atomblast.io/src/server/utils/matchmaker.js</a></span>&apos;</code></pre></div>
   
   
-  <div data-ice="description"><p>Matchmaking system for public matches. Runs after initial socket.io server connection, but before connecting to a server.</p>
+  <div data-ice="description"><p>Matchmaking system for public and private matches. Runs after initial socket.io
+server connection, but before initializing the player.</p>
 </div>
 
   
@@ -5086,6 +5260,13 @@ Best used with numbers or strings.</p>
       <td data-ice="type" class="code"><span>*</span></td>
       <td data-ice="appendix"></td>
       <td data-ice="description"><p>socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">io</td>
+      <td data-ice="type" class="code"><span>*</span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>The socket.io server instance</p>
 </td>
     </tr>
 <tr data-ice="property" data-depth="0">
@@ -5112,8 +5293,8 @@ Best used with numbers or strings.</p>
     <table>
       <tbody>
         <tr>
-          <td class="return-type code" data-ice="returnType"><span>*</span></td>
-          <td class="return-desc" data-ice="returnDescription"><p>The new room that has been assigned</p>
+          <td class="return-type code" data-ice="returnType">{room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, team: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, validJoin: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span>}</td>
+          <td class="return-desc" data-ice="returnDescription"><p>Assigned room/team and join status</p>
 </td>
         </tr>
       </tbody>
@@ -5224,11 +5405,11 @@ Best used with numbers or strings.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber247">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/server.js.html#lineNumber259">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {setField} from &apos;<span><a href="file/src/server/server.js.html#lineNumber247">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {setField} from &apos;<span><a href="file/src/server/server.js.html#lineNumber259">atomblast.io/src/server/server.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Sets a new value for a protected server field.
@@ -5294,11 +5475,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber337">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber367">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {setIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber337">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {setIngame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber367">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Sets the value of inGame</p>
@@ -5355,11 +5536,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber372">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber420">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {showElement} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber372">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {showElement} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber420">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Displays a hidden element</p>
@@ -5416,11 +5597,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber270">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber298">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {showGameUI} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber270">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {showGameUI} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber298">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Call this function to hide loading div and show UI</p>
@@ -5460,11 +5641,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/serverutils.js.html#lineNumber63">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/serverutils.js.html#lineNumber75">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {smartEmit} from &apos;<span><a href="file/src/server/utils/serverutils.js.html#lineNumber63">atomblast.io/src/server/utils/serverutils.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {smartEmit} from &apos;<span><a href="file/src/server/utils/serverutils.js.html#lineNumber75">atomblast.io/src/server/utils/serverutils.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -5728,23 +5909,54 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     
     
     
-    <span class="code" data-ice="name">splash</span><span class="code" data-ice="signature">()</span>
+    <span class="code" data-ice="name">splash</span><span class="code" data-ice="signature">(data: <span>*</span>, room: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, socket: <span>*</span>)</span>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber228">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/ondamage.js.html#lineNumber233">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {splash} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber228">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {splash} from &apos;<span><a href="file/src/server/utils/ondamage.js.html#lineNumber233">atomblast.io/src/server/utils/ondamage.js</a></span>&apos;</code></pre></div>
   
   
-  <div data-ice="description"><p>TODO</p>
+  <div data-ice="description"><p>Deals splash damage to enemy players in a radius and emits an explosion effect (#46).</p>
 </div>
 
   
 
-  <div data-ice="properties">
+  <div data-ice="properties"><div data-ice="properties">
+  <h4 data-ice="title">Params:</h4>
+  <table class="params">
+    <thead>
+    <tr><td>Name</td><td>Type</td><td>Attribute</td><td>Description</td></tr>
+    </thead>
+    <tbody>
+    
+    <tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">data</td>
+      <td data-ice="type" class="code"><span>*</span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>Contains posX, posY, damage, radius, sentBy, excluded (player id), effect (boolean)</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">room</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>This room.</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">socket</td>
+      <td data-ice="type" class="code"><span>*</span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>This socket.</p>
+</td>
+    </tr>
+</tbody>
+  </table>
+</div>
 </div>
 
   
@@ -5776,11 +5988,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber308">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/pixigame.js.html#lineNumber336">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {startGame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber308">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {startGame} from &apos;<span><a href="file/src/client/js/pixigame.js.html#lineNumber336">atomblast.io/src/client/js/pixigame.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Starts the game after lobby closes.</p>
@@ -5844,11 +6056,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber79">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/server/utils/compound.js.html#lineNumber77">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {tickCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber79">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {tickCompound} from &apos;<span><a href="file/src/server/utils/compound.js.html#lineNumber77">atomblast.io/src/server/utils/compound.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Checks compound behavior based on compound type. Runs once a frame.</p>
@@ -5919,11 +6131,11 @@ Adopted from <a href="https://stackoverflow.com/questions/18936915/dynamically-s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber446">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber498">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateAtomList} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber446">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateAtomList} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber498">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Updates the list of atoms that the player holds.
@@ -5981,11 +6193,11 @@ Only updates the entry for the particular ID given.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber469">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber521">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateCompoundButtons} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber469">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateCompoundButtons} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber521">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   
@@ -6041,11 +6253,11 @@ Only updates the entry for the particular ID given.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber519">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber605">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateLobby} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber519">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateLobby} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber605">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Run on new player join to sync lobby information</p>
@@ -6102,11 +6314,11 @@ Only updates the entry for the particular ID given.</p>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber504">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/client/js/app.js.html#lineNumber556">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateScores} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber504">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {updateScores} from &apos;<span><a href="file/src/client/js/app.js.html#lineNumber556">atomblast.io/src/client/js/app.js</a></span>&apos;</code></pre></div>
   
   
   <div data-ice="description"><p>Updates the team scoreboard and the local player&apos;s individual score on screen.</p>

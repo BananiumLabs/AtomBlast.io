@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -114,10 +116,11 @@
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/client/js/socket.js</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { GLOBAL, generateID } from &apos;./global&apos;
-import { cookieInputs, quitGame, updateLobby, updateScores, hideElement, displayWinner, updateAtomList } from &apos;./app&apos;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import * as PIXI from &apos;pixi.js&apos;
+import { GLOBAL, generateID } from &apos;./global&apos;
+import { cookieInputs, quitGame, updateLobby, updateScores, hideElement, displayWinner, updateAtomList, updateCompoundButtons } from &apos;./app&apos;
 import ChatClient from &apos;./lib/chat-client&apos;
-import { loadTextures, app, createPlayer, isSetup, startGame, setIngame, spritesheet } from &apos;./pixigame&apos;
+import { loadTextures, app, createPlayer, isSetup, startGame, setIngame, spritesheet, screenCenterX, screenCenterY, player } from &apos;./pixigame&apos;
 import { createRenderAtom, createRenderCompound } from &apos;./obj/create&apos;
 import { DamageIndicator } from &apos;./obj/damageindicator&apos;
 
@@ -229,7 +232,7 @@ function setupSocket() {
 	chat.registerFunctions()
 
 	// Setup listeners
-	setupSocketConnection()
+	setupSocketConnection(chat)
 	setupSocketInfo(chat)
 	setupSocketObjectRetrieval()
 
@@ -279,6 +282,8 @@ function setupSocketObjectRetrieval() {
 									for (let atom in objRef.atomList) {
 										updateAtomList(atom)
 									}
+									document.getElementById(&apos;health-value&apos;).innerHTML = Math.max(0, Math.round(objRef.health))
+									document.getElementById(&apos;shield-value&apos;).innerHTML = objRef.shield
 								}
 							}
 							if (objType === &apos;compounds&apos; &amp;&amp; objRef.ignited) {
@@ -378,7 +383,7 @@ function setupSocketObjectRetrieval() {
  * Sets up socket connection listeners.
  * Run in setupSocket().
  */
-function setupSocketConnection() {
+function setupSocketConnection(chat) {
 	// On Connection Failure
 	socket.on(&apos;reconnect_failed&apos;, () =&gt; {
 		alert(&apos;You have lost connection to the server!&apos;)
@@ -399,8 +404,8 @@ function setupSocketConnection() {
 
 	socket.on(&apos;disconnectedPlayer&apos;, (data) =&gt; {
 		console.log(&apos;Player &apos; + data.id + &apos; has disconnected&apos;)
-		chat.addSystemLine(&apos;Player &apos; + objects.players[data.id].name + &apos; has disconnected&apos;)
 		if (objects.players[data.id] !== undefined) {
+			chat.addSystemLine(&apos;Player &apos; + objects.players[data.id].name + &apos; has disconnected&apos;)
 			objects.players[data.id].hide()
 			delete objects.players[data.id]
 		}
@@ -465,8 +470,7 @@ function setupSocketInfo(chat) {
 		console.log(&apos;You Died!&apos;)
 		objects.players[socket.id].setData(data.posX, data.posY, data.vx, data.vy)
 		socket.emit(&apos;verifyPlayerDeath&apos;, { id: socket.id })
-		console.log(objects.players[socket.id])
-		updateAtomList()
+		updateCompoundButtons()
 	})
 
 	// Another player died
@@ -516,6 +520,24 @@ function setupSocketInfo(chat) {
 			app.stage.removeChild(objects.di[randID])
 			delete objects.di[randID]
 		}, 1000)
+	})
+
+	// Explosion / splash effect (#46)
+	socket.on(&apos;serverSendExplosion&apos;, (data) =&gt; {
+		if (player === undefined || spritesheet === undefined || spritesheet.textures[&apos;explosion.png&apos;] === undefined) {
+			return
+		}
+		let radius = data.radius || GLOBAL.SPLASH_RADIUS
+		let effect = new PIXI.Sprite(spritesheet.textures[&apos;explosion.png&apos;])
+		effect.anchor.set(0.5, 0.5)
+		effect.width = effect.height = radius * 2
+		effect.x = screenCenterX + data.posX - player.posX
+		effect.y = screenCenterY + player.posY - data.posY
+		app.stage.addChild(effect)
+		setTimeout(() =&gt; {
+			app.stage.removeChild(effect)
+			effect.destroy()
+		}, 400)
 	})
 }
 

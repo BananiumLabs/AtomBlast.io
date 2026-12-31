@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -119,14 +121,31 @@ import { deleteObject, getField, setField, incrementField } from &apos;../server
 import { collisionDetect } from &apos;./collision&apos;
 import { tickCompound } from &apos;./compound&apos;
 import { Socket } from &apos;net&apos;
-import { smartEmit } from &apos;./serverutils&apos;
+import { smartEmit, clearRoomLoop } from &apos;./serverutils&apos;
 
 /**
  * Runs once a frame, per ROOM. Refactored 4/8/19 from player to room.
- * @param {*} socket socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
+ * Uses any connected socket in the room so the loop survives the host disconnecting.
+ * @param {*} io The socket.io server instance
  * @param {string} room The name of the room
  */
-export function frameSync(socket, room) {
+export function frameSync(io, room) {
+	if (getField([&apos;rooms&apos;, room]) === undefined) {
+		clearRoomLoop(room)
+		return
+	}
+
+	let adapterRoom = io.sockets.adapter.rooms[room]
+	if (adapterRoom === undefined || Object.keys(adapterRoom.sockets).length === 0) {
+		clearRoomLoop(room)
+		return
+	}
+
+	let socket = io.sockets.connected[Object.keys(adapterRoom.sockets)[0]]
+	if (socket === undefined || !socket.connected) {
+		return
+	}
+
 	if (socket.connected) {
 		// Increment frame count in the room
 		incrementField(1, [&apos;rooms&apos;, room, &apos;time&apos;, &apos;frames&apos;])

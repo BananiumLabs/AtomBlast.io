@@ -96,6 +96,12 @@ window.esdocSearchIndex = [
     "function"
   ],
   [
+    "atomblast.io/src/server/utils/serverutils.js~clearroomloop",
+    "function/index.html#static-function-clearRoomLoop",
+    "<span>clearRoomLoop</span> <span class=\"search-result-import-path\">atomblast.io/src/server/utils/serverutils.js</span>",
+    "function"
+  ],
+  [
     "atomblast.io/src/server/utils/collision.js~collisiondetect",
     "function/index.html#static-function-collisionDetect",
     "<span>collisionDetect</span> <span class=\"search-result-import-path\">atomblast.io/src/server/utils/collision.js</span>",
@@ -363,6 +369,12 @@ window.esdocSearchIndex = [
     "atomblast.io/src/client/js/obj/create.js~requestcreatecompound",
     "function/index.html#static-function-requestCreateCompound",
     "<span>requestCreateCompound</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/obj/create.js</span>",
+    "function"
+  ],
+  [
+    "atomblast.io/src/client/js/pixigame.js~resetaim",
+    "function/index.html#static-function-resetAim",
+    "<span>resetAim</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/pixigame.js</span>",
     "function"
   ],
   [

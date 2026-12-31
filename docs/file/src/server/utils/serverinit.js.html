@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -120,6 +122,7 @@ import { generateID, GLOBAL } from &apos;../../client/js/global&apos;
 import { spawnAtomAtVent } from &apos;./atoms&apos;
 import colors from &apos;colors&apos; // Console colors :D
 import { frameSync } from &apos;./framesync&apos;
+import { clearRoomLoop } from &apos;./serverutils&apos;
 
 /**
  * Methods to run on server initialization and player connect initialization.
@@ -234,10 +237,11 @@ export function initPlayer(socket, room, team) {
 
 /**
  * Run when the first person joins a new room that has not been initialized yet.
- * @param {*} socket socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
+ * @param {*} io The socket.io server instance
+ * @param {*} socket socket.io instance of the first player
  * @param {string} roomName The name of the room
  */
-export function initRoom(socket, roomName) {
+export function initRoom(io, socket, roomName) {
 	console.log(&apos;[Server] &apos;.bold.blue + &apos;Setting up room &apos;.yellow + (&apos;&apos; + roomName).bold.red + &apos; as type &apos; + socket.handshake.query.roomType)
 	setField({
 		joinable: true,
@@ -245,6 +249,7 @@ export function initRoom(socket, roomName) {
 		atoms: {},
 		compounds: {},
 		type: socket.handshake.query.roomType,
+		frameInterval: null,
 		time: {
 			frames: 0,
 			minutes: 0,
@@ -253,11 +258,11 @@ export function initRoom(socket, roomName) {
 		}
 	}, [&apos;rooms&apos;, roomName])
 
-	// Start frame sync
-	// Setup room sync- once a frame
-	setInterval(() =&gt; {
-		frameSync(socket, roomName)
-	}, 1000 / 60)
+	// Start frame sync for the room, independent of any single socket
+	clearRoomLoop(roomName)
+	setField(setInterval(() =&gt; {
+		frameSync(io, roomName)
+	}, 1000 / GLOBAL.FRAME_RATE), [&apos;rooms&apos;, roomName, &apos;frameInterval&apos;])
 }
 </code></pre>
 

@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 5915,
+  "end": 5896,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 5915,
+    "end": 5896,
     "loc": {
       "start": {
         "line": 1,
@@ -31,7 +31,7 @@
       {
         "type": "ExportNamedDeclaration",
         "start": 710,
-        "end": 4783,
+        "end": 4764,
         "loc": {
           "start": {
             "line": 14,
@@ -47,7 +47,7 @@
         "declaration": {
           "type": "VariableDeclaration",
           "start": 717,
-          "end": 4783,
+          "end": 4764,
           "loc": {
             "start": {
               "line": 14,
@@ -62,7 +62,7 @@
             {
               "type": "VariableDeclarator",
               "start": 723,
-              "end": 4783,
+              "end": 4764,
               "loc": {
                 "start": {
                   "line": 14,
@@ -94,7 +94,7 @@
               "init": {
                 "type": "ObjectExpression",
                 "start": 736,
-                "end": 4783,
+                "end": 4764,
                 "loc": {
                   "start": {
                     "line": 14,
@@ -9335,7 +9335,7 @@
                   {
                     "type": "ObjectProperty",
                     "start": 4244,
-                    "end": 4503,
+                    "end": 4500,
                     "loc": {
                       "start": {
                         "line": 219,
@@ -9369,7 +9369,7 @@
                     "value": {
                       "type": "ObjectExpression",
                       "start": 4253,
-                      "end": 4503,
+                      "end": 4500,
                       "loc": {
                         "start": {
                           "line": 219,
@@ -9545,7 +9545,7 @@
                         {
                           "type": "ObjectProperty",
                           "start": 4363,
-                          "end": 4385,
+                          "end": 4382,
                           "loc": {
                             "start": {
                               "line": 223,
@@ -9553,7 +9553,7 @@
                             },
                             "end": {
                               "line": 223,
-                              "column": 24
+                              "column": 21
                             }
                           },
                           "method": false,
@@ -9579,7 +9579,7 @@
                           "value": {
                             "type": "StringLiteral",
                             "start": 4372,
-                            "end": 4385,
+                            "end": 4382,
                             "loc": {
                               "start": {
                                 "line": 223,
@@ -9587,20 +9587,20 @@
                               },
                               "end": {
                                 "line": 223,
-                                "column": 24
+                                "column": 21
                               }
                             },
                             "extra": {
-                              "rawValue": "cyanide.png",
-                              "raw": "'cyanide.png'"
+                              "rawValue": "gas3.png",
+                              "raw": "'gas3.png'"
                             },
-                            "value": "cyanide.png"
+                            "value": "gas3.png"
                           }
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4389,
-                          "end": 4402,
+                          "start": 4386,
+                          "end": 4399,
                           "loc": {
                             "start": {
                               "line": 224,
@@ -9616,8 +9616,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4389,
-                            "end": 4393,
+                            "start": 4386,
+                            "end": 4390,
                             "loc": {
                               "start": {
                                 "line": 224,
@@ -9633,8 +9633,8 @@
                           },
                           "value": {
                             "type": "StringLiteral",
-                            "start": 4395,
-                            "end": 4402,
+                            "start": 4392,
+                            "end": 4399,
                             "loc": {
                               "start": {
                                 "line": 224,
@@ -9654,8 +9654,8 @@
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4406,
-                          "end": 4467,
+                          "start": 4403,
+                          "end": 4464,
                           "loc": {
                             "start": {
                               "line": 225,
@@ -9671,8 +9671,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4406,
-                            "end": 4412,
+                            "start": 4403,
+                            "end": 4409,
                             "loc": {
                               "start": {
                                 "line": 225,
@@ -9688,8 +9688,8 @@
                           },
                           "value": {
                             "type": "ObjectExpression",
-                            "start": 4414,
-                            "end": 4467,
+                            "start": 4411,
+                            "end": 4464,
                             "loc": {
                               "start": {
                                 "line": 225,
@@ -9703,8 +9703,8 @@
                             "properties": [
                               {
                                 "type": "ObjectProperty",
-                                "start": 4419,
-                                "end": 4427,
+                                "start": 4416,
+                                "end": 4424,
                                 "loc": {
                                   "start": {
                                     "line": 226,
@@ -9720,8 +9720,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4419,
-                                  "end": 4424,
+                                  "start": 4416,
+                                  "end": 4421,
                                   "loc": {
                                     "start": {
                                       "line": 226,
@@ -9737,8 +9737,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4426,
-                                  "end": 4427,
+                                  "start": 4423,
+                                  "end": 4424,
                                   "loc": {
                                     "start": {
                                       "line": 226,
@@ -9758,8 +9758,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 4432,
-                                "end": 4449,
+                                "start": 4429,
+                                "end": 4446,
                                 "loc": {
                                   "start": {
                                     "line": 227,
@@ -9775,8 +9775,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4432,
-                                  "end": 4444,
+                                  "start": 4429,
+                                  "end": 4441,
                                   "loc": {
                                     "start": {
                                       "line": 227,
@@ -9792,8 +9792,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4446,
-                                  "end": 4449,
+                                  "start": 4443,
+                                  "end": 4446,
                                   "loc": {
                                     "start": {
                                       "line": 227,
@@ -9813,8 +9813,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 4454,
-                                "end": 4463,
+                                "start": 4451,
+                                "end": 4460,
                                 "loc": {
                                   "start": {
                                     "line": 228,
@@ -9830,8 +9830,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4454,
-                                  "end": 4458,
+                                  "start": 4451,
+                                  "end": 4455,
                                   "loc": {
                                     "start": {
                                       "line": 228,
@@ -9847,8 +9847,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4460,
-                                  "end": 4463,
+                                  "start": 4457,
+                                  "end": 4460,
                                   "loc": {
                                     "start": {
                                       "line": 228,
@@ -9871,8 +9871,8 @@
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4471,
-                          "end": 4500,
+                          "start": 4468,
+                          "end": 4497,
                           "loc": {
                             "start": {
                               "line": 230,
@@ -9888,8 +9888,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4471,
-                            "end": 4476,
+                            "start": 4468,
+                            "end": 4473,
                             "loc": {
                               "start": {
                                 "line": 230,
@@ -9905,8 +9905,8 @@
                           },
                           "value": {
                             "type": "ObjectExpression",
-                            "start": 4478,
-                            "end": 4500,
+                            "start": 4475,
+                            "end": 4497,
                             "loc": {
                               "start": {
                                 "line": 230,
@@ -9920,8 +9920,8 @@
                             "properties": [
                               {
                                 "type": "ObjectProperty",
-                                "start": 4483,
-                                "end": 4487,
+                                "start": 4480,
+                                "end": 4484,
                                 "loc": {
                                   "start": {
                                     "line": 231,
@@ -9937,8 +9937,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4483,
-                                  "end": 4484,
+                                  "start": 4480,
+                                  "end": 4481,
                                   "loc": {
                                     "start": {
                                       "line": 231,
@@ -9954,8 +9954,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4486,
-                                  "end": 4487,
+                                  "start": 4483,
+                                  "end": 4484,
                                   "loc": {
                                     "start": {
                                       "line": 231,
@@ -9975,8 +9975,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 4492,
-                                "end": 4496,
+                                "start": 4489,
+                                "end": 4493,
                                 "loc": {
                                   "start": {
                                     "line": 232,
@@ -9992,8 +9992,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4492,
-                                  "end": 4493,
+                                  "start": 4489,
+                                  "end": 4490,
                                   "loc": {
                                     "start": {
                                       "line": 232,
@@ -10009,8 +10009,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4495,
-                                  "end": 4496,
+                                  "start": 4492,
+                                  "end": 4493,
                                   "loc": {
                                     "start": {
                                       "line": 232,
@@ -10036,8 +10036,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 4506,
-                    "end": 4781,
+                    "start": 4503,
+                    "end": 4762,
                     "loc": {
                       "start": {
                         "line": 235,
@@ -10053,8 +10053,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 4506,
-                      "end": 4516,
+                      "start": 4503,
+                      "end": 4513,
                       "loc": {
                         "start": {
                           "line": 235,
@@ -10070,8 +10070,8 @@
                     },
                     "value": {
                       "type": "ObjectExpression",
-                      "start": 4518,
-                      "end": 4781,
+                      "start": 4515,
+                      "end": 4762,
                       "loc": {
                         "start": {
                           "line": 235,
@@ -10085,8 +10085,8 @@
                       "properties": [
                         {
                           "type": "ObjectProperty",
-                          "start": 4522,
-                          "end": 4541,
+                          "start": 4519,
+                          "end": 4538,
                           "loc": {
                             "start": {
                               "line": 236,
@@ -10102,8 +10102,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4522,
-                            "end": 4526,
+                            "start": 4519,
+                            "end": 4523,
                             "loc": {
                               "start": {
                                 "line": 236,
@@ -10119,8 +10119,8 @@
                           },
                           "value": {
                             "type": "StringLiteral",
-                            "start": 4528,
-                            "end": 4541,
+                            "start": 4525,
+                            "end": 4538,
                             "loc": {
                               "start": {
                                 "line": 236,
@@ -10140,8 +10140,8 @@
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4545,
-                          "end": 4559,
+                          "start": 4542,
+                          "end": 4556,
                           "loc": {
                             "start": {
                               "line": 237,
@@ -10157,8 +10157,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4545,
-                            "end": 4553,
+                            "start": 4542,
+                            "end": 4550,
                             "loc": {
                               "start": {
                                 "line": 237,
@@ -10174,8 +10174,8 @@
                           },
                           "value": {
                             "type": "BooleanLiteral",
-                            "start": 4555,
-                            "end": 4559,
+                            "start": 4552,
+                            "end": 4556,
                             "loc": {
                               "start": {
                                 "line": 237,
@@ -10191,8 +10191,8 @@
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4563,
-                          "end": 4615,
+                          "start": 4560,
+                          "end": 4612,
                           "loc": {
                             "start": {
                               "line": 238,
@@ -10208,8 +10208,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4563,
-                            "end": 4570,
+                            "start": 4560,
+                            "end": 4567,
                             "loc": {
                               "start": {
                                 "line": 238,
@@ -10225,8 +10225,8 @@
                           },
                           "value": {
                             "type": "StringLiteral",
-                            "start": 4572,
-                            "end": 4615,
+                            "start": 4569,
+                            "end": 4612,
                             "loc": {
                               "start": {
                                 "line": 238,
@@ -10246,8 +10246,8 @@
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4619,
-                          "end": 4654,
+                          "start": 4616,
+                          "end": 4635,
                           "loc": {
                             "start": {
                               "line": 239,
@@ -10255,7 +10255,7 @@
                             },
                             "end": {
                               "line": 239,
-                              "column": 37
+                              "column": 21
                             }
                           },
                           "method": false,
@@ -10263,8 +10263,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4619,
-                            "end": 4626,
+                            "start": 4616,
+                            "end": 4623,
                             "loc": {
                               "start": {
                                 "line": 239,
@@ -10280,8 +10280,8 @@
                           },
                           "value": {
                             "type": "StringLiteral",
-                            "start": 4628,
-                            "end": 4654,
+                            "start": 4625,
+                            "end": 4635,
                             "loc": {
                               "start": {
                                 "line": 239,
@@ -10289,20 +10289,20 @@
                               },
                               "end": {
                                 "line": 239,
-                                "column": 37
+                                "column": 21
                               }
                             },
                             "extra": {
-                              "rawValue": "compound_PLACEHOLDER.png",
-                              "raw": "'compound_PLACEHOLDER.png'"
+                              "rawValue": "gas2.png",
+                              "raw": "'gas2.png'"
                             },
-                            "value": "compound_PLACEHOLDER.png"
+                            "value": "gas2.png"
                           }
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4658,
-                          "end": 4670,
+                          "start": 4639,
+                          "end": 4651,
                           "loc": {
                             "start": {
                               "line": 240,
@@ -10318,8 +10318,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4658,
-                            "end": 4662,
+                            "start": 4639,
+                            "end": 4643,
                             "loc": {
                               "start": {
                                 "line": 240,
@@ -10335,8 +10335,8 @@
                           },
                           "value": {
                             "type": "StringLiteral",
-                            "start": 4664,
-                            "end": 4670,
+                            "start": 4645,
+                            "end": 4651,
                             "loc": {
                               "start": {
                                 "line": 240,
@@ -10356,8 +10356,8 @@
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4674,
-                          "end": 4736,
+                          "start": 4655,
+                          "end": 4717,
                           "loc": {
                             "start": {
                               "line": 241,
@@ -10373,8 +10373,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4674,
-                            "end": 4680,
+                            "start": 4655,
+                            "end": 4661,
                             "loc": {
                               "start": {
                                 "line": 241,
@@ -10390,8 +10390,8 @@
                           },
                           "value": {
                             "type": "ObjectExpression",
-                            "start": 4682,
-                            "end": 4736,
+                            "start": 4663,
+                            "end": 4717,
                             "loc": {
                               "start": {
                                 "line": 241,
@@ -10405,8 +10405,8 @@
                             "properties": [
                               {
                                 "type": "ObjectProperty",
-                                "start": 4687,
-                                "end": 4705,
+                                "start": 4668,
+                                "end": 4686,
                                 "loc": {
                                   "start": {
                                     "line": 242,
@@ -10422,8 +10422,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4687,
-                                  "end": 4702,
+                                  "start": 4668,
+                                  "end": 4683,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -10439,8 +10439,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4704,
-                                  "end": 4705,
+                                  "start": 4685,
+                                  "end": 4686,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -10460,8 +10460,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 4710,
-                                "end": 4719,
+                                "start": 4691,
+                                "end": 4700,
                                 "loc": {
                                   "start": {
                                     "line": 243,
@@ -10477,8 +10477,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4710,
-                                  "end": 4714,
+                                  "start": 4691,
+                                  "end": 4695,
                                   "loc": {
                                     "start": {
                                       "line": 243,
@@ -10494,8 +10494,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4716,
-                                  "end": 4719,
+                                  "start": 4697,
+                                  "end": 4700,
                                   "loc": {
                                     "start": {
                                       "line": 243,
@@ -10515,8 +10515,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 4724,
-                                "end": 4732,
+                                "start": 4705,
+                                "end": 4713,
                                 "loc": {
                                   "start": {
                                     "line": 244,
@@ -10532,8 +10532,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4724,
-                                  "end": 4729,
+                                  "start": 4705,
+                                  "end": 4710,
                                   "loc": {
                                     "start": {
                                       "line": 244,
@@ -10549,8 +10549,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4731,
-                                  "end": 4732,
+                                  "start": 4712,
+                                  "end": 4713,
                                   "loc": {
                                     "start": {
                                       "line": 244,
@@ -10573,8 +10573,8 @@
                         },
                         {
                           "type": "ObjectProperty",
-                          "start": 4740,
-                          "end": 4778,
+                          "start": 4721,
+                          "end": 4759,
                           "loc": {
                             "start": {
                               "line": 246,
@@ -10590,8 +10590,8 @@
                           "computed": false,
                           "key": {
                             "type": "Identifier",
-                            "start": 4740,
-                            "end": 4745,
+                            "start": 4721,
+                            "end": 4726,
                             "loc": {
                               "start": {
                                 "line": 246,
@@ -10607,8 +10607,8 @@
                           },
                           "value": {
                             "type": "ObjectExpression",
-                            "start": 4747,
-                            "end": 4778,
+                            "start": 4728,
+                            "end": 4759,
                             "loc": {
                               "start": {
                                 "line": 246,
@@ -10622,8 +10622,8 @@
                             "properties": [
                               {
                                 "type": "ObjectProperty",
-                                "start": 4752,
-                                "end": 4756,
+                                "start": 4733,
+                                "end": 4737,
                                 "loc": {
                                   "start": {
                                     "line": 247,
@@ -10639,8 +10639,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4752,
-                                  "end": 4753,
+                                  "start": 4733,
+                                  "end": 4734,
                                   "loc": {
                                     "start": {
                                       "line": 247,
@@ -10656,8 +10656,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4755,
-                                  "end": 4756,
+                                  "start": 4736,
+                                  "end": 4737,
                                   "loc": {
                                     "start": {
                                       "line": 247,
@@ -10677,8 +10677,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 4761,
-                                "end": 4765,
+                                "start": 4742,
+                                "end": 4746,
                                 "loc": {
                                   "start": {
                                     "line": 248,
@@ -10694,8 +10694,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4761,
-                                  "end": 4762,
+                                  "start": 4742,
+                                  "end": 4743,
                                   "loc": {
                                     "start": {
                                       "line": 248,
@@ -10711,8 +10711,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4764,
-                                  "end": 4765,
+                                  "start": 4745,
+                                  "end": 4746,
                                   "loc": {
                                     "start": {
                                       "line": 248,
@@ -10732,8 +10732,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 4770,
-                                "end": 4774,
+                                "start": 4751,
+                                "end": 4755,
                                 "loc": {
                                   "start": {
                                     "line": 249,
@@ -10749,8 +10749,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 4770,
-                                  "end": 4771,
+                                  "start": 4751,
+                                  "end": 4752,
                                   "loc": {
                                     "start": {
                                       "line": 249,
@@ -10766,8 +10766,8 @@
                                 },
                                 "value": {
                                   "type": "NumericLiteral",
-                                  "start": 4773,
-                                  "end": 4774,
+                                  "start": 4754,
+                                  "end": 4755,
                                   "loc": {
                                     "start": {
                                       "line": 249,
@@ -10794,8 +10794,8 @@
                       {
                         "type": "CommentBlock",
                         "value": "*\n * Contains descriptions for the different types of compounds (acid, stream, etc)\n ",
-                        "start": 4785,
-                        "end": 4874,
+                        "start": 4766,
+                        "end": 4855,
                         "loc": {
                           "start": {
                             "line": 254,
@@ -10839,8 +10839,8 @@
             {
               "type": "CommentBlock",
               "value": "*\n * Contains descriptions for the different types of compounds (acid, stream, etc)\n ",
-              "start": 4785,
-              "end": 4874,
+              "start": 4766,
+              "end": 4855,
               "loc": {
                 "start": {
                   "line": 254,
@@ -10876,8 +10876,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * Contains descriptions for the different types of compounds (acid, stream, etc)\n ",
-            "start": 4785,
-            "end": 4874,
+            "start": 4766,
+            "end": 4855,
             "loc": {
               "start": {
                 "line": 254,
@@ -10893,8 +10893,8 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 4875,
-        "end": 5914,
+        "start": 4856,
+        "end": 5895,
         "loc": {
           "start": {
             "line": 257,
@@ -10909,8 +10909,8 @@
         "source": null,
         "declaration": {
           "type": "VariableDeclaration",
-          "start": 4882,
-          "end": 5914,
+          "start": 4863,
+          "end": 5895,
           "loc": {
             "start": {
               "line": 257,
@@ -10924,8 +10924,8 @@
           "declarations": [
             {
               "type": "VariableDeclarator",
-              "start": 4888,
-              "end": 5914,
+              "start": 4869,
+              "end": 5895,
               "loc": {
                 "start": {
                   "line": 257,
@@ -10938,8 +10938,8 @@
               },
               "id": {
                 "type": "Identifier",
-                "start": 4888,
-                "end": 4896,
+                "start": 4869,
+                "end": 4877,
                 "loc": {
                   "start": {
                     "line": 257,
@@ -10955,8 +10955,8 @@
               },
               "init": {
                 "type": "ObjectExpression",
-                "start": 4899,
-                "end": 5914,
+                "start": 4880,
+                "end": 5895,
                 "loc": {
                   "start": {
                     "line": 257,
@@ -10970,8 +10970,8 @@
                 "properties": [
                   {
                     "type": "ObjectProperty",
-                    "start": 4902,
-                    "end": 5005,
+                    "start": 4883,
+                    "end": 4986,
                     "loc": {
                       "start": {
                         "line": 258,
@@ -10987,8 +10987,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 4902,
-                      "end": 4911,
+                      "start": 4883,
+                      "end": 4892,
                       "loc": {
                         "start": {
                           "line": 258,
@@ -11004,8 +11004,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 4913,
-                      "end": 5005,
+                      "start": 4894,
+                      "end": 4986,
                       "loc": {
                         "start": {
                           "line": 258,
@@ -11025,8 +11025,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5008,
-                    "end": 5180,
+                    "start": 4989,
+                    "end": 5161,
                     "loc": {
                       "start": {
                         "line": 259,
@@ -11042,8 +11042,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5008,
-                      "end": 5014,
+                      "start": 4989,
+                      "end": 4995,
                       "loc": {
                         "start": {
                           "line": 259,
@@ -11059,8 +11059,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5016,
-                      "end": 5180,
+                      "start": 4997,
+                      "end": 5161,
                       "loc": {
                         "start": {
                           "line": 259,
@@ -11080,8 +11080,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5183,
-                    "end": 5277,
+                    "start": 5164,
+                    "end": 5258,
                     "loc": {
                       "start": {
                         "line": 260,
@@ -11097,8 +11097,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5183,
-                      "end": 5188,
+                      "start": 5164,
+                      "end": 5169,
                       "loc": {
                         "start": {
                           "line": 260,
@@ -11114,8 +11114,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5190,
-                      "end": 5277,
+                      "start": 5171,
+                      "end": 5258,
                       "loc": {
                         "start": {
                           "line": 260,
@@ -11135,8 +11135,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5280,
-                    "end": 5396,
+                    "start": 5261,
+                    "end": 5377,
                     "loc": {
                       "start": {
                         "line": 261,
@@ -11152,8 +11152,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5280,
-                      "end": 5285,
+                      "start": 5261,
+                      "end": 5266,
                       "loc": {
                         "start": {
                           "line": 261,
@@ -11169,8 +11169,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5287,
-                      "end": 5396,
+                      "start": 5268,
+                      "end": 5377,
                       "loc": {
                         "start": {
                           "line": 261,
@@ -11190,8 +11190,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5399,
-                    "end": 5455,
+                    "start": 5380,
+                    "end": 5436,
                     "loc": {
                       "start": {
                         "line": 262,
@@ -11207,8 +11207,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5399,
-                      "end": 5404,
+                      "start": 5380,
+                      "end": 5385,
                       "loc": {
                         "start": {
                           "line": 262,
@@ -11224,8 +11224,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5406,
-                      "end": 5455,
+                      "start": 5387,
+                      "end": 5436,
                       "loc": {
                         "start": {
                           "line": 262,
@@ -11245,8 +11245,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5458,
-                    "end": 5569,
+                    "start": 5439,
+                    "end": 5550,
                     "loc": {
                       "start": {
                         "line": 263,
@@ -11262,8 +11262,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5458,
-                      "end": 5465,
+                      "start": 5439,
+                      "end": 5446,
                       "loc": {
                         "start": {
                           "line": 263,
@@ -11279,8 +11279,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5467,
-                      "end": 5569,
+                      "start": 5448,
+                      "end": 5550,
                       "loc": {
                         "start": {
                           "line": 263,
@@ -11300,8 +11300,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5572,
-                    "end": 5656,
+                    "start": 5553,
+                    "end": 5637,
                     "loc": {
                       "start": {
                         "line": 264,
@@ -11317,8 +11317,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5572,
-                      "end": 5577,
+                      "start": 5553,
+                      "end": 5558,
                       "loc": {
                         "start": {
                           "line": 264,
@@ -11334,8 +11334,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5579,
-                      "end": 5656,
+                      "start": 5560,
+                      "end": 5637,
                       "loc": {
                         "start": {
                           "line": 264,
@@ -11355,8 +11355,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5659,
-                    "end": 5807,
+                    "start": 5640,
+                    "end": 5788,
                     "loc": {
                       "start": {
                         "line": 265,
@@ -11372,8 +11372,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5659,
-                      "end": 5663,
+                      "start": 5640,
+                      "end": 5644,
                       "loc": {
                         "start": {
                           "line": 265,
@@ -11389,8 +11389,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5665,
-                      "end": 5807,
+                      "start": 5646,
+                      "end": 5788,
                       "loc": {
                         "start": {
                           "line": 265,
@@ -11410,8 +11410,8 @@
                   },
                   {
                     "type": "ObjectProperty",
-                    "start": 5810,
-                    "end": 5912,
+                    "start": 5791,
+                    "end": 5893,
                     "loc": {
                       "start": {
                         "line": 266,
@@ -11427,8 +11427,8 @@
                     "computed": false,
                     "key": {
                       "type": "Identifier",
-                      "start": 5810,
-                      "end": 5814,
+                      "start": 5791,
+                      "end": 5795,
                       "loc": {
                         "start": {
                           "line": 266,
@@ -11444,8 +11444,8 @@
                     },
                     "value": {
                       "type": "StringLiteral",
-                      "start": 5816,
-                      "end": 5912,
+                      "start": 5797,
+                      "end": 5893,
                       "loc": {
                         "start": {
                           "line": 266,
@@ -11495,8 +11495,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * Contains descriptions for the different types of compounds (acid, stream, etc)\n ",
-      "start": 4785,
-      "end": 4874,
+      "start": 4766,
+      "end": 4855,
       "loc": {
         "start": {
           "line": 254,
@@ -29826,9 +29826,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "cyanide.png",
+      "value": "gas3.png",
       "start": 4372,
-      "end": 4385,
+      "end": 4382,
       "loc": {
         "start": {
           "line": 223,
@@ -29836,7 +29836,7 @@
         },
         "end": {
           "line": 223,
-          "column": 24
+          "column": 21
         }
       }
     },
@@ -29853,16 +29853,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4385,
-      "end": 4386,
+      "start": 4382,
+      "end": 4383,
       "loc": {
         "start": {
           "line": 223,
-          "column": 24
+          "column": 21
         },
         "end": {
           "line": 223,
-          "column": 25
+          "column": 22
         }
       }
     },
@@ -29879,8 +29879,8 @@
         "binop": null
       },
       "value": "type",
-      "start": 4389,
-      "end": 4393,
+      "start": 4386,
+      "end": 4390,
       "loc": {
         "start": {
           "line": 224,
@@ -29905,8 +29905,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4393,
-      "end": 4394,
+      "start": 4390,
+      "end": 4391,
       "loc": {
         "start": {
           "line": 224,
@@ -29932,8 +29932,8 @@
         "updateContext": null
       },
       "value": "toxic",
-      "start": 4395,
-      "end": 4402,
+      "start": 4392,
+      "end": 4399,
       "loc": {
         "start": {
           "line": 224,
@@ -29958,8 +29958,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4402,
-      "end": 4403,
+      "start": 4399,
+      "end": 4400,
       "loc": {
         "start": {
           "line": 224,
@@ -29984,8 +29984,8 @@
         "binop": null
       },
       "value": "params",
-      "start": 4406,
-      "end": 4412,
+      "start": 4403,
+      "end": 4409,
       "loc": {
         "start": {
           "line": 225,
@@ -30010,8 +30010,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4412,
-      "end": 4413,
+      "start": 4409,
+      "end": 4410,
       "loc": {
         "start": {
           "line": 225,
@@ -30035,8 +30035,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4414,
-      "end": 4415,
+      "start": 4411,
+      "end": 4412,
       "loc": {
         "start": {
           "line": 225,
@@ -30061,8 +30061,8 @@
         "binop": null
       },
       "value": "speed",
-      "start": 4419,
-      "end": 4424,
+      "start": 4416,
+      "end": 4421,
       "loc": {
         "start": {
           "line": 226,
@@ -30087,8 +30087,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4424,
-      "end": 4425,
+      "start": 4421,
+      "end": 4422,
       "loc": {
         "start": {
           "line": 226,
@@ -30114,8 +30114,8 @@
         "updateContext": null
       },
       "value": 2,
-      "start": 4426,
-      "end": 4427,
+      "start": 4423,
+      "end": 4424,
       "loc": {
         "start": {
           "line": 226,
@@ -30140,8 +30140,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4427,
-      "end": 4428,
+      "start": 4424,
+      "end": 4425,
       "loc": {
         "start": {
           "line": 226,
@@ -30166,8 +30166,8 @@
         "binop": null
       },
       "value": "splashDamage",
-      "start": 4432,
-      "end": 4444,
+      "start": 4429,
+      "end": 4441,
       "loc": {
         "start": {
           "line": 227,
@@ -30192,8 +30192,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4444,
-      "end": 4445,
+      "start": 4441,
+      "end": 4442,
       "loc": {
         "start": {
           "line": 227,
@@ -30219,8 +30219,8 @@
         "updateContext": null
       },
       "value": 0.2,
-      "start": 4446,
-      "end": 4449,
+      "start": 4443,
+      "end": 4446,
       "loc": {
         "start": {
           "line": 227,
@@ -30245,8 +30245,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4449,
-      "end": 4450,
+      "start": 4446,
+      "end": 4447,
       "loc": {
         "start": {
           "line": 227,
@@ -30271,8 +30271,8 @@
         "binop": null
       },
       "value": "size",
-      "start": 4454,
-      "end": 4458,
+      "start": 4451,
+      "end": 4455,
       "loc": {
         "start": {
           "line": 228,
@@ -30297,8 +30297,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4458,
-      "end": 4459,
+      "start": 4455,
+      "end": 4456,
       "loc": {
         "start": {
           "line": 228,
@@ -30324,8 +30324,8 @@
         "updateContext": null
       },
       "value": 100,
-      "start": 4460,
-      "end": 4463,
+      "start": 4457,
+      "end": 4460,
       "loc": {
         "start": {
           "line": 228,
@@ -30349,8 +30349,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4466,
-      "end": 4467,
+      "start": 4463,
+      "end": 4464,
       "loc": {
         "start": {
           "line": 229,
@@ -30375,8 +30375,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4467,
-      "end": 4468,
+      "start": 4464,
+      "end": 4465,
       "loc": {
         "start": {
           "line": 229,
@@ -30401,8 +30401,8 @@
         "binop": null
       },
       "value": "atoms",
-      "start": 4471,
-      "end": 4476,
+      "start": 4468,
+      "end": 4473,
       "loc": {
         "start": {
           "line": 230,
@@ -30427,8 +30427,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4476,
-      "end": 4477,
+      "start": 4473,
+      "end": 4474,
       "loc": {
         "start": {
           "line": 230,
@@ -30452,8 +30452,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4478,
-      "end": 4479,
+      "start": 4475,
+      "end": 4476,
       "loc": {
         "start": {
           "line": 230,
@@ -30478,8 +30478,8 @@
         "binop": null
       },
       "value": "c",
-      "start": 4483,
-      "end": 4484,
+      "start": 4480,
+      "end": 4481,
       "loc": {
         "start": {
           "line": 231,
@@ -30504,8 +30504,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4484,
-      "end": 4485,
+      "start": 4481,
+      "end": 4482,
       "loc": {
         "start": {
           "line": 231,
@@ -30531,8 +30531,8 @@
         "updateContext": null
       },
       "value": 1,
-      "start": 4486,
-      "end": 4487,
+      "start": 4483,
+      "end": 4484,
       "loc": {
         "start": {
           "line": 231,
@@ -30557,8 +30557,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4487,
-      "end": 4488,
+      "start": 4484,
+      "end": 4485,
       "loc": {
         "start": {
           "line": 231,
@@ -30583,8 +30583,8 @@
         "binop": null
       },
       "value": "n",
-      "start": 4492,
-      "end": 4493,
+      "start": 4489,
+      "end": 4490,
       "loc": {
         "start": {
           "line": 232,
@@ -30609,8 +30609,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4493,
-      "end": 4494,
+      "start": 4490,
+      "end": 4491,
       "loc": {
         "start": {
           "line": 232,
@@ -30636,8 +30636,8 @@
         "updateContext": null
       },
       "value": 1,
-      "start": 4495,
-      "end": 4496,
+      "start": 4492,
+      "end": 4493,
       "loc": {
         "start": {
           "line": 232,
@@ -30661,8 +30661,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4499,
-      "end": 4500,
+      "start": 4496,
+      "end": 4497,
       "loc": {
         "start": {
           "line": 233,
@@ -30686,8 +30686,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4502,
-      "end": 4503,
+      "start": 4499,
+      "end": 4500,
       "loc": {
         "start": {
           "line": 234,
@@ -30712,8 +30712,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4503,
-      "end": 4504,
+      "start": 4500,
+      "end": 4501,
       "loc": {
         "start": {
           "line": 234,
@@ -30738,8 +30738,8 @@
         "binop": null
       },
       "value": "nitricAcid",
-      "start": 4506,
-      "end": 4516,
+      "start": 4503,
+      "end": 4513,
       "loc": {
         "start": {
           "line": 235,
@@ -30764,8 +30764,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4516,
-      "end": 4517,
+      "start": 4513,
+      "end": 4514,
       "loc": {
         "start": {
           "line": 235,
@@ -30789,8 +30789,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4518,
-      "end": 4519,
+      "start": 4515,
+      "end": 4516,
       "loc": {
         "start": {
           "line": 235,
@@ -30815,8 +30815,8 @@
         "binop": null
       },
       "value": "name",
-      "start": 4522,
-      "end": 4526,
+      "start": 4519,
+      "end": 4523,
       "loc": {
         "start": {
           "line": 236,
@@ -30841,8 +30841,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4526,
-      "end": 4527,
+      "start": 4523,
+      "end": 4524,
       "loc": {
         "start": {
           "line": 236,
@@ -30868,8 +30868,8 @@
         "updateContext": null
       },
       "value": "Nitric Acid",
-      "start": 4528,
-      "end": 4541,
+      "start": 4525,
+      "end": 4538,
       "loc": {
         "start": {
           "line": 236,
@@ -30894,8 +30894,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4541,
-      "end": 4542,
+      "start": 4538,
+      "end": 4539,
       "loc": {
         "start": {
           "line": 236,
@@ -30920,8 +30920,8 @@
         "binop": null
       },
       "value": "unlocked",
-      "start": 4545,
-      "end": 4553,
+      "start": 4542,
+      "end": 4550,
       "loc": {
         "start": {
           "line": 237,
@@ -30946,8 +30946,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4553,
-      "end": 4554,
+      "start": 4550,
+      "end": 4551,
       "loc": {
         "start": {
           "line": 237,
@@ -30974,8 +30974,8 @@
         "updateContext": null
       },
       "value": "true",
-      "start": 4555,
-      "end": 4559,
+      "start": 4552,
+      "end": 4556,
       "loc": {
         "start": {
           "line": 237,
@@ -31000,8 +31000,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4559,
-      "end": 4560,
+      "start": 4556,
+      "end": 4557,
       "loc": {
         "start": {
           "line": 237,
@@ -31026,8 +31026,8 @@
         "binop": null
       },
       "value": "tooltip",
-      "start": 4563,
-      "end": 4570,
+      "start": 4560,
+      "end": 4567,
       "loc": {
         "start": {
           "line": 238,
@@ -31052,8 +31052,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4570,
-      "end": 4571,
+      "start": 4567,
+      "end": 4568,
       "loc": {
         "start": {
           "line": 238,
@@ -31079,8 +31079,8 @@
         "updateContext": null
       },
       "value": "Contains \"NO\"... as in NO don't use this",
-      "start": 4572,
-      "end": 4615,
+      "start": 4569,
+      "end": 4612,
       "loc": {
         "start": {
           "line": 238,
@@ -31105,8 +31105,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4615,
-      "end": 4616,
+      "start": 4612,
+      "end": 4613,
       "loc": {
         "start": {
           "line": 238,
@@ -31131,8 +31131,8 @@
         "binop": null
       },
       "value": "texture",
-      "start": 4619,
-      "end": 4626,
+      "start": 4616,
+      "end": 4623,
       "loc": {
         "start": {
           "line": 239,
@@ -31157,8 +31157,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4626,
-      "end": 4627,
+      "start": 4623,
+      "end": 4624,
       "loc": {
         "start": {
           "line": 239,
@@ -31183,9 +31183,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "compound_PLACEHOLDER.png",
-      "start": 4628,
-      "end": 4654,
+      "value": "gas2.png",
+      "start": 4625,
+      "end": 4635,
       "loc": {
         "start": {
           "line": 239,
@@ -31193,7 +31193,7 @@
         },
         "end": {
           "line": 239,
-          "column": 37
+          "column": 21
         }
       }
     },
@@ -31210,16 +31210,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4654,
-      "end": 4655,
+      "start": 4635,
+      "end": 4636,
       "loc": {
         "start": {
           "line": 239,
-          "column": 37
+          "column": 21
         },
         "end": {
           "line": 239,
-          "column": 38
+          "column": 22
         }
       }
     },
@@ -31236,8 +31236,8 @@
         "binop": null
       },
       "value": "type",
-      "start": 4658,
-      "end": 4662,
+      "start": 4639,
+      "end": 4643,
       "loc": {
         "start": {
           "line": 240,
@@ -31262,8 +31262,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4662,
-      "end": 4663,
+      "start": 4643,
+      "end": 4644,
       "loc": {
         "start": {
           "line": 240,
@@ -31289,8 +31289,8 @@
         "updateContext": null
       },
       "value": "acid",
-      "start": 4664,
-      "end": 4670,
+      "start": 4645,
+      "end": 4651,
       "loc": {
         "start": {
           "line": 240,
@@ -31315,8 +31315,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4670,
-      "end": 4671,
+      "start": 4651,
+      "end": 4652,
       "loc": {
         "start": {
           "line": 240,
@@ -31341,8 +31341,8 @@
         "binop": null
       },
       "value": "params",
-      "start": 4674,
-      "end": 4680,
+      "start": 4655,
+      "end": 4661,
       "loc": {
         "start": {
           "line": 241,
@@ -31367,8 +31367,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4680,
-      "end": 4681,
+      "start": 4661,
+      "end": 4662,
       "loc": {
         "start": {
           "line": 241,
@@ -31392,8 +31392,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4682,
-      "end": 4683,
+      "start": 4663,
+      "end": 4664,
       "loc": {
         "start": {
           "line": 241,
@@ -31418,8 +31418,8 @@
         "binop": null
       },
       "value": "damagePerSecond",
-      "start": 4687,
-      "end": 4702,
+      "start": 4668,
+      "end": 4683,
       "loc": {
         "start": {
           "line": 242,
@@ -31444,8 +31444,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4702,
-      "end": 4703,
+      "start": 4683,
+      "end": 4684,
       "loc": {
         "start": {
           "line": 242,
@@ -31471,8 +31471,8 @@
         "updateContext": null
       },
       "value": 2,
-      "start": 4704,
-      "end": 4705,
+      "start": 4685,
+      "end": 4686,
       "loc": {
         "start": {
           "line": 242,
@@ -31497,8 +31497,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4705,
-      "end": 4706,
+      "start": 4686,
+      "end": 4687,
       "loc": {
         "start": {
           "line": 242,
@@ -31523,8 +31523,8 @@
         "binop": null
       },
       "value": "size",
-      "start": 4710,
-      "end": 4714,
+      "start": 4691,
+      "end": 4695,
       "loc": {
         "start": {
           "line": 243,
@@ -31549,8 +31549,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4714,
-      "end": 4715,
+      "start": 4695,
+      "end": 4696,
       "loc": {
         "start": {
           "line": 243,
@@ -31576,8 +31576,8 @@
         "updateContext": null
       },
       "value": 100,
-      "start": 4716,
-      "end": 4719,
+      "start": 4697,
+      "end": 4700,
       "loc": {
         "start": {
           "line": 243,
@@ -31602,8 +31602,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4719,
-      "end": 4720,
+      "start": 4700,
+      "end": 4701,
       "loc": {
         "start": {
           "line": 243,
@@ -31628,8 +31628,8 @@
         "binop": null
       },
       "value": "speed",
-      "start": 4724,
-      "end": 4729,
+      "start": 4705,
+      "end": 4710,
       "loc": {
         "start": {
           "line": 244,
@@ -31654,8 +31654,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4729,
-      "end": 4730,
+      "start": 4710,
+      "end": 4711,
       "loc": {
         "start": {
           "line": 244,
@@ -31681,8 +31681,8 @@
         "updateContext": null
       },
       "value": 0,
-      "start": 4731,
-      "end": 4732,
+      "start": 4712,
+      "end": 4713,
       "loc": {
         "start": {
           "line": 244,
@@ -31706,8 +31706,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4735,
-      "end": 4736,
+      "start": 4716,
+      "end": 4717,
       "loc": {
         "start": {
           "line": 245,
@@ -31732,8 +31732,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4736,
-      "end": 4737,
+      "start": 4717,
+      "end": 4718,
       "loc": {
         "start": {
           "line": 245,
@@ -31758,8 +31758,8 @@
         "binop": null
       },
       "value": "atoms",
-      "start": 4740,
-      "end": 4745,
+      "start": 4721,
+      "end": 4726,
       "loc": {
         "start": {
           "line": 246,
@@ -31784,8 +31784,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4745,
-      "end": 4746,
+      "start": 4726,
+      "end": 4727,
       "loc": {
         "start": {
           "line": 246,
@@ -31809,8 +31809,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4747,
-      "end": 4748,
+      "start": 4728,
+      "end": 4729,
       "loc": {
         "start": {
           "line": 246,
@@ -31835,8 +31835,8 @@
         "binop": null
       },
       "value": "h",
-      "start": 4752,
-      "end": 4753,
+      "start": 4733,
+      "end": 4734,
       "loc": {
         "start": {
           "line": 247,
@@ -31861,8 +31861,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4753,
-      "end": 4754,
+      "start": 4734,
+      "end": 4735,
       "loc": {
         "start": {
           "line": 247,
@@ -31888,8 +31888,8 @@
         "updateContext": null
       },
       "value": 1,
-      "start": 4755,
-      "end": 4756,
+      "start": 4736,
+      "end": 4737,
       "loc": {
         "start": {
           "line": 247,
@@ -31914,8 +31914,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4756,
-      "end": 4757,
+      "start": 4737,
+      "end": 4738,
       "loc": {
         "start": {
           "line": 247,
@@ -31940,8 +31940,8 @@
         "binop": null
       },
       "value": "n",
-      "start": 4761,
-      "end": 4762,
+      "start": 4742,
+      "end": 4743,
       "loc": {
         "start": {
           "line": 248,
@@ -31966,8 +31966,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4762,
-      "end": 4763,
+      "start": 4743,
+      "end": 4744,
       "loc": {
         "start": {
           "line": 248,
@@ -31993,8 +31993,8 @@
         "updateContext": null
       },
       "value": 1,
-      "start": 4764,
-      "end": 4765,
+      "start": 4745,
+      "end": 4746,
       "loc": {
         "start": {
           "line": 248,
@@ -32019,8 +32019,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4765,
-      "end": 4766,
+      "start": 4746,
+      "end": 4747,
       "loc": {
         "start": {
           "line": 248,
@@ -32045,8 +32045,8 @@
         "binop": null
       },
       "value": "o",
-      "start": 4770,
-      "end": 4771,
+      "start": 4751,
+      "end": 4752,
       "loc": {
         "start": {
           "line": 249,
@@ -32071,8 +32071,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4771,
-      "end": 4772,
+      "start": 4752,
+      "end": 4753,
       "loc": {
         "start": {
           "line": 249,
@@ -32098,8 +32098,8 @@
         "updateContext": null
       },
       "value": 3,
-      "start": 4773,
-      "end": 4774,
+      "start": 4754,
+      "end": 4755,
       "loc": {
         "start": {
           "line": 249,
@@ -32123,8 +32123,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4777,
-      "end": 4778,
+      "start": 4758,
+      "end": 4759,
       "loc": {
         "start": {
           "line": 250,
@@ -32148,8 +32148,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4780,
-      "end": 4781,
+      "start": 4761,
+      "end": 4762,
       "loc": {
         "start": {
           "line": 251,
@@ -32173,8 +32173,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4782,
-      "end": 4783,
+      "start": 4763,
+      "end": 4764,
       "loc": {
         "start": {
           "line": 252,
@@ -32189,8 +32189,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * Contains descriptions for the different types of compounds (acid, stream, etc)\n ",
-      "start": 4785,
-      "end": 4874,
+      "start": 4766,
+      "end": 4855,
       "loc": {
         "start": {
           "line": 254,
@@ -32217,8 +32217,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 4875,
-      "end": 4881,
+      "start": 4856,
+      "end": 4862,
       "loc": {
         "start": {
           "line": 257,
@@ -32245,8 +32245,8 @@
         "updateContext": null
       },
       "value": "const",
-      "start": 4882,
-      "end": 4887,
+      "start": 4863,
+      "end": 4868,
       "loc": {
         "start": {
           "line": 257,
@@ -32271,8 +32271,8 @@
         "binop": null
       },
       "value": "TOOLTIPS",
-      "start": 4888,
-      "end": 4896,
+      "start": 4869,
+      "end": 4877,
       "loc": {
         "start": {
           "line": 257,
@@ -32298,8 +32298,8 @@
         "updateContext": null
       },
       "value": "=",
-      "start": 4897,
-      "end": 4898,
+      "start": 4878,
+      "end": 4879,
       "loc": {
         "start": {
           "line": 257,
@@ -32323,8 +32323,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 4899,
-      "end": 4900,
+      "start": 4880,
+      "end": 4881,
       "loc": {
         "start": {
           "line": 257,
@@ -32349,8 +32349,8 @@
         "binop": null
       },
       "value": "flammable",
-      "start": 4902,
-      "end": 4911,
+      "start": 4883,
+      "end": 4892,
       "loc": {
         "start": {
           "line": 258,
@@ -32375,8 +32375,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 4911,
-      "end": 4912,
+      "start": 4892,
+      "end": 4893,
       "loc": {
         "start": {
           "line": 258,
@@ -32402,8 +32402,8 @@
         "updateContext": null
       },
       "value": "Flammable: When passing over a lava pit, this compound ignites, dealing additional damage.",
-      "start": 4913,
-      "end": 5005,
+      "start": 4894,
+      "end": 4986,
       "loc": {
         "start": {
           "line": 258,
@@ -32428,8 +32428,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5005,
-      "end": 5006,
+      "start": 4986,
+      "end": 4987,
       "loc": {
         "start": {
           "line": 258,
@@ -32454,8 +32454,8 @@
         "binop": null
       },
       "value": "stream",
-      "start": 5008,
-      "end": 5014,
+      "start": 4989,
+      "end": 4995,
       "loc": {
         "start": {
           "line": 259,
@@ -32480,8 +32480,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5014,
-      "end": 5015,
+      "start": 4995,
+      "end": 4996,
       "loc": {
         "start": {
           "line": 259,
@@ -32507,8 +32507,8 @@
         "updateContext": null
       },
       "value": "Stream: Hold down the shoot button to shoot a large number of individual compounds, like a stream. Several individual compounds can be shot using a single recipe.",
-      "start": 5016,
-      "end": 5180,
+      "start": 4997,
+      "end": 5161,
       "loc": {
         "start": {
           "line": 259,
@@ -32533,8 +32533,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5180,
-      "end": 5181,
+      "start": 5161,
+      "end": 5162,
       "loc": {
         "start": {
           "line": 259,
@@ -32559,8 +32559,8 @@
         "binop": null
       },
       "value": "inert",
-      "start": 5183,
-      "end": 5188,
+      "start": 5164,
+      "end": 5169,
       "loc": {
         "start": {
           "line": 260,
@@ -32585,8 +32585,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5188,
-      "end": 5189,
+      "start": 5169,
+      "end": 5170,
       "loc": {
         "start": {
           "line": 260,
@@ -32612,8 +32612,8 @@
         "updateContext": null
       },
       "value": "Inert: Just a plain old compound. You can shoot it and it can hit stuff, that is all.",
-      "start": 5190,
-      "end": 5277,
+      "start": 5171,
+      "end": 5258,
       "loc": {
         "start": {
           "line": 260,
@@ -32638,8 +32638,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5277,
-      "end": 5278,
+      "start": 5258,
+      "end": 5259,
       "loc": {
         "start": {
           "line": 260,
@@ -32664,8 +32664,8 @@
         "binop": null
       },
       "value": "block",
-      "start": 5280,
-      "end": 5285,
+      "start": 5261,
+      "end": 5266,
       "loc": {
         "start": {
           "line": 261,
@@ -32690,8 +32690,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5285,
-      "end": 5286,
+      "start": 5266,
+      "end": 5267,
       "loc": {
         "start": {
           "line": 261,
@@ -32717,8 +32717,8 @@
         "updateContext": null
       },
       "value": "Block: Place it down to protect strategic points! Deals no damage, but will intercept compounds if touched.",
-      "start": 5287,
-      "end": 5396,
+      "start": 5268,
+      "end": 5377,
       "loc": {
         "start": {
           "line": 261,
@@ -32743,8 +32743,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5396,
-      "end": 5397,
+      "start": 5377,
+      "end": 5378,
       "loc": {
         "start": {
           "line": 261,
@@ -32769,8 +32769,8 @@
         "binop": null
       },
       "value": "speed",
-      "start": 5399,
-      "end": 5404,
+      "start": 5380,
+      "end": 5385,
       "loc": {
         "start": {
           "line": 262,
@@ -32795,8 +32795,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5404,
-      "end": 5405,
+      "start": 5385,
+      "end": 5386,
       "loc": {
         "start": {
           "line": 262,
@@ -32822,8 +32822,8 @@
         "updateContext": null
       },
       "value": "Speed: When consumed, it makes you move faster!",
-      "start": 5406,
-      "end": 5455,
+      "start": 5387,
+      "end": 5436,
       "loc": {
         "start": {
           "line": 262,
@@ -32848,8 +32848,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5455,
-      "end": 5456,
+      "start": 5436,
+      "end": 5437,
       "loc": {
         "start": {
           "line": 262,
@@ -32874,8 +32874,8 @@
         "binop": null
       },
       "value": "defense",
-      "start": 5458,
-      "end": 5465,
+      "start": 5439,
+      "end": 5446,
       "loc": {
         "start": {
           "line": 263,
@@ -32900,8 +32900,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5465,
-      "end": 5466,
+      "start": 5446,
+      "end": 5447,
       "loc": {
         "start": {
           "line": 263,
@@ -32927,8 +32927,8 @@
         "updateContext": null
       },
       "value": "Defense: When consumed, it increases your shield. Damage below your shield amount will not harm you.",
-      "start": 5467,
-      "end": 5569,
+      "start": 5448,
+      "end": 5550,
       "loc": {
         "start": {
           "line": 263,
@@ -32953,8 +32953,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5569,
-      "end": 5570,
+      "start": 5550,
+      "end": 5551,
       "loc": {
         "start": {
           "line": 263,
@@ -32979,8 +32979,8 @@
         "binop": null
       },
       "value": "toxic",
-      "start": 5572,
-      "end": 5577,
+      "start": 5553,
+      "end": 5558,
       "loc": {
         "start": {
           "line": 264,
@@ -33005,8 +33005,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5577,
-      "end": 5578,
+      "start": 5558,
+      "end": 5559,
       "loc": {
         "start": {
           "line": 264,
@@ -33032,8 +33032,8 @@
         "updateContext": null
       },
       "value": "Toxic: Moves slowly, but deals splash damage to everyone inside the radius.",
-      "start": 5579,
-      "end": 5656,
+      "start": 5560,
+      "end": 5637,
       "loc": {
         "start": {
           "line": 264,
@@ -33058,8 +33058,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5656,
-      "end": 5657,
+      "start": 5637,
+      "end": 5638,
       "loc": {
         "start": {
           "line": 264,
@@ -33084,8 +33084,8 @@
         "binop": null
       },
       "value": "acid",
-      "start": 5659,
-      "end": 5663,
+      "start": 5640,
+      "end": 5644,
       "loc": {
         "start": {
           "line": 265,
@@ -33110,8 +33110,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5663,
-      "end": 5664,
+      "start": 5644,
+      "end": 5645,
       "loc": {
         "start": {
           "line": 265,
@@ -33137,8 +33137,8 @@
         "updateContext": null
       },
       "value": "Acid: Places a stationary pool of corrosive material that damages all who touches it. If a base touches it, then both react to create water.",
-      "start": 5665,
-      "end": 5807,
+      "start": 5646,
+      "end": 5788,
       "loc": {
         "start": {
           "line": 265,
@@ -33163,8 +33163,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5807,
-      "end": 5808,
+      "start": 5788,
+      "end": 5789,
       "loc": {
         "start": {
           "line": 265,
@@ -33189,8 +33189,8 @@
         "binop": null
       },
       "value": "base",
-      "start": 5810,
-      "end": 5814,
+      "start": 5791,
+      "end": 5795,
       "loc": {
         "start": {
           "line": 266,
@@ -33215,8 +33215,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5814,
-      "end": 5815,
+      "start": 5795,
+      "end": 5796,
       "loc": {
         "start": {
           "line": 266,
@@ -33242,8 +33242,8 @@
         "updateContext": null
       },
       "value": "Base: Acts like an inert compound, but when it is shot at acid, it will react to create water.",
-      "start": 5816,
-      "end": 5912,
+      "start": 5797,
+      "end": 5893,
       "loc": {
         "start": {
           "line": 266,
@@ -33267,8 +33267,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 5913,
-      "end": 5914,
+      "start": 5894,
+      "end": 5895,
       "loc": {
         "start": {
           "line": 267,
@@ -33293,8 +33293,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 5915,
-      "end": 5915,
+      "start": 5896,
+      "end": 5896,
       "loc": {
         "start": {
           "line": 268,

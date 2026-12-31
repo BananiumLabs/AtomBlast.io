@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -114,76 +116,59 @@
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/client/js/lib/mobilejoystick.js</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">/** 
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">/**
  * Mobile Joystick - Utilizes nippleJS
  * Created 12 January 2019
  */
 
-import nipplejs from &apos;nipplejs&apos;; // NIPPLES!!!! god dammit &lt;3 the naming
-import { GLOBAL } from &apos;../global.js&apos; 
-import { movePlayer } from &apos;../pixigame.js&apos;;
-
+import nipplejs from &apos;nipplejs&apos;
 
 export default class VirtualJoystick {
+	// Use this constructor during init of game
+	constructor(params) {
+		this.mobileKey = {
+			leftDown: false,
+			upDown: false,
+			rightDown: false,
+			downDown: false
+		}
 
-    // Use this constructor during init of game
-    constructor(params) {
-        this.mobileKey = {} //that failed me tho that should work
-        this.mobileKey.leftDown = false
-        this.mobileKey.upDown = false
-        this.mobileKey.rightDown = false
-        this.mobileKey.downDown = false //lolol that naming is a beuaty
+		let options = {
+			zone: document.getElementById(&apos;zone_joystick&apos;),
+			color: &apos;red&apos;
+		}
+		let manager = nipplejs.create(options)
+		let self = this
 
-        var options = {
-            zone: document.getElementById(&apos;zone_joystick&apos;),
-            color: &apos;red&apos;
-        };
-        var manager = nipplejs.create(options);
-
-
-        let self = this // hacky hak
-
-        //Perform actions based on direction up
-        manager.on(&apos;added&apos;, function (evt, nipple) {
-            // nipple.on(&apos;end&apos;, function (evt) {
-            //     for (let key of movementKeys){
-            //         key.isDown = false;
-            //         key.isUp = true;
-            //     }
-            // });
-            nipple.on(&apos;plain:left&apos;, function (evt) {
-                movePlayer(&apos;left&apos;) 
-                self.mobileKey.leftDown = true 
-                self.mobileKey.rightDown = false
-            })
-            nipple.on(&apos;plain:right&apos;, function (evt) {
-                movePlayer(&apos;right&apos;)
-                self.mobileKey.rightDown = true
-                self.mobileKey.leftDown = false
-            })
-            nipple.on(&apos;plain:up&apos;, function (evt) {
-                movePlayer(&apos;up&apos;)
-                self.mobileKey.upDown = true
-                self.mobileKey.downDown = false
-            })
-            nipple.on(&apos;plain:down&apos;, function (evt) {
-                movePlayer(&apos;down&apos;)
-                self.mobileKey.downDown = true
-                self.mobileKey.upDown = false
-            })
-            nipple.on(&apos;end&apos;, function(evt){
-                self.mobileKey.leftDown = false
-                self.mobileKey.upDown = false
-                self.mobileKey.rightDown = false
-                self.mobileKey.downDown = false
-            })
-        }).on(&apos;removed&apos;, function (evt, nipple) {
-            nipple.off(&apos;start move end dir plain&apos;)
-        })
-    }
-    
-} 
-
+		// Movement is applied in pixigame.js draw() using mobileKey state
+		manager.on(&apos;added&apos;, function (evt, nipple) {
+			nipple.on(&apos;plain:left&apos;, function () {
+				self.mobileKey.leftDown = true
+				self.mobileKey.rightDown = false
+			})
+			nipple.on(&apos;plain:right&apos;, function () {
+				self.mobileKey.rightDown = true
+				self.mobileKey.leftDown = false
+			})
+			nipple.on(&apos;plain:up&apos;, function () {
+				self.mobileKey.upDown = true
+				self.mobileKey.downDown = false
+			})
+			nipple.on(&apos;plain:down&apos;, function () {
+				self.mobileKey.downDown = true
+				self.mobileKey.upDown = false
+			})
+			nipple.on(&apos;end&apos;, function () {
+				self.mobileKey.leftDown = false
+				self.mobileKey.upDown = false
+				self.mobileKey.rightDown = false
+				self.mobileKey.downDown = false
+			})
+		}).on(&apos;removed&apos;, function (evt, nipple) {
+			nipple.off(&apos;start move end dir plain&apos;)
+		})
+	}
+}
 </code></pre>
 
 </div>

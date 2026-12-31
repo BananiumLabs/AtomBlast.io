@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -132,8 +134,10 @@ export var spritesheet // Spritesheet containing all sprites that need to be loa
 
 export let mouseDown = false // True if mouse is pressed down
 let inGame = false // True after game has begun
-let esc, space, blueprintKeys, moveKeys // Key handlers
+let esc, space, blueprintKeys, moveKeys, aimKeys // Key handlers
 let streamID = 0 // Current stream compound number. Resets when mouse/space is released; otherwise increments by one every time a compound is created.
+let aimOffsetX = 0 // Keyboard aim offset from the mouse cursor
+let aimOffsetY = 0
 
 export function loadTextures () {
 	if (!isSetup) {
@@ -195,6 +199,14 @@ function registerCallbacks () {
 			keyboard(GLOBAL.KEY_4)
 		]
 
+		// Arrow-key aiming (see #34)
+		aimKeys = [
+			keyboard(GLOBAL.KEY_LEFT),
+			keyboard(GLOBAL.KEY_UP),
+			keyboard(GLOBAL.KEY_RIGHT),
+			keyboard(GLOBAL.KEY_DOWN)
+		]
+
 		// Escape key setup
 		esc.press = () =&gt; {
 			if (isFocused()) {
@@ -225,16 +237,28 @@ function registerCallbacks () {
 			}
 		}
 
+		// Shooting on space (single press or held stream)
+		space.press = () =&gt; {
+			if (selectedBlueprints[selectedCompound] &amp;&amp; selectedBlueprints[selectedCompound].type !== &apos;stream&apos;) {
+				shootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, false)
+			}
+		}
+		space.release = () =&gt; {
+			streamID = 0
+		}
+
 		// Background
 		app.renderer.backgroundColor = 0xFFFFFF
 
 		// Resize
-		document.getElementsByTagName(&apos;body&apos;)[0].onresize = () =&gt; {
+		window.onresize = () =&gt; {
 			app.renderer.resize(window.innerWidth, window.innerHeight)
 			screenCenterX = window.innerWidth / 2 - GLOBAL.PLAYER_RADIUS
 			screenCenterY = window.innerHeight / 2 - GLOBAL.PLAYER_RADIUS
-			player.x = screenCenterX
-			player.y = screenCenterY
+			if (player !== undefined) {
+				player.x = screenCenterX
+				player.y = screenCenterY
+			}
 		}
 
 		// Assign spritesheet object
@@ -259,31 +283,49 @@ function registerCallbacks () {
  * @param {number} delta Time value from Pixi
  */
 function draw (delta) {
+	let reticle = document.getElementById(&apos;aim-reticle&apos;)
+	if (inGame &amp;&amp; isFocused() &amp;&amp; aimKeys !== undefined) {
+		// Arrow-key aiming offset (#34); mouse movement resets the offset in app.js
+		if (aimKeys[0].isDown) {
+			aimOffsetX -= GLOBAL.AIM_STEP
+		}
+		if (aimKeys[1].isDown) {
+			aimOffsetY -= GLOBAL.AIM_STEP
+		}
+		if (aimKeys[2].isDown) {
+			aimOffsetX += GLOBAL.AIM_STEP
+		}
+		if (aimKeys[3].isDown) {
+			aimOffsetY += GLOBAL.AIM_STEP
+		}
+		reticle.style.display = &apos;block&apos;
+		reticle.style.left = (mouseX + aimOffsetX) + &apos;px&apos;
+		reticle.style.top = (mouseY + aimOffsetY) + &apos;px&apos;
+	}
+	else {
+		reticle.style.display = &apos;none&apos;
+	}
+
 	// Handle this player and movement
 	if (player !== undefined) {
+		let mobile = joystick.mobileKey
+
 		// Make sure player is not in chat before checking move
 		if (isFocused() &amp;&amp; inGame) {
-			// Keyboard based controls
+			player.isMoving = moveKeys[0].isDown || moveKeys[1].isDown || moveKeys[2].isDown || moveKeys[3].isDown ||
+				mobile.leftDown || mobile.rightDown || mobile.upDown || mobile.downDown
 
-			if ((moveKeys[0].isDown || joystick.mobileKey.leftDown === true) &amp;&amp; player.vx &gt; -GLOBAL.MAX_SPEED * player.speedMult) { // Left
+			if ((moveKeys[0].isDown || mobile.leftDown === true) &amp;&amp; player.vx &gt; -GLOBAL.MAX_SPEED * player.speedMult) { // Left
 				movePlayer(&apos;left&apos;)
 			}
-			if ((moveKeys[1].isDown || joystick.mobileKey.rightDown === true) &amp;&amp; player.vx &lt; GLOBAL.MAX_SPEED * player.speedMult) { // Right
+			if ((moveKeys[1].isDown || mobile.rightDown === true) &amp;&amp; player.vx &lt; GLOBAL.MAX_SPEED * player.speedMult) { // Right
 				movePlayer(&apos;right&apos;)
 			}
-			if ((moveKeys[2].isDown || joystick.mobileKey.upDown === true) &amp;&amp; player.vy &lt; GLOBAL.MAX_SPEED * player.speedMult) { // Up
+			if ((moveKeys[2].isDown || mobile.upDown === true) &amp;&amp; player.vy &lt; GLOBAL.MAX_SPEED * player.speedMult) { // Up
 				movePlayer(&apos;up&apos;)
 			}
-			if ((moveKeys[3].isDown || joystick.mobileKey.downDown === true) &amp;&amp; player.vy &gt; -GLOBAL.MAX_SPEED * player.speedMult) { // Down
+			if ((moveKeys[3].isDown || mobile.downDown === true) &amp;&amp; player.vy &gt; -GLOBAL.MAX_SPEED * player.speedMult) { // Down
 				movePlayer(&apos;down&apos;)
-			}
-			player.isMoving = false
-
-			// console.log(moveKeys[0].isDown, moveKeys[1].isDown, moveKeys[2].isDown, moveKeys[3].isDown, mouseDown)
-			for (let key of moveKeys) {
-				if (key.isDown) {
-					player.isMoving = true
-				}
 			}
 		}
 		else {
@@ -297,28 +339,16 @@ function draw (delta) {
 		}
 
 		// Slow down gradually - unaffected by chat input
-		if (!moveKeys[2].isDown &amp;&amp; !moveKeys[3].isDown) {
+		if (!moveKeys[2].isDown &amp;&amp; !mobile.upDown &amp;&amp; !moveKeys[3].isDown &amp;&amp; !mobile.downDown) {
 			player.vy *= GLOBAL.VELOCITY_STEP
 		}
-		if (!moveKeys[0].isDown &amp;&amp; !moveKeys[1].isDown) {
+		if (!moveKeys[0].isDown &amp;&amp; !mobile.leftDown &amp;&amp; !moveKeys[1].isDown &amp;&amp; !mobile.rightDown) {
 			player.vx *= GLOBAL.VELOCITY_STEP
 		}
 
-		// Shooting
-		space.press = () =&gt; {
-			if (selectedBlueprints[selectedCompound].type !== &apos;stream&apos;) {
-				shootHandler({ clientX: mouseX, clientY: mouseY }, false)
-			}
-		}
-
 		// Streams
-		if ((space.isDown || mouseDown) &amp;&amp; selectedBlueprints[selectedCompound].type === &apos;stream&apos;) {
-			shootHandler({ clientX: mouseX, clientY: mouseY }, true)
-		}
-
-		// Reset stream count when space key is released
-		space.release = () =&gt; {
-			streamID = 0
+		if ((space.isDown || mouseDown) &amp;&amp; selectedBlueprints[selectedCompound] &amp;&amp; selectedBlueprints[selectedCompound].type === &apos;stream&apos;) {
+			shootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, true)
 		}
 
 		// Move player
@@ -431,6 +461,8 @@ export function startGame (emit, teams) {
 		})
 	}
 
+	document.getElementById(&apos;gameView&apos;).style.cursor = &apos;none&apos;
+
 	// Init scoreboard
 	if (teams !== undefined) {
 		// Reset scoreboard from previous rounds
@@ -486,12 +518,20 @@ export function mouseDownHandler (e) {
  * @param {boolean} stream True if sending a stream (such as water); false otherwise.
  */
 function shootHandler (e, stream) {
-	if (isFocused() &amp;&amp; inGame &amp;&amp; !player.spectatingl) {
+	if (isFocused() &amp;&amp; inGame &amp;&amp; player !== undefined &amp;&amp; !player.spectating &amp;&amp; selectedBlueprints[selectedCompound] !== undefined) {
 		if (stream) {
 			streamID++
 		}
 		requestCreateCompound(selectedBlueprints[selectedCompound], e.clientX, e.clientY, streamID)
 	}
+}
+
+/**
+ * Resets the keyboard aim offset when the mouse moves.
+ */
+export function resetAim () {
+	aimOffsetX = 0
+	aimOffsetY = 0
 }
 
 /**

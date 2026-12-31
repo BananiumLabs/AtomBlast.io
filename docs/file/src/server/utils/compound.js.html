@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -119,6 +121,7 @@
  * Moved from clientside compound.js
  */
 import { GLOBAL, getCurrTile, generateID } from &apos;../../client/js/global&apos;
+import { BLUEPRINTS } from &apos;../../client/js/obj/blueprints&apos;
 import { canCraft } from &apos;./atoms&apos;
 import { getField, incrementField, setField, deleteObject } from &apos;../server&apos;
 import { addExperience } from &apos;./experience&apos;
@@ -127,7 +130,7 @@ import { addExperience } from &apos;./experience&apos;
   * Checks if a compound can be created, deducts craft material, and returns the new compound.
   * Does NOT add the new compound to the objects array.
   * @param data - Data sent from the client.
-  *  - blueprint: The blueprint of the compound to create
+  *  - blueprint: The key of the blueprint in BLUEPRINTS (clients cannot define custom stats)
   *  - sendingTeam: Team of the player who sent this
   *  - mousePos: Mouse position of the player who sent this. Contains x and y components
   *  - sender: Player who sent this
@@ -137,7 +140,9 @@ import { addExperience } from &apos;./experience&apos;
   * @param socket - socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
   */
 export function createCompound (data, room, thisPlayer, socket) {
-	if (!canCraft(thisPlayer, room, data.blueprint)) {
+	// Resolve blueprint serverside so clients cannot forge stats (#67)
+	let blueprint = (typeof data.blueprint === &apos;string&apos;) ? BLUEPRINTS[data.blueprint] : undefined
+	if (blueprint === undefined || !canCraft(thisPlayer, room, blueprint)) {
 		return false
 	}
 
@@ -147,39 +152,34 @@ export function createCompound (data, room, thisPlayer, socket) {
 		id: generateID(),
 		posX: thisPlayer.posX + GLOBAL.PLAYER_RADIUS,
 		posY: thisPlayer.posY - GLOBAL.PLAYER_RADIUS,
-		vx: thisPlayer.vx + data.blueprint.params.speed * Math.cos(theta),
-		vy: thisPlayer.vy + data.blueprint.params.speed * Math.sin(theta),
-		blueprint: data.blueprint,
-		sendingTeam: data.sendingTeam,
-		sender: data.sender
+		vx: thisPlayer.vx + blueprint.params.speed * Math.cos(theta),
+		vy: thisPlayer.vy + blueprint.params.speed * Math.sin(theta),
+		blueprint: blueprint,
+		sendingTeam: thisPlayer.team,
+		sender: thisPlayer.id
 	}
-	// console.log(&quot;This player: &quot;);
-	// console.log(thisPlayer);
 	// Add functionality for specific blueprint types
-	if (data.blueprint.type === &apos;speed&apos;) {
-		incrementField(data.blueprint.params.speedFactor * (1 / thisPlayer.speedMult), [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;speedMult&apos;])
+	if (blueprint.type === &apos;speed&apos;) {
+		incrementField(blueprint.params.speedFactor * (1 / thisPlayer.speedMult), [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;speedMult&apos;])
 	}
-	else if (data.blueprint.type === &apos;health&apos;) {
-		incrementField(data.blueprint.params.healthModifier, [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;health&apos;])
+	else if (blueprint.type === &apos;health&apos;) {
+		incrementField(blueprint.params.healthModifier, [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;health&apos;])
 		let newHealth = getField([&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;health&apos;])
 		if (newHealth &gt; GLOBAL.MAX_HEALTH) {
 			setField(GLOBAL.MAX_HEALTH, [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;health&apos;])
 		}
 	}
-	else if (data.blueprint.type === &apos;defense&apos;) {
-		setField(data.blueprint.params.defenseModifier, [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;shield&apos;])
+	else if (blueprint.type === &apos;defense&apos;) {
+		setField(blueprint.params.defenseModifier, [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;shield&apos;])
 	}
-	else if (data.blueprint.type === &apos;block&apos; || data.blueprint.type === &apos;acid&apos;) {
+	else if (blueprint.type === &apos;block&apos; || blueprint.type === &apos;acid&apos;) {
 		newCompound.vx = newCompound.vy = 0
 	}
 
-	// Emits the crafting event to update experience
-	// addExperience(&apos;CRAFT&apos;, socket, room, thisPlayer.id)
-
 	// Remove atoms from inventory
-	if (!data.streamID || data.streamID % data.blueprint.params.compoundsPerCraft === 0 || data.streamID === 1) {
-		for (let atom in data.blueprint.atoms) {
-			incrementField(-data.blueprint.atoms[atom], [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;atomList&apos;, atom])
+	if (!data.streamID || data.streamID % blueprint.params.compoundsPerCraft === 0 || data.streamID === 1) {
+		for (let atom in blueprint.atoms) {
+			incrementField(-blueprint.atoms[atom], [&apos;rooms&apos;, room, &apos;players&apos;, thisPlayer.id, &apos;atomList&apos;, atom])
 		}
 	}
 

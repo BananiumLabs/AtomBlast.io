@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -116,7 +118,7 @@
 <div class="content" data-ice="content"><h1 data-ice="title">src/server/utils/collision.js</h1>
 <pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { distanceBetween, GLOBAL, getCurrTile, getGlobalLocation } from &apos;../../client/js/global&apos;
 import { deleteObject, getField, setField } from &apos;../server&apos;
-import { damage, damageTile } from &apos;./ondamage&apos;
+import { damage, damageTile, splash } from &apos;./ondamage&apos;
 import { incrementAtom } from &apos;./atoms&apos;
 import { TILE_NAMES, TILES } from &apos;../../client/js/obj/tiles&apos;
 import { getTileID, smartEmit } from &apos;./serverutils&apos;
@@ -172,6 +174,19 @@ export function collisionDetect (socket, room, thisPlayer, tempObjects) {
 						sentBy: cmp.sender,
 						id: compound
 					}, room, socket)
+
+					// Ignited compounds and toxic clouds damage everyone in their radius (#46)
+					if (cmp.blueprint.type === &apos;toxic&apos; || cmp.ignited) {
+						splash({
+							posX: cmp.posX,
+							posY: cmp.posY,
+							damage: dmg,
+							radius: cmp.blueprint.params.splash || GLOBAL.SPLASH_RADIUS,
+							sentBy: cmp.sender,
+							excluded: thisPlayer.id,
+							effect: cmp.ignited
+						}, room, socket)
+					}
 
 					if (cmp.blueprint.type !== &apos;toxic&apos; &amp;&amp; !cmp.ignited) {
 						deleteObject(&apos;compounds&apos;, compound, room, socket)

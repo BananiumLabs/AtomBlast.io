@@ -51,6 +51,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseDownHandler">mouseDownHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-mouseUpHandler">mouseUpHandler</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-movePlayer">movePlayer</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resetAim">resetAim</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
@@ -105,6 +106,7 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initRoom">initRoom</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-clearRoomLoop">clearRoomLoop</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamColors">getTeamColors</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTeamNumber">getTeamNumber</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getTileID">getTileID</a></span></span></li>
@@ -116,37 +118,45 @@
 <div class="content" data-ice="content"><h1 data-ice="title">src/server/utils/matchmaker.js</h1>
 <pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { generateID, GLOBAL } from &apos;../../client/js/global&apos;
 import { getField, setField } from &apos;../server&apos;
-import { getTeamColors } from &apos;./serverutils&apos;
 import { initRoom } from &apos;./serverinit&apos;
 
 /**
- * Matchmaking system for public matches. Runs after initial socket.io server connection, but before connecting to a server.
+ * Matchmaking system for public and private matches. Runs after initial socket.io
+ * server connection, but before initializing the player.
  * @param {*} socket socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
+ * @param {*} io The socket.io server instance
  * @param {string} room Name of room
  * @param {string} team Name of team
- * @returns The new room that has been assigned
+ * @returns {{room: string, team: string, validJoin: boolean}} Assigned room/team and join status
  */
-export function roomMatchmaker (socket, room, team) {
+export function roomMatchmaker (socket, io, room, team) {
 	let validJoin = false // This join attempt was valid.
 	let roomType = socket.handshake.query.roomType
 
+	const reject = (msg) =&gt; {
+		socket.emit(&apos;connectionError&apos;, { msg: msg })
+		socket.disconnect()
+		return { room: room, team: team, validJoin: false }
+	}
+
 	// Make sure the room you are trying to join is valid
-	if (room !== GLOBAL.NO_ROOM_IDENTIFIER &amp;&amp; getField([&apos;rooms&apos;, room]) !== undefined &amp;&amp; !getField([&apos;rooms&apos;, room]).joinable &amp;&amp; getField([&apos;rooms&apos;, room]) !== undefined) { // Room full
-		socket.emit(&apos;connectionError&apos;, { msg: &apos;The room &apos; + room + &apos; has started or is full!&apos; })
+	if (room !== GLOBAL.NO_ROOM_IDENTIFIER &amp;&amp; getField([&apos;rooms&apos;, room]) !== undefined &amp;&amp;
+		(!getField([&apos;rooms&apos;, room]).joinable || getField([&apos;rooms&apos;, room]).started)) {
+		return reject(&apos;The room &apos; + room + &apos; has started or is full!&apos;)
 	}
 
 	if (team !== GLOBAL.NO_TEAM_IDENTIFIER &amp;&amp; getField([&apos;teams&apos;, team]) !== undefined &amp;&amp; getField([&apos;teams&apos;, team]).room !== undefined) {
 		// Make sure everything is compatible
-		if (getField([&apos;rooms&apos;, getField([&apos;teams&apos;, team]).room]) !== undefined &amp;&amp; getField([&apos;rooms&apos;, getField([&apos;teams&apos;, team]).room]).type !== roomType) { // Wrong room type
-			socket.emit(&apos;connectionError&apos;, { msg: &apos;Your team is playing in a &apos; + getField(&apos;rooms&apos;, getField([&apos;teams&apos;, team]).room).type + &apos; room, but you are trying to join a &apos; + roomType + &apos; room!&apos; })
+		let teamRoom = getField([&apos;teams&apos;, team]).room
+		if (getField([&apos;rooms&apos;, teamRoom]) !== undefined &amp;&amp; getField([&apos;rooms&apos;, teamRoom]).type !== roomType) {
+			return reject(&apos;Your team is playing in a &apos; + getField([&apos;rooms&apos;, teamRoom]).type + &apos; room, but you are trying to join a &apos; + roomType + &apos; room!&apos;)
 		}
-		else if (!getField([&apos;teams&apos;, team, &apos;joinable&apos;])) { // Team full
-			console.log(getField([&apos;teams&apos;]))
-			socket.emit(&apos;connectionError&apos;, { msg: &apos;Your team is already in game or full!&apos; })
+		else if (!getField([&apos;teams&apos;, team, &apos;joinable&apos;]) || (getField([&apos;rooms&apos;, teamRoom]) &amp;&amp; getField([&apos;rooms&apos;, teamRoom]).started)) {
+			return reject(&apos;Your team is already in game or full!&apos;)
 		}
 		else { // is joinable
 			validJoin = true
-			room = getField([&apos;teams&apos;, team, &apos;room&apos;])
+			room = teamRoom
 
 			if (((roomType === &apos;2v2v2v2&apos; || roomType === &apos;2v2&apos;) &amp;&amp; getField([&apos;teams&apos;, team, &apos;players&apos;]).length === 2) || getField([&apos;teams&apos;, team, &apos;players&apos;]).length === 4) {
 				setField(false, [&apos;teams&apos;, team, &apos;joinable&apos;])
@@ -157,26 +167,28 @@ export function roomMatchmaker (socket, room, team) {
 	else {
 		// Try joining a room
 		for (let roomName in getField([&apos;rooms&apos;])) {
-			if (roomName.indexOf(roomType) &gt; -1) {
+			let thisRoom = getField([&apos;rooms&apos;, roomName])
+			if (roomName.indexOf(roomType) &gt; -1 &amp;&amp; thisRoom.joinable &amp;&amp; !thisRoom.started) {
 				// Auto team
 				if (team === GLOBAL.NO_TEAM_IDENTIFIER) {
 					for (let i = 0; i &lt; 4; i++) {
-						if (getField([&apos;rooms&apos;, roomName, &apos;teams&apos;, room + i]) &amp;&amp; getField([&apos;rooms&apos;, roomName, &apos;teams&apos;, room + i, &apos;joinable&apos;])) {
+						let candidate = roomName + &apos;_&apos; + i
+						if (getField([&apos;rooms&apos;, roomName, &apos;teams&apos;, candidate]) &amp;&amp; getField([&apos;rooms&apos;, roomName, &apos;teams&apos;, candidate, &apos;joinable&apos;])) {
 							room = roomName
-							team = room + i
+							team = candidate
 						}
 					}
 
-					// No random teams are joinable- test if this room is full or not
+					// No random teams are joinable- test if this room can hold another team
 					if (team === GLOBAL.NO_TEAM_IDENTIFIER) {
-						if (((roomType === &apos;4v4v4v4&apos; || roomType === &apos;2v2v2v2&apos;) &amp;&amp; getField([&apos;rooms&apos;, roomName, &apos;teams&apos;]).length &lt; 4) || getField([&apos;rooms&apos;, roomName, &apos;teams&apos;]).length &lt; 2) {
+						if (((roomType === &apos;4v4v4v4&apos; || roomType === &apos;2v2v2v2&apos;) &amp;&amp; thisRoom.teams.length &lt; 4) || thisRoom.teams.length &lt; 2) {
 							room = roomName
-							team = room + &apos;_&apos; + (getField([&apos;rooms&apos;, roomName, &apos;teams&apos;]).length)
+							team = roomName + &apos;_&apos; + thisRoom.teams.length
 						}
 					}
 				}
 				// Custom team
-				else if (((roomType === &apos;4v4v4v4&apos; || roomType === &apos;2v2v2v2&apos;) &amp;&amp; getField([&apos;rooms&apos;, roomName, &apos;teams&apos;]).length &lt; 4) || getField([&apos;rooms&apos;, roomName, &apos;teams&apos;]).length &lt; 2) {
+				else if (((roomType === &apos;4v4v4v4&apos; || roomType === &apos;2v2v2v2&apos;) &amp;&amp; thisRoom.teams.length &lt; 4) || thisRoom.teams.length &lt; 2) {
 					room = roomName
 				}
 			}
@@ -193,8 +205,9 @@ export function roomMatchmaker (socket, room, team) {
 		// Custom room auto team
 		if (team === GLOBAL.NO_TEAM_IDENTIFIER) {
 			for (let i = 0; i &lt; 4; i++) {
-				if (getField([&apos;rooms&apos;, room]) &amp;&amp; getField([&apos;rooms&apos;, room, &apos;teams&apos;, room + &apos;_&apos; + i]) &amp;&amp; getField([&apos;rooms&apos;, room, &apos;teams&apos;, room + &apos;_&apos; + i, &apos;joinable&apos;])) {
-					team = room + i
+				let candidate = room + &apos;_&apos; + i
+				if (getField([&apos;rooms&apos;, room]) &amp;&amp; getField([&apos;rooms&apos;, room, &apos;teams&apos;, candidate]) &amp;&amp; getField([&apos;rooms&apos;, room, &apos;teams&apos;, candidate, &apos;joinable&apos;])) {
+					team = candidate
 				}
 			}
 		}
@@ -223,25 +236,27 @@ export function roomMatchmaker (socket, room, team) {
 	if (validJoin) {
 		// Set up room if it does not exist
 		if (getField([&apos;rooms&apos;, room]) === undefined || getField([&apos;rooms&apos;, room]) === null) {
-			initRoom(socket, room)
+			initRoom(io, socket, room)
 		}
 
-		// Add player to team
-		// Equivalent to rooms[room].teams.push({ name: team });
+		// Add player to team and keep the room&apos;s team roster in sync
 		getField([&apos;teams&apos;, team, &apos;players&apos;]).push(socket.id)
-		// Instantiate team in the room if it has not been done already
-		if (getField([&apos;teams&apos;, team, &apos;players&apos;]).length === 1) {
-			// Equivalent to teams[socket.handshake.query.team].players.push(socket.id);
+		let roomTeam = getField([&apos;rooms&apos;, room, &apos;teams&apos;]).find(t =&gt; t.name === team)
+		if (roomTeam !== undefined) {
+			if (roomTeam.players.indexOf(socket.id) === -1) {
+				roomTeam.players.push(socket.id)
+			}
+		}
+		else {
 			getField([&apos;rooms&apos;, room, &apos;teams&apos;]).push({ name: team, players: [socket.id], score: 0 })
 		}
 
-		// console.log(getField([&apos;rooms&apos;, room, &apos;teams&apos;]))
 		socket.join(room, () =&gt; {
 			console.log(&apos;[Server] &apos;.bold.blue + `Player ${socket.handshake.query.name} (${socket.id}) joined room ${room} in team ${team}`.yellow)
 		})
 	}
 
-	return { room: room, team: team }
+	return { room: room, team: team, validJoin: validJoin }
 }
 </code></pre>
 
