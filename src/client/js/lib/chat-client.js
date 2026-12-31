@@ -100,6 +100,16 @@ export default class ChatClient {
         chatList.appendChild(newline);
         //Scroll to view new chat
         chatList.scrollTop += 100;
+
+        // Briefly brighten the chat panel on new messages
+        let box = document.getElementById('chatbox');
+        if (box) {
+            box.classList.add('active');
+            clearTimeout(box.fadeTimer);
+            box.fadeTimer = setTimeout(function () {
+                box.classList.remove('active');
+            }, 4000);
+        }
     }
 
     /**

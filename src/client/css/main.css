@@ -368,9 +368,33 @@ select:focus {
     /* Override Firefox */
 }
 
+.menu-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 86%;
+    margin: 0 auto;
+}
+
+.menu-side {
+    flex: 0 0 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.menu-main {
+    flex: 0 0 52%;
+}
+
 #newsBox {
-    margin-top: 5vh;
-    padding-top: 1vh;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+}
+
+#blueprintBox {
+    padding: 1.2rem 1.5rem;
 }
 
 /* *********
@@ -633,6 +657,14 @@ select:focus {
     display: flex;
     flex-direction: column;
     padding: 0.65rem 0.9rem;
+    opacity: 0.3;
+    transition: opacity 0.45s ease;
+}
+
+#chatbox.active,
+#chatbox:hover,
+#chatbox:focus-within {
+    opacity: 0.96;
 }
 
 #chatbox .chat-list {

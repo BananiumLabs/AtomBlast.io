@@ -1,7 +1,7 @@
 import * as PIXI from 'pixi.js'
 import { TILES } from './tiles'
 import { GLOBAL } from '../global'
-import { app, player, screenCenterX, screenCenterY, spritesheet } from '../pixigame'
+import { mapLayer, player, screenCenterX, screenCenterY, spritesheet } from '../pixigame'
 /**
  * One Tile component of the map.
  */
@@ -34,7 +34,7 @@ export class MapTile extends PIXI.Sprite {
 			this.addChild(this.hpText)
 		}
 
-		app.stage.addChild(this)
+		mapLayer.addChild(this)
 	}
 
 	/**
