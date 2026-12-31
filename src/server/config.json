@@ -1,3 +1,4 @@
 {
-  "port": 12002
+  "port": 12002,
+  "debug": true
 }

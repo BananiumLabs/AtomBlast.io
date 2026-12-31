@@ -1,36 +1,44 @@
 import { generateID, GLOBAL } from '../../client/js/global'
 import { getField, setField } from '../server'
-import { getTeamColors } from './serverutils'
 import { initRoom } from './serverinit'
 
 /**
- * Matchmaking system for public matches. Runs after initial socket.io server connection, but before connecting to a server.
+ * Matchmaking system for public and private matches. Runs after initial socket.io
+ * server connection, but before initializing the player.
  * @param {*} socket socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
+ * @param {*} io The socket.io server instance
  * @param {string} room Name of room
  * @param {string} team Name of team
- * @returns The new room that has been assigned
+ * @returns {{room: string, team: string, validJoin: boolean}} Assigned room/team and join status
  */
-export function roomMatchmaker (socket, room, team) {
+export function roomMatchmaker (socket, io, room, team) {
 	let validJoin = false // This join attempt was valid.
 	let roomType = socket.handshake.query.roomType
 
+	const reject = (msg) => {
+		socket.emit('connectionError', { msg: msg })
+		socket.disconnect()
+		return { room: room, team: team, validJoin: false }
+	}
+
 	// Make sure the room you are trying to join is valid
-	if (room !== GLOBAL.NO_ROOM_IDENTIFIER && getField(['rooms', room]) !== undefined && !getField(['rooms', room]).joinable && getField(['rooms', room]) !== undefined) { // Room full
-		socket.emit('connectionError', { msg: 'The room ' + room + ' has started or is full!' })
+	if (room !== GLOBAL.NO_ROOM_IDENTIFIER && getField(['rooms', room]) !== undefined &&
+		(!getField(['rooms', room]).joinable || getField(['rooms', room]).started)) {
+		return reject('The room ' + room + ' has started or is full!')
 	}
 
 	if (team !== GLOBAL.NO_TEAM_IDENTIFIER && getField(['teams', team]) !== undefined && getField(['teams', team]).room !== undefined) {
 		// Make sure everything is compatible
-		if (getField(['rooms', getField(['teams', team]).room]) !== undefined && getField(['rooms', getField(['teams', team]).room]).type !== roomType) { // Wrong room type
-			socket.emit('connectionError', { msg: 'Your team is playing in a ' + getField('rooms', getField(['teams', team]).room).type + ' room, but you are trying to join a ' + roomType + ' room!' })
+		let teamRoom = getField(['teams', team]).room
+		if (getField(['rooms', teamRoom]) !== undefined && getField(['rooms', teamRoom]).type !== roomType) {
+			return reject('Your team is playing in a ' + getField(['rooms', teamRoom]).type + ' room, but you are trying to join a ' + roomType + ' room!')
 		}
-		else if (!getField(['teams', team, 'joinable'])) { // Team full
-			console.log(getField(['teams']))
-			socket.emit('connectionError', { msg: 'Your team is already in game or full!' })
+		else if (!getField(['teams', team, 'joinable']) || (getField(['rooms', teamRoom]) && getField(['rooms', teamRoom]).started)) {
+			return reject('Your team is already in game or full!')
 		}
 		else { // is joinable
 			validJoin = true
-			room = getField(['teams', team, 'room'])
+			room = teamRoom
 
 			if (((roomType === '2v2v2v2' || roomType === '2v2') && getField(['teams', team, 'players']).length === 2) || getField(['teams', team, 'players']).length === 4) {
 				setField(false, ['teams', team, 'joinable'])
@@ -41,26 +49,28 @@ export function roomMatchmaker (socket, room, team) {
 	else {
 		// Try joining a room
 		for (let roomName in getField(['rooms'])) {
-			if (roomName.indexOf(roomType) > -1) {
+			let thisRoom = getField(['rooms', roomName])
+			if (roomName.indexOf(roomType) > -1 && thisRoom.joinable && !thisRoom.started) {
 				// Auto team
 				if (team === GLOBAL.NO_TEAM_IDENTIFIER) {
 					for (let i = 0; i < 4; i++) {
-						if (getField(['rooms', roomName, 'teams', room + i]) && getField(['rooms', roomName, 'teams', room + i, 'joinable'])) {
+						let candidate = roomName + '_' + i
+						if (getField(['rooms', roomName, 'teams', candidate]) && getField(['rooms', roomName, 'teams', candidate, 'joinable'])) {
 							room = roomName
-							team = room + i
+							team = candidate
 						}
 					}
 
-					// No random teams are joinable- test if this room is full or not
+					// No random teams are joinable- test if this room can hold another team
 					if (team === GLOBAL.NO_TEAM_IDENTIFIER) {
-						if (((roomType === '4v4v4v4' || roomType === '2v2v2v2') && getField(['rooms', roomName, 'teams']).length < 4) || getField(['rooms', roomName, 'teams']).length < 2) {
+						if (((roomType === '4v4v4v4' || roomType === '2v2v2v2') && thisRoom.teams.length < 4) || thisRoom.teams.length < 2) {
 							room = roomName
-							team = room + '_' + (getField(['rooms', roomName, 'teams']).length)
+							team = roomName + '_' + thisRoom.teams.length
 						}
 					}
 				}
 				// Custom team
-				else if (((roomType === '4v4v4v4' || roomType === '2v2v2v2') && getField(['rooms', roomName, 'teams']).length < 4) || getField(['rooms', roomName, 'teams']).length < 2) {
+				else if (((roomType === '4v4v4v4' || roomType === '2v2v2v2') && thisRoom.teams.length < 4) || thisRoom.teams.length < 2) {
 					room = roomName
 				}
 			}
@@ -77,8 +87,9 @@ export function roomMatchmaker (socket, room, team) {
 		// Custom room auto team
 		if (team === GLOBAL.NO_TEAM_IDENTIFIER) {
 			for (let i = 0; i < 4; i++) {
-				if (getField(['rooms', room]) && getField(['rooms', room, 'teams', room + '_' + i]) && getField(['rooms', room, 'teams', room + '_' + i, 'joinable'])) {
-					team = room + i
+				let candidate = room + '_' + i
+				if (getField(['rooms', room]) && getField(['rooms', room, 'teams', candidate]) && getField(['rooms', room, 'teams', candidate, 'joinable'])) {
+					team = candidate
 				}
 			}
 		}
@@ -107,23 +118,25 @@ export function roomMatchmaker (socket, room, team) {
 	if (validJoin) {
 		// Set up room if it does not exist
 		if (getField(['rooms', room]) === undefined || getField(['rooms', room]) === null) {
-			initRoom(socket, room)
+			initRoom(io, socket, room)
 		}
 
-		// Add player to team
-		// Equivalent to rooms[room].teams.push({ name: team });
+		// Add player to team and keep the room's team roster in sync
 		getField(['teams', team, 'players']).push(socket.id)
-		// Instantiate team in the room if it has not been done already
-		if (getField(['teams', team, 'players']).length === 1) {
-			// Equivalent to teams[socket.handshake.query.team].players.push(socket.id);
+		let roomTeam = getField(['rooms', room, 'teams']).find(t => t.name === team)
+		if (roomTeam !== undefined) {
+			if (roomTeam.players.indexOf(socket.id) === -1) {
+				roomTeam.players.push(socket.id)
+			}
+		}
+		else {
 			getField(['rooms', room, 'teams']).push({ name: team, players: [socket.id], score: 0 })
 		}
 
-		// console.log(getField(['rooms', room, 'teams']))
 		socket.join(room, () => {
 			console.log('[Server] '.bold.blue + `Player ${socket.handshake.query.name} (${socket.id}) joined room ${room} in team ${team}`.yellow)
 		})
 	}
 
-	return { room: room, team: team }
+	return { room: room, team: team, validJoin: validJoin }
 }

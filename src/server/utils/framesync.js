@@ -3,14 +3,31 @@ import { deleteObject, getField, setField, incrementField } from '../server'
 import { collisionDetect } from './collision'
 import { tickCompound } from './compound'
 import { Socket } from 'net'
-import { smartEmit } from './serverutils'
+import { smartEmit, clearRoomLoop } from './serverutils'
 
 /**
  * Runs once a frame, per ROOM. Refactored 4/8/19 from player to room.
- * @param {*} socket socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
+ * Uses any connected socket in the room so the loop survives the host disconnecting.
+ * @param {*} io The socket.io server instance
  * @param {string} room The name of the room
  */
-export function frameSync(socket, room) {
+export function frameSync(io, room) {
+	if (getField(['rooms', room]) === undefined) {
+		clearRoomLoop(room)
+		return
+	}
+
+	let adapterRoom = io.sockets.adapter.rooms[room]
+	if (adapterRoom === undefined || Object.keys(adapterRoom.sockets).length === 0) {
+		clearRoomLoop(room)
+		return
+	}
+
+	let socket = io.sockets.connected[Object.keys(adapterRoom.sockets)[0]]
+	if (socket === undefined || !socket.connected) {
+		return
+	}
+
 	if (socket.connected) {
 		// Increment frame count in the room
 		incrementField(1, ['rooms', room, 'time', 'frames'])

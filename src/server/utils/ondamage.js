@@ -1,4 +1,4 @@
-import { GLOBAL } from '../../client/js/global'
+import { GLOBAL, distanceBetween } from '../../client/js/global'
 import { getField, setField, incrementField } from '../server'
 import { getTeamNumber, smartEmit } from './serverutils'
 import { spawnAtom } from './atoms'
@@ -125,7 +125,8 @@ export function damage (data, room, socket) {
 					if (!team.dead) {
 						let stillAlive = false
 						for (let player of team.players) {
-							if (!getField(['rooms', room, 'players', player, 'spectating'])) {
+							let member = getField(['rooms', room, 'players', player])
+							if (member !== undefined && !member.spectating) {
 								stillAlive = true
 							}
 						}
@@ -186,7 +187,8 @@ export function damageTile (tileID, damageAmount, player, room, socket) {
 
 	// Check if tile is fully captured
 	if (getField(['rooms', room, 'tiles', tileID, 'health']) <= 0) {
-		for (let i = 0; i < 3; i++) {
+		let teams = getField(['rooms', room, 'teams'])
+		for (let i = 0; i < teams.length; i++) {
 			if (getField(['rooms', room, 'teams', i]).name === getField(['rooms', room, 'players', player, 'team'])) {
 				// Notify clients of texture change
 				let data = {
@@ -223,8 +225,30 @@ export function damageTile (tileID, damageAmount, player, room, socket) {
 }
 
 /**
- * TODO
+ * Deals splash damage to enemy players in a radius and emits an explosion effect (#46).
+ * @param {*} data Contains posX, posY, damage, radius, sentBy, excluded (player id), effect (boolean)
+ * @param {string} room This room.
+ * @param {*} socket This socket.
  */
-export function splash () {
+export function splash (data, room, socket) {
+	let thisRoom = getField(['rooms', room])
+	let attacker = thisRoom.players[data.sentBy]
+	if (attacker === undefined) {
+		return
+	}
 
+	let radius = data.radius || GLOBAL.SPLASH_RADIUS
+	if (data.effect !== false) {
+		smartEmit(socket, room, 'serverSendExplosion', { posX: data.posX, posY: data.posY, radius: radius })
+	}
+
+	for (let playerID in thisRoom.players) {
+		let target = thisRoom.players[playerID]
+		if (target.team === attacker.team || target.dead || target.spectating || playerID === data.excluded) {
+			continue
+		}
+		if (distanceBetween({ posX: data.posX, posY: data.posY }, target) <= radius) {
+			damage({ damage: data.damage, player: playerID, sentBy: data.sentBy }, room, socket)
+		}
+	}
 }

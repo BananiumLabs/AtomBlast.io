@@ -4,6 +4,7 @@ import { generateID, GLOBAL } from '../../client/js/global'
 import { spawnAtomAtVent } from './atoms'
 import colors from 'colors' // Console colors :D
 import { frameSync } from './framesync'
+import { clearRoomLoop } from './serverutils'
 
 /**
  * Methods to run on server initialization and player connect initialization.
@@ -118,10 +119,11 @@ export function initPlayer(socket, room, team) {
 
 /**
  * Run when the first person joins a new room that has not been initialized yet.
- * @param {*} socket socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
+ * @param {*} io The socket.io server instance
+ * @param {*} socket socket.io instance of the first player
  * @param {string} roomName The name of the room
  */
-export function initRoom(socket, roomName) {
+export function initRoom(io, socket, roomName) {
 	console.log('[Server] '.bold.blue + 'Setting up room '.yellow + ('' + roomName).bold.red + ' as type ' + socket.handshake.query.roomType)
 	setField({
 		joinable: true,
@@ -129,6 +131,7 @@ export function initRoom(socket, roomName) {
 		atoms: {},
 		compounds: {},
 		type: socket.handshake.query.roomType,
+		frameInterval: null,
 		time: {
 			frames: 0,
 			minutes: 0,
@@ -137,9 +140,9 @@ export function initRoom(socket, roomName) {
 		}
 	}, ['rooms', roomName])
 
-	// Start frame sync
-	// Setup room sync- once a frame
-	setInterval(() => {
-		frameSync(socket, roomName)
-	}, 1000 / 60)
+	// Start frame sync for the room, independent of any single socket
+	clearRoomLoop(roomName)
+	setField(setInterval(() => {
+		frameSync(io, roomName)
+	}, 1000 / GLOBAL.FRAME_RATE), ['rooms', roomName, 'frameInterval'])
 }

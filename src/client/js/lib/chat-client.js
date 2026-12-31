@@ -24,7 +24,7 @@ export default class ChatClient {
         input.addEventListener('keyup', key => {
             input = document.getElementById('chatInput');
             key = key.which || key.keyCode;
-            if (key === global.KEY_ESC) {
+            if (key === GLOBAL.KEY_ESC) {
                 input.value = '';
                 // self.canvas.cv.focus();
             }
@@ -110,9 +110,10 @@ export default class ChatClient {
      * @param {string} sendingTeam The name of the team that sent this message
      */
     addChatLine(name, message, me, sendingTeam) {
+       let color = '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0];
        this.appendMessage(
-           `<b style="color: ${'#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam]]}">${(name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name} ${(me) ? '(YOU)' : ''}</b>: ${message}`,
-           '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam]]
+           `<b style="color: ${color}">${(name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name} ${(me) ? '(YOU)' : ''}</b>: ${message}`,
+           color
         );
     }
 
@@ -123,7 +124,7 @@ export default class ChatClient {
      */
     addChatAnnouncement(message, sendingTeam) {
        this.appendMessage(
-           message, '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam]]
+           message, '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0]
         );
     }
 

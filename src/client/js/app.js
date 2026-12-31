@@ -7,7 +7,7 @@ import { GLOBAL } from './global.js'
 import * as cookies from './lib/cookies.js'
 import { BLUEPRINTS, TOOLTIPS } from './obj/blueprints.js'
 import { beginConnection, disconnect, teamColors, socket } from './socket.js'
-import { player, setIngame, startGame, mouseUpHandler, mouseDownHandler } from './pixigame.js'
+import { player, setIngame, startGame, mouseUpHandler, mouseDownHandler, resetAim } from './pixigame.js'
 import swal from 'sweetalert'
 import VirtualJoystick from './lib/mobilejoystick.js'
 
@@ -41,7 +41,16 @@ function joinGame() {
 		swal('Blueprint(s) not selected', 'Make sure all your blueprint slots are filled before joining a game!', 'error')
 	}
 	// check if the nick is valid
-	else if (validNick()) {
+	else {
+		let validationError = validNick()
+		if (validationError !== null) {
+			nickErrorText.innerHTML = validationError
+			nickErrorText.style.display = 'inline'
+			return
+		}
+
+		nickErrorText.style.display = 'none'
+
 		// Set cookies for inputs
 		for (let i = 0; i < GLOBAL.INPUT_COUNT; i++) {
 			cookies.setCookie(GLOBAL.COOKIES[i], cookieInputs[i].value, GLOBAL.COOKIE_DAYS)
@@ -67,23 +76,28 @@ function joinGame() {
 		// Connect to server
 		beginConnection()
 	}
-	else {
-		nickErrorText.style.display = 'inline'
-	}
 }
 
-/** check if nick is valid alphanumeric characters (and underscores)
- * @returns true if the nickname is valid, false otherwise
+/**
+ * Validates the name, room, and team inputs.
+ * @returns {string|null} A specific error message, or null if all inputs are valid.
  */
 function validNick() {
 	const regex = /^(\w|_|-| |!|\.|\?){2,16}$/
+	let labels = ['Player name', 'Room name', 'Team name']
 	for (let i = 0; i < GLOBAL.INPUT_COUNT; i++) {
-		if (regex.exec(cookieInputs[i].value) === null && !(i === 1 && cookieInputs[7].value !== 'private')) {
-			return false
+		if (i === 1 && cookieInputs[7].value !== 'private') {
+			continue
+		}
+		if (i === 2 && document.querySelector('input[name="queue-type"]:checked').id !== 'team-option') {
+			continue
+		}
+		if (regex.exec(cookieInputs[i].value) === null) {
+			return labels[i] + ' must be 2 to 16 characters and contain only letters, numbers, spaces, underscores, dashes, or basic punctuation.'
 		}
 	}
 
-	return true
+	return null
 }
 
 /**
@@ -122,10 +136,11 @@ window.onload = () => {
 		i++
 	}
 
-	// Add listeners to start game to enter key and button click
-
-	document.addEventListener('pointerdown', mouseUpHandler)
-	document.addEventListener('pointerup', mouseDownHandler)
+	// Only fire compounds when clicking the game canvas, never HUD/menu buttons
+	let canvas = document.getElementById('gameView')
+	canvas.addEventListener(window.PointerEvent ? 'pointerdown' : 'mousedown', mouseUpHandler)
+	window.addEventListener(window.PointerEvent ? 'pointerup' : 'mouseup', mouseDownHandler)
+	window.addEventListener('blur', mouseDownHandler)
 
 	bindHandler('startButton', function () {
 		joinGame()
@@ -145,29 +160,42 @@ window.onload = () => {
 	})
 
 	bindHandler('optionsButton', function () {
-		errorSound.play()
-		swal('', 'This feature is not implemented.', 'info')
+		toggleMusic()
 	})
 
 	bindHandler('controlsButton', function () {
-		errorSound.play()
-		swal('', 'This feature is not implemented.', 'info')
+		swal('Controls',
+			'<div style="text-align:left">' +
+			'<b>WASD</b> or <b>mobile joystick</b>: Move<br>' +
+			'<b>Mouse</b> or <b>Arrow keys</b>: Aim<br>' +
+			'<b>Left click</b>, <b>Space</b>, or <b>touch</b>: Craft &amp; shoot<br>' +
+			'<b>1 - 4</b>: Select compound slot<br>' +
+			'<b>Esc</b>: Pause menu / leave chat<br>' +
+			'<b>M</b> (on menu): Mute / unmute music<br>' +
+			'<b>-help</b> (in chat): Chat commands' +
+			'</div>', 'info')
 	})
 
 	bindHandler('creditsButton', function () {
-		swal('', 'Created by BananiumLabs.com', 'info')
+		swal('Credits',
+			'<div style="text-align:left">' +
+			'<b>AtomBlast.io</b> by Bananium Labs<br><br>' +
+			'Ben Cuan (64bitpandas)<br>' +
+			'Vikram Peddinti (DarkFlamex1)<br>' +
+			'Eric Qian (EnumC)<br><br>' +
+			'With contributions from the AtomBlast community.' +
+			'</div>', 'info')
 	})
 
 	bindHandler('btn-start-game', function () {
-		console.log('starting game')
+		cancelLobbyCountdown()
 		startGame(true)
 	})
 
 	bindHandler('newsBox', function () {
-		swal('', 'hello world', 'info')
+		swal('About AtomBlast.io',
+			'A proof-of-concept multiplayer arena game. Collect atoms, craft compounds, capture tiles, and destroy the enemy nucleus!', 'info')
 	})
-
-	// document.getElementById('gameView', onClick, false);
 
 	for (let i = 0; i < selectedBlueprints.length; i++) {
 		bindHandler('bp-ingame-' + (i + 1), function () {
@@ -227,41 +255,55 @@ window.onload = () => {
 		})
 	}
 
-	// Behavior when room type is changed
-	if (cookieInputs[7].value !== 'private') {
-		hideElement('room')
-	}
-	else {
-		showElement('room')
-	}
-
+	// Behavior when room type or queue type is changed
+	updateMenuFields()
 	cookieInputs[7].onchange = () => {
-		if (cookieInputs[7].value === 'private') {
-			showElement('room')
-		}
-		else {
-			hideElement('room')
-		}
-
 		cookies.setCookie(GLOBAL.COOKIES[7], cookieInputs[7].value, GLOBAL.COOKIE_DAYS)
+		updateMenuFields()
 	}
-
-	// Server changed
-	cookieInputs[8].onchange = () => {
-		cookies.setCookie(GLOBAL.COOKIES[8], cookieInputs[8].value, GLOBAL.COOKIE_DAYS)
-	}
-
-	document.getElementById('team-option').onchange = document.getElementById('solo').onchange = () => {
-		console.log('change')
-		if (document.querySelector('input[name="queue-type"]:checked').id === 'team-option') {
-			showElement('team')
-		}
-		else {
-			hideElement('team')
-		}
-	}
+	document.getElementById('team-option').onchange = document.getElementById('solo').onchange = updateMenuFields
 
 	playMusic()
+}
+
+/**
+ * Shows/hides the room and team inputs to match the selected room and queue types.
+ */
+function updateMenuFields() {
+	let isPrivate = cookieInputs[7].value === 'private'
+	let isTeamQueue = document.querySelector('input[name="queue-type"]:checked').id === 'team-option'
+
+	if (isPrivate) {
+		showElement('room')
+		showElement('private-hint')
+	}
+	else {
+		hideElement('room')
+		hideElement('private-hint')
+	}
+
+	if (isTeamQueue) {
+		showElement('team')
+	}
+	else {
+		hideElement('team')
+	}
+}
+
+/**
+ * Toggles main menu music playback.
+ */
+function toggleMusic() {
+	if (music === undefined) {
+		return
+	}
+	music.muted = !music.muted
+	if (music.muted) {
+		music.pause()
+	}
+	else {
+		music.play()
+	}
 }
 
 /**
@@ -270,6 +312,7 @@ window.onload = () => {
 window.onmousemove = (e) => {
 	mouseX = e.clientX
 	mouseY = e.clientY
+	resetAim()
 }
 
 /**
@@ -340,6 +383,8 @@ function Sound(src) {
  * @param {boolean} isError True if the game quit was due to an error; false otherwise.
  */
 export function quitGame(msg, isError) {
+	cancelLobbyCountdown()
+
 	// Disconnect from server
 	disconnect()
 
@@ -347,6 +392,7 @@ export function quitGame(msg, isError) {
 	setIngame(false)
 
 	// menu
+	document.getElementById('gameView').style.cursor = 'crosshair'
 	hideElement('gameAreaWrapper')
 	hideElement('hud')
 	hideElement('menubox')
@@ -400,14 +446,18 @@ export function hideElement(el) {
  */
 window.tooltipFollow = (button) => {
 	let tooltip = button.getElementsByClassName('tooltip')[0]
-	tooltip.style.top = (mouseY - 150) + 'px'
-	tooltip.style.left = (mouseX - 150) + 'px'
+	tooltip.style.top = Math.max(0, Math.min(window.innerHeight - 200, mouseY - 150)) + 'px'
+	tooltip.style.left = Math.max(0, Math.min(window.innerWidth - 320, mouseX - 150)) + 'px'
 }
 
 // Toggle compound stats and info tooltips
 let compoundStats = false
 
 window.onkeydown = (e) => {
+	if (e.key === 'm' || e.key === 'M') {
+		toggleMusic()
+	}
+
 	// Only detect if the blueprint select screen is up
 	if (document.getElementById('bp-select').style.display === 'block' && e.key === 'Shift') {
 		compoundStats = !compoundStats
@@ -512,6 +562,40 @@ export function updateScores(teamSlot, increment, playerId) {
 	}
 }
 
+let lobbyCountdown = null
+
+/**
+ * Auto-starts the game shortly after the lobby becomes ready, matching #69.
+ */
+function startLobbyCountdown() {
+	if (lobbyCountdown !== null) {
+		return
+	}
+	let remaining = GLOBAL.LOBBY_COUNTDOWN
+	let btn = document.getElementById('btn-start-game')
+	btn.innerHTML = 'Start Game (' + remaining + 's)'
+	lobbyCountdown = setInterval(() => {
+		remaining--
+		if (remaining <= 0) {
+			cancelLobbyCountdown()
+			startGame(true)
+		}
+		else {
+			btn.innerHTML = 'Start Game (' + remaining + 's)'
+		}
+	}, 1000)
+}
+
+/**
+ * Cancels the lobby auto-start countdown.
+ */
+function cancelLobbyCountdown() {
+	if (lobbyCountdown !== null) {
+		clearInterval(lobbyCountdown)
+		lobbyCountdown = null
+	}
+}
+
 /**
  * Run on new player join to sync lobby information
  * @param {*} data The data transferred from server
@@ -537,10 +621,11 @@ export function updateLobby(data) {
 
 	// Check if room is startable
 	if (data.canStart) {
-		document.getElementById('btn-start-game').innerHTML = 'Start Game'
 		document.getElementById('btn-start-game').disabled = false
+		startLobbyCountdown()
 	}
 	else {
+		cancelLobbyCountdown()
 		document.getElementById('btn-start-game').innerHTML = 'Waiting for Players...'
 		document.getElementById('btn-start-game').disabled = true
 	}
@@ -586,43 +671,4 @@ function canCraft(blueprint) {
 	}
 
 	return true
-}
-// Anti debugger on non-debug builds
-if (!GLOBAL.DEBUG) {
-	console.log = function () {
-		console.info('Log disabled. Non-Debug build.')
-	}
-	// while (true) {
-	// 	setTimeout(function () {
-	// 		eval('debugger')
-	// 	}, 200)
-	// }
-	setInterval(function () {
-		var startTime = performance.now(); var check; var diff
-		for (check = 0; check < 1000; check++) {
-			console.log(check)
-			console.clear()
-		}
-		diff = performance.now() - startTime
-		if (diff > 200) {
-			// window.close()
-			//   alert('Debugger detected!')
-
-			document.body.innerHTML = '<h1 style="color:red">A critical error has been detected. Please contact the developer with the following information.<br>Error: Production build sec violation.</b></h1>'
-			errorSound.play()
-			let counter = 0
-			setTimeout(function () {
-				document.body.innerHTML = '<div style="--a:1px;--b:calc(var(--a) + var(--a));--c:calc(var(--b) + var(--b));--d:calc(var(--c) + var(--c));--e:calc(var(--d) + var(--d));--f:calc(var(--e) + var(--e));--g:calc(var(--f) + var(--f));--h:calc(var(--g) + var(--g));--i:calc(var(--h) + var(--h));--j:calc(var(--i) + var(--i));--k:calc(var(--j) + var(--j));--l:calc(var(--k) + var(--k));--m:calc(var(--l) + var(--l));--n:calc(var(--m) + var(--m));--o:calc(var(--n) + var(--n));--p:calc(var(--o) + var(--o));--q:calc(var(--p) + var(--p));--r:calc(var(--q) + var(--q));--s:calc(var(--r) + var(--r));--t:calc(var(--s) + var(--s));--u:calc(var(--t) + var(--t));--v:calc(var(--u) + var(--u));--w:calc(var(--v) + var(--v));--x:calc(var(--w) + var(--w));--y:calc(var(--x) + var(--x));--z:calc(var(--y) + var(--y));--vf:calc(var(--z) + 1px);border-width:var(--vf);border-style:solid;">error</div>'
-				document.body.style.cssText = null
-				let buffer = 'nohax'
-				while (true) {
-					buffer = buffer += buffer
-					// for (;;);
-					if (counter % 10 === 0) {
-						debugger
-					}
-				}
-			}, 100)
-		}
-	}, 500)
 }

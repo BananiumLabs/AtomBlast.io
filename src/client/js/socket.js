@@ -1,7 +1,8 @@
+import * as PIXI from 'pixi.js'
 import { GLOBAL, generateID } from './global'
-import { cookieInputs, quitGame, updateLobby, updateScores, hideElement, displayWinner, updateAtomList } from './app'
+import { cookieInputs, quitGame, updateLobby, updateScores, hideElement, displayWinner, updateAtomList, updateCompoundButtons } from './app'
 import ChatClient from './lib/chat-client'
-import { loadTextures, app, createPlayer, isSetup, startGame, setIngame, spritesheet } from './pixigame'
+import { loadTextures, app, createPlayer, isSetup, startGame, setIngame, spritesheet, screenCenterX, screenCenterY, player } from './pixigame'
 import { createRenderAtom, createRenderCompound } from './obj/create'
 import { DamageIndicator } from './obj/damageindicator'
 
@@ -113,7 +114,7 @@ function setupSocket() {
 	chat.registerFunctions()
 
 	// Setup listeners
-	setupSocketConnection()
+	setupSocketConnection(chat)
 	setupSocketInfo(chat)
 	setupSocketObjectRetrieval()
 
@@ -163,6 +164,8 @@ function setupSocketObjectRetrieval() {
 									for (let atom in objRef.atomList) {
 										updateAtomList(atom)
 									}
+									document.getElementById('health-value').innerHTML = Math.max(0, Math.round(objRef.health))
+									document.getElementById('shield-value').innerHTML = objRef.shield
 								}
 							}
 							if (objType === 'compounds' && objRef.ignited) {
@@ -262,7 +265,7 @@ function setupSocketObjectRetrieval() {
  * Sets up socket connection listeners.
  * Run in setupSocket().
  */
-function setupSocketConnection() {
+function setupSocketConnection(chat) {
 	// On Connection Failure
 	socket.on('reconnect_failed', () => {
 		alert('You have lost connection to the server!')
@@ -283,8 +286,8 @@ function setupSocketConnection() {
 
 	socket.on('disconnectedPlayer', (data) => {
 		console.log('Player ' + data.id + ' has disconnected')
-		chat.addSystemLine('Player ' + objects.players[data.id].name + ' has disconnected')
 		if (objects.players[data.id] !== undefined) {
+			chat.addSystemLine('Player ' + objects.players[data.id].name + ' has disconnected')
 			objects.players[data.id].hide()
 			delete objects.players[data.id]
 		}
@@ -349,8 +352,7 @@ function setupSocketInfo(chat) {
 		console.log('You Died!')
 		objects.players[socket.id].setData(data.posX, data.posY, data.vx, data.vy)
 		socket.emit('verifyPlayerDeath', { id: socket.id })
-		console.log(objects.players[socket.id])
-		updateAtomList()
+		updateCompoundButtons()
 	})
 
 	// Another player died
@@ -400,6 +402,24 @@ function setupSocketInfo(chat) {
 			app.stage.removeChild(objects.di[randID])
 			delete objects.di[randID]
 		}, 1000)
+	})
+
+	// Explosion / splash effect (#46)
+	socket.on('serverSendExplosion', (data) => {
+		if (player === undefined || spritesheet === undefined || spritesheet.textures['explosion.png'] === undefined) {
+			return
+		}
+		let radius = data.radius || GLOBAL.SPLASH_RADIUS
+		let effect = new PIXI.Sprite(spritesheet.textures['explosion.png'])
+		effect.anchor.set(0.5, 0.5)
+		effect.width = effect.height = radius * 2
+		effect.x = screenCenterX + data.posX - player.posX
+		effect.y = screenCenterY + player.posY - data.posY
+		app.stage.addChild(effect)
+		setTimeout(() => {
+			app.stage.removeChild(effect)
+			effect.destroy()
+		}, 400)
 	})
 }
 

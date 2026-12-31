@@ -6,11 +6,9 @@ import colors from 'colors' // Console colors :D
 import { GLOBAL } from '../client/js/global'
 import { roomMatchmaker } from './utils/matchmaker'
 import { initGlobal, initPlayer } from './utils/serverinit'
-import { frameSync } from './utils/framesync'
 import { damage } from './utils/ondamage'
 import { createCompound } from './utils/compound'
-import { spawnAtomAtVent } from './utils/atoms'
-import { getTeamColors } from './utils/serverutils'
+import { getTeamColors, clearRoomLoop } from './utils/serverutils'
 var config = require('./config.json')
 
 const DEBUG = true
@@ -71,9 +69,13 @@ io.on('connection', socket => {
 	let team = socket.handshake.query.team
 
 	// Run matchmaker
-	let matchData = roomMatchmaker(socket, room, team)
+	let matchData = roomMatchmaker(socket, io, room, team)
+	if (!matchData.validJoin) {
+		return
+	}
 	room = matchData.room
 	team = matchData.team
+	socket.room = room
 
 	// Init player
 	initPlayer(socket, room, team)
@@ -144,12 +146,15 @@ io.on('connection', socket => {
 		}
 	})
 
-	socket.to(room).on('damage', data => {
+	// One listener per socket so damage is applied once, not once per player in the room
+	socket.on('damage', data => {
 		damage(data, room, socket)
 	})
 
 	socket.on('verifyPlayerDeath', data => {
-		rooms[room].players[data.id].dead = false
+		if (rooms[room] !== undefined && rooms[room].players[data.id] !== undefined) {
+			rooms[room].players[data.id].dead = false
+		}
 	})
 
 	// A player spawned a Compound
@@ -203,9 +208,16 @@ io.on('connection', socket => {
 
 		delete rooms[room].players[socket.id] // Remove the server side player
 
+		// Keep the room's team roster in sync
+		let roomTeam = rooms[room].teams.find(t => t.name === team)
+		if (roomTeam !== undefined) {
+			roomTeam.players = roomTeam.players.filter(id => id !== socket.id)
+		}
+
 		// Delete room if there is nobody inside
-		if (Object.keys(rooms[room].players).length === 0) {
+		if (rooms[room] !== undefined && Object.keys(rooms[room].players).length === 0) {
 			console.log('[Server] '.bold.blue + 'Closing room '.red + (room + '').bold.red)
+			clearRoomLoop(room)
 			delete io.sockets.adapter.rooms[socket.id]
 			delete rooms[room]
 

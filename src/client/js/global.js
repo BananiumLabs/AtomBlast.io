@@ -1,9 +1,10 @@
 import { MAP_LAYOUT } from './obj/tiles'
+import config from '../../server/config.json'
 
 // Contains all global constants and functions for both the client and server.
 export const GLOBAL = {
 
-	DEBUG: true, // REMEMBER to toggle this lmao if you dont want your entire pc crashing
+	DEBUG: config.debug, // Controlled by src/server/config.json
 	VERBOSE_SOCKET: false, // true = debug clientside socket -> log if any socket method has been called
 	// Keys and other mathematical constants
 	KEY_ESC: 27,
@@ -17,6 +18,10 @@ export const GLOBAL = {
 	KEY_3: 51,
 	KEY_4: 52,
 	KEY_SPACE: 32,
+	KEY_LEFT: 37,
+	KEY_UP: 38,
+	KEY_RIGHT: 39,
+	KEY_DOWN: 40,
 
 	// Blueprints
 	BP_SELECT: 'Blueprint Select - Slot ', // Text for blueprint select header
@@ -51,10 +56,11 @@ export const GLOBAL = {
 		'bp-slot-2', // 4
 		'bp-slot-3', // 5
 		'bp-slot-4', // 6
-		'room-type', // 7
-		'server' // 8
+		'room-type' // 7
 	],
 	COOKIE_DAYS: 14, // Cookie lifetime
+	LOBBY_COUNTDOWN: 5, // Seconds to auto-start once the lobby is full
+	AIM_STEP: 20, // Pixels to move the aim reticle per frame with arrow keys
 
 	// Player Movement
 	MAX_SPEED: 6,
@@ -89,6 +95,7 @@ export const GLOBAL = {
 	MAX_NUCLEUS_HEALTH: 300,
 	STRONGHOLD_RADIUS: 100,
 	STRONGHOLD_DEFENSE: 5,
+	SPLASH_RADIUS: 50, // Default radius for explosive/splash damage
 
 	// Drawing
 	DRAW_RADIUS: 1000, // Radius around player in which to draw other objects

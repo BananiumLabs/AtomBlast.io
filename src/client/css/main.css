@@ -316,9 +316,20 @@ canvas {
 }
 
 #startMenu .input-error {
-    color: red;
+    color: #c62828;
     display: none;
     font-size: 12px;
+    font-weight: normal;
+    text-align: center;
+}
+
+#startMenu .input-hint {
+    color: #444;
+    display: none;
+    font-size: 12px;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 10px 0;
 }
 
 /* 
@@ -408,6 +419,34 @@ select:focus {
     top: 2rem;
     right: 2rem;
     font-size: 3vw;
+    text-align: right;
+}
+
+#player-status {
+    font-size: 1.2vw;
+    margin-top: 0.4rem;
+}
+
+#aim-reticle {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid rgba(0, 0, 0, 0.75);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 25;
+}
+
+#aim-reticle::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    width: 4px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 50%;
 }
 
 #timer {
@@ -723,8 +762,50 @@ select:focus {
 }
 
 #lobbybox {
-    height: 70vh;
+    height: auto;
+    max-height: 80vh;
     width: 70vw;
+    overflow-y: auto;
+}
+
+#team-display {
+    margin: 1rem 0;
+}
+
+#team-display h3 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+#team-display ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+#team-display li {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+#team-display li:last-child {
+    border-bottom: none;
+}
+
+#atom-count {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 5px;
+    text-align: left;
+    font-size: 1.1vw;
+}
+
+#atom-count li {
+    padding: 0.2rem 0;
 }
 
 /* *****************

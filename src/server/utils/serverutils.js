@@ -1,4 +1,4 @@
-import { getField } from '../server'
+import { getField, setField } from '../server'
 import { GLOBAL } from '../../client/js/global'
 
 /**
@@ -51,6 +51,18 @@ export function getTileID (globalLocation, room) {
 	}
 
 	return false
+}
+
+/**
+ * Stops the per-room frame loop when a room is empty.
+ * @param {string} room Name of the room
+ */
+export function clearRoomLoop (room) {
+	let interval = getField(['rooms', room, 'frameInterval'])
+	if (interval) {
+		clearInterval(interval)
+		setField(null, ['rooms', room, 'frameInterval'])
+	}
 }
 
 /**

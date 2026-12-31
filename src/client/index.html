@@ -38,7 +38,7 @@
 
                 </div>
                 <button class="button btn-primary" disabled id="btn-start-game">Waiting for Players...</button>
-            </div>Start G
+            </div>
         </div>
 
 
@@ -51,11 +51,13 @@
 
         <div class="box centered hidden" id="winner-panel">
             <h3 class="title">Game Over!</h3>
-            <p id="winner-name">undefined</p>
+            <p id="winner-name"></p>
             <button id="exitButton" class="button btn-error">Exit</button>
         </div>
 
         <div id="hud" class="hidden">
+            <div id="aim-reticle" class="hidden"></div>
+
             <div class="chatbox box" id="chatbox">
                 <ul id="chatList" class="chat-list"></ul>
                 <input id="chatInput" type="text" class="chat-input" placeholder="Chat here..." maxlength="50"
@@ -83,6 +85,9 @@
 
             <div id="player-score">
                 Score: <span id="player-score-value">0</span>
+                <div id="player-status">
+                    Health: <span id="health-value">100</span> | Defense: <span id="shield-value">0</span>
+                </div>
             </div>
 
             <div id="atom-count-wrapper">
@@ -134,23 +139,14 @@
                 </div>
 
                 <div class="row">
-
-                    <div class="col-6">
-                            <select id="room-type">
+                    <div class="col-12">
+                        <select id="room-type">
                             <!-- TODO: Most options Disabled until mid-beta. Default room is 2v2. -->
                             <!-- <option value="2v2v2v2">2v2v2v2</option>
                             <option value="4v4v4v4">4v4v4v4</option>
                             <option value="4v4v4v4">4v4</option> -->
-                            <option value="2v2">2v2</option>
+                            <option value="2v2">Public 2v2</option>
                             <option value="private">Private Match</option>
-                        </select>
-                    </div>
-
-                    <div class="col-6">
-                        <select id="server">
-                            <option value="na">North America</option>
-                            <option value="eu">Europe</option>
-                            <option value="oce">Oceania</option>
                         </select>
                     </div>
                 </div>
@@ -159,10 +155,12 @@
                     id="name" spellcheck="false" />
                 <input class="menuInputBox box" type="text" tabindex="0" placeholder="Enter team name here" id="team"
                     spellcheck="false" />
-                <input class="menuInputBox box" type="text" tabindex="0" placeholder="Enter room name here" id="room""0"
-                    placeholder="Enter room name here" id="room" spellcheck="false" style="display:none" />
-                <b class="input-error" id="nickErrorText">Rooms, teams, and usernames must contain 2 to 16 characters
-                    and only contain alphanumeric, spaces, underscores, dashes, and punctuation</b>
+                <input class="menuInputBox box hidden" type="text" tabindex="0" placeholder="Enter a shared room name here"
+                    id="room" spellcheck="false" />
+                <p id="private-hint" class="input-hint hidden">Private match: share the exact room name with your friends.
+                    Solo Queue will assign teams automatically.</p>
+                <b class="input-error" id="nickErrorText">Names must be 2 to 16 characters and contain only letters,
+                    numbers, spaces, underscores, dashes, or basic punctuation.</b>
                 <br />
                 <button id="startButton" class="button btn-primary">Play</button>
                 <!-- <button id="teamButton" class="button btn-secondary">Join A Team</button> -->

@@ -16,8 +16,10 @@ export var spritesheet // Spritesheet containing all sprites that need to be loa
 
 export let mouseDown = false // True if mouse is pressed down
 let inGame = false // True after game has begun
-let esc, space, blueprintKeys, moveKeys // Key handlers
+let esc, space, blueprintKeys, moveKeys, aimKeys // Key handlers
 let streamID = 0 // Current stream compound number. Resets when mouse/space is released; otherwise increments by one every time a compound is created.
+let aimOffsetX = 0 // Keyboard aim offset from the mouse cursor
+let aimOffsetY = 0
 
 export function loadTextures () {
 	if (!isSetup) {
@@ -79,6 +81,14 @@ function registerCallbacks () {
 			keyboard(GLOBAL.KEY_4)
 		]
 
+		// Arrow-key aiming (see #34)
+		aimKeys = [
+			keyboard(GLOBAL.KEY_LEFT),
+			keyboard(GLOBAL.KEY_UP),
+			keyboard(GLOBAL.KEY_RIGHT),
+			keyboard(GLOBAL.KEY_DOWN)
+		]
+
 		// Escape key setup
 		esc.press = () => {
 			if (isFocused()) {
@@ -109,16 +119,28 @@ function registerCallbacks () {
 			}
 		}
 
+		// Shooting on space (single press or held stream)
+		space.press = () => {
+			if (selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type !== 'stream') {
+				shootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, false)
+			}
+		}
+		space.release = () => {
+			streamID = 0
+		}
+
 		// Background
 		app.renderer.backgroundColor = 0xFFFFFF
 
 		// Resize
-		document.getElementsByTagName('body')[0].onresize = () => {
+		window.onresize = () => {
 			app.renderer.resize(window.innerWidth, window.innerHeight)
 			screenCenterX = window.innerWidth / 2 - GLOBAL.PLAYER_RADIUS
 			screenCenterY = window.innerHeight / 2 - GLOBAL.PLAYER_RADIUS
-			player.x = screenCenterX
-			player.y = screenCenterY
+			if (player !== undefined) {
+				player.x = screenCenterX
+				player.y = screenCenterY
+			}
 		}
 
 		// Assign spritesheet object
@@ -143,31 +165,49 @@ function registerCallbacks () {
  * @param {number} delta Time value from Pixi
  */
 function draw (delta) {
+	let reticle = document.getElementById('aim-reticle')
+	if (inGame && isFocused() && aimKeys !== undefined) {
+		// Arrow-key aiming offset (#34); mouse movement resets the offset in app.js
+		if (aimKeys[0].isDown) {
+			aimOffsetX -= GLOBAL.AIM_STEP
+		}
+		if (aimKeys[1].isDown) {
+			aimOffsetY -= GLOBAL.AIM_STEP
+		}
+		if (aimKeys[2].isDown) {
+			aimOffsetX += GLOBAL.AIM_STEP
+		}
+		if (aimKeys[3].isDown) {
+			aimOffsetY += GLOBAL.AIM_STEP
+		}
+		reticle.style.display = 'block'
+		reticle.style.left = (mouseX + aimOffsetX) + 'px'
+		reticle.style.top = (mouseY + aimOffsetY) + 'px'
+	}
+	else {
+		reticle.style.display = 'none'
+	}
+
 	// Handle this player and movement
 	if (player !== undefined) {
+		let mobile = joystick.mobileKey
+
 		// Make sure player is not in chat before checking move
 		if (isFocused() && inGame) {
-			// Keyboard based controls
+			player.isMoving = moveKeys[0].isDown || moveKeys[1].isDown || moveKeys[2].isDown || moveKeys[3].isDown ||
+				mobile.leftDown || mobile.rightDown || mobile.upDown || mobile.downDown
 
-			if ((moveKeys[0].isDown || joystick.mobileKey.leftDown === true) && player.vx > -GLOBAL.MAX_SPEED * player.speedMult) { // Left
+			if ((moveKeys[0].isDown || mobile.leftDown === true) && player.vx > -GLOBAL.MAX_SPEED * player.speedMult) { // Left
 				movePlayer('left')
 			}
-			if ((moveKeys[1].isDown || joystick.mobileKey.rightDown === true) && player.vx < GLOBAL.MAX_SPEED * player.speedMult) { // Right
+			if ((moveKeys[1].isDown || mobile.rightDown === true) && player.vx < GLOBAL.MAX_SPEED * player.speedMult) { // Right
 				movePlayer('right')
 			}
-			if ((moveKeys[2].isDown || joystick.mobileKey.upDown === true) && player.vy < GLOBAL.MAX_SPEED * player.speedMult) { // Up
+			if ((moveKeys[2].isDown || mobile.upDown === true) && player.vy < GLOBAL.MAX_SPEED * player.speedMult) { // Up
 				movePlayer('up')
 			}
-			if ((moveKeys[3].isDown || joystick.mobileKey.downDown === true) && player.vy > -GLOBAL.MAX_SPEED * player.speedMult) { // Down
+			if ((moveKeys[3].isDown || mobile.downDown === true) && player.vy > -GLOBAL.MAX_SPEED * player.speedMult) { // Down
 				movePlayer('down')
-			}
-			player.isMoving = false
-
-			// console.log(moveKeys[0].isDown, moveKeys[1].isDown, moveKeys[2].isDown, moveKeys[3].isDown, mouseDown)
-			for (let key of moveKeys) {
-				if (key.isDown) {
-					player.isMoving = true
-				}
 			}
 		}
 		else {
@@ -181,28 +221,16 @@ function draw (delta) {
 		}
 
 		// Slow down gradually - unaffected by chat input
-		if (!moveKeys[2].isDown && !moveKeys[3].isDown) {
+		if (!moveKeys[2].isDown && !mobile.upDown && !moveKeys[3].isDown && !mobile.downDown) {
 			player.vy *= GLOBAL.VELOCITY_STEP
 		}
-		if (!moveKeys[0].isDown && !moveKeys[1].isDown) {
+		if (!moveKeys[0].isDown && !mobile.leftDown && !moveKeys[1].isDown && !mobile.rightDown) {
 			player.vx *= GLOBAL.VELOCITY_STEP
 		}
 
-		// Shooting
-		space.press = () => {
-			if (selectedBlueprints[selectedCompound].type !== 'stream') {
-				shootHandler({ clientX: mouseX, clientY: mouseY }, false)
-			}
-		}
-
 		// Streams
-		if ((space.isDown || mouseDown) && selectedBlueprints[selectedCompound].type === 'stream') {
-			shootHandler({ clientX: mouseX, clientY: mouseY }, true)
-		}
-
-		// Reset stream count when space key is released
-		space.release = () => {
-			streamID = 0
+		if ((space.isDown || mouseDown) && selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type === 'stream') {
+			shootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, true)
 		}
 
 		// Move player
@@ -315,6 +343,8 @@ export function startGame (emit, teams) {
 		})
 	}
 
+	document.getElementById('gameView').style.cursor = 'none'
+
 	// Init scoreboard
 	if (teams !== undefined) {
 		// Reset scoreboard from previous rounds
@@ -370,12 +400,20 @@ export function mouseDownHandler (e) {
  * @param {boolean} stream True if sending a stream (such as water); false otherwise.
  */
 function shootHandler (e, stream) {
-	if (isFocused() && inGame && !player.spectatingl) {
+	if (isFocused() && inGame && player !== undefined && !player.spectating && selectedBlueprints[selectedCompound] !== undefined) {
 		if (stream) {
 			streamID++
 		}
 		requestCreateCompound(selectedBlueprints[selectedCompound], e.clientX, e.clientY, streamID)
 	}
+}
+
+/**
+ * Resets the keyboard aim offset when the mouse moves.
+ */
+export function resetAim () {
+	aimOffsetX = 0
+	aimOffsetY = 0
 }
 
 /**
