@@ -123,7 +123,7 @@
 <pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import * as PIXI from &apos;pixi.js&apos;
 import { TILES } from &apos;./tiles&apos;
 import { GLOBAL } from &apos;../global&apos;
-import { app, player, screenCenterX, screenCenterY, spritesheet } from &apos;../pixigame&apos;
+import { mapLayer, player, screenCenterX, screenCenterY, spritesheet } from &apos;../pixigame&apos;
 /**
  * One Tile component of the map.
  */
@@ -156,7 +156,7 @@ export class MapTile extends PIXI.Sprite {
 			this.addChild(this.hpText)
 		}
 
-		app.stage.addChild(this)
+		mapLayer.addChild(this)
 	}
 
 	/**

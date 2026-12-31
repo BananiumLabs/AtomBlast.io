@@ -222,6 +222,16 @@ export default class ChatClient {
         chatList.appendChild(newline);
         //Scroll to view new chat
         chatList.scrollTop += 100;
+
+        // Briefly brighten the chat panel on new messages
+        let box = document.getElementById(&apos;chatbox&apos;);
+        if (box) {
+            box.classList.add(&apos;active&apos;);
+            clearTimeout(box.fadeTimer);
+            box.fadeTimer = setTimeout(function () {
+                box.classList.remove(&apos;active&apos;);
+            }, 4000);
+        }
     }
 
     /**

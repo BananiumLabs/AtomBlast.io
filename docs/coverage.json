@@ -37,11 +37,11 @@
         18,
         20,
         21,
-        150,
         160,
-        180,
-        216,
-        224
+        170,
+        190,
+        226,
+        234
       ]
     },
     "src/client/js/lib/cookies.js": {
@@ -171,12 +171,12 @@
       "expectCount": 22,
       "actualCount": 16,
       "undocumentLines": [
-        17,
         18,
-        20,
+        19,
         21,
         22,
-        24
+        23,
+        25
       ]
     },
     "src/client/js/socket.js": {

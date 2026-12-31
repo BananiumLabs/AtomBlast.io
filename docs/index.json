@@ -1570,7 +1570,7 @@
     "__docId__": 86,
     "kind": "file",
     "name": "src/client/js/lib/chat-client.js",
-    "content": "/** \n * Client-side chat window connection, adapted for use from agario-clone (https://github.com/huytd/agar.io-clone/) by Ben Cuan\n * Created 17 April 2018\n */\n\nimport {GLOBAL} from '../global.js';\nimport { socket, teamColors } from '../socket.js';\nimport { updateCompoundButtons } from '../app.js';\n\nlet player, room, team;\nexport default class ChatClient {\n\n    // Use this constructor during init to connect ChatClient to the server\n    constructor(params) {\n        // this.canvas = params.canvas;\n        // this.mobile = params.mobile;\n        this.player = params.player;\n        this.team = params.team;\n        const self = this;\n        this.commands = {};\n        this.commandPrefix = \"-\";\n        let input = document.getElementById('chatInput');\n        input.addEventListener('keypress', key => {this.sendChat(key);}); //This works WTF\n        input.addEventListener('keyup', key => {\n            input = document.getElementById('chatInput');\n            key = key.which || key.keyCode;\n            if (key === GLOBAL.KEY_ESC) {\n                input.value = '';\n                // self.canvas.cv.focus();\n            }\n        });\n    }\n\n    /** \n    * Defines all commands and their behaviors.\n    */\n    registerFunctions() {\n        const self = this;\n\n        this.registerCommand('help', 'Information about the chat commands.', () => {\n            self.printHelp();\n        });\n\n        this.registerCommand('test', 'Gives 5000 of every element', () => {\n            if(GLOBAL.DEBUG) {\n                socket.emit('testCommand', {player: socket.id});\n                updateCompoundButtons();\n                self.addSystemLine(\"Developer Configurations Applied!\");\n            }\n            else {\n                self.addSystemLine(\"Invalid Permission.\");\n            }\n        });\n        this.registerCommand('damage', 'Damages you by the given amount.', (params) => {\n            console.log(params);\n            if(GLOBAL.DEBUG) {\n                if(params[0] !== undefined && typeof parseInt(params[0]) === 'number') {\n                    socket.emit('damage', {damage: parseInt(params[0]), sender: socket.id, player: socket.id});\n                    self.addSystemLine(\"Damaged player by \" + params[0] + \" health points\");\n                }\n                else\n                    self.addSystemLine(\"Invalid parameter. Parameter must be of type number\");\n            }\n            else {\n                self.addSystemLine(\"Invalid Permission.\");\n            }\n        });\n\n        // this.registerCommand('login', 'Login as an admin.', function (args) {\n        //     self.socket.emit('pass', args);\n        // });\n\n        // this.registerCommand('kick', 'Kick a player, for admins only.', function (args) {\n        //     self.socket.emit('kick', args);\n        // });\n        global.chatClient = this;\n    }\n\n    /**\n     * Places the message DOM node into the chat box.\n     * @param {string} innerHTML The message to be displayed.\n     * @param {string} color How the message should be styled - see `main.css` for styles and to create more styles.\n     */\n    appendMessage(innerHTML, color) {\n        if (this.mobile)\n            return;\n\n        const newline = document.createElement('li');\n\n        // Colours the chat input correctly.\n        newline.style.color = color;\n        // Add content\n        newline.innerHTML = innerHTML;\n\n        const chatList = document.getElementById('chatList');\n        // Remove old chats\n        if (chatList.childNodes.length > GLOBAL.MAX_CHATS) {\n            chatList.removeChild(chatList.childNodes[0]);\n        }\n        chatList.appendChild(newline);\n        //Scroll to view new chat\n        chatList.scrollTop += 100;\n    }\n\n    /**\n     * Chat box implementation for the users.\n     * @param {string} name Name of the player who sent the message\n     * @param {string} message Message that was sent\n     * @param {boolean} me True if the sender matches the receiver\n     * @param {string} sendingTeam The name of the team that sent this message\n     */\n    addChatLine(name, message, me, sendingTeam) {\n       let color = '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0];\n       this.appendMessage(\n           `<b style=\"color: ${color}\">${(name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name} ${(me) ? '(YOU)' : ''}</b>: ${message}`,\n           color\n        );\n    }\n\n    /**\n     * Chat box implementation for event announcements (capturing, etc)\n     * @param {string} message What message was sent\n     * @param {string} sendingTeam Subject of the message.\n     */\n    addChatAnnouncement(message, sendingTeam) {\n       this.appendMessage(\n           message, '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0]\n        );\n    }\n\n    /**\n     * \n     */\n\n\n    /**\n     * Chat box implementation for the users.\n     * @param {string} name Name of the player who sent the message\n     * @param {string} message Message that was sent\n     * @param {boolean} me True if the sender matches the receiver\n     */\n    addPrivateMessage(name, message, me) {\n       this.appendMessage(\n           `<b>${(name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name}</b>: ${message}`,\n           (me) ? 'me' : 'friend'\n        );\n    }\n\n    // Message to notify players when a new player joins\n    addLoginMessage(name, me) {\n        console.log(`${name} joined`);\n       \n        this.appendMessage(\n            `<b>${(me) ? '</b>You have' : (name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name + '</b> has'} joined the room!`,\n            'join'\n        );\n    }\n\n    // Chat box implementation for the system.\n    addSystemLine(message) {\n        this.appendMessage(\n            message,\n            'system'\n        );\n    }\n\n    // Places the message DOM node into the chat box.\n    // appendMessage(node) {\n    //     if (this.mobile) {\n    //         return;\n    //     }\n        // const chatList = document.getElementById('chatList');\n        // // if (chatList.childNodes.length > 10) {\n        // //     chatList.removeChild(chatList.childNodes[0]);\n        // // }\n        // chatList.appendChild(node);\n    // }\n\n    // Sends a message or executes a command on the click of enter.\n    sendChat(key) {\n        const commands = this.commands;\n        const input = document.getElementById('chatInput');\n\n        key = key.which || key.keyCode;\n\n        if (key === GLOBAL.KEY_ENTER) {\n            const text = input.value.replace(/(<([^>]+)>)/ig, '');\n            if (text !== '') {\n\n                // Chat command.\n                if (text.indexOf(this.commandPrefix) === 0) {\n                    const args = text.substring(1).split(' ');\n                    if (commands[args[0]]) {\n                        commands[args[0]].callback(args.slice(1));\n                    } else {\n                        this.addSystemLine(`Unrecognized Command: ${text}, type -help for more info.`);\n                    }\n\n                    // Allows for regular messages to be sent to the server.\n                } else {\n                    //Debug lines for messages - Remove on production\n                    // console.log(\"This Player: \" + this.player);\n                    // console.log(\"This message: \" + text);\n                    socket.emit('playerChat', { sender: this.player, message: text, sendingTeam: this.team});\n                    this.addChatLine(this.player, text, true, this.team);\n                }\n\n                // Resets input.\n                input.value = '';\n                // this.canvas.cv.focus();\n            }\n        }\n    }\n\n    // Allows for addition of commands.\n    registerCommand(name, description, callback) {\n        this.commands[name] = {\n            description,\n            callback\n        };\n    }\n\n    // Allows help to print the list of all the commands and their descriptions.\n    printHelp() {\n        const commands = this.commands;\n        for (const cmd in commands) {\n            if (commands.hasOwnProperty(cmd)) {\n                this.addSystemLine(`-${cmd}: ${commands[cmd].description}`);\n            }\n        }\n    }\n}",
+    "content": "/** \n * Client-side chat window connection, adapted for use from agario-clone (https://github.com/huytd/agar.io-clone/) by Ben Cuan\n * Created 17 April 2018\n */\n\nimport {GLOBAL} from '../global.js';\nimport { socket, teamColors } from '../socket.js';\nimport { updateCompoundButtons } from '../app.js';\n\nlet player, room, team;\nexport default class ChatClient {\n\n    // Use this constructor during init to connect ChatClient to the server\n    constructor(params) {\n        // this.canvas = params.canvas;\n        // this.mobile = params.mobile;\n        this.player = params.player;\n        this.team = params.team;\n        const self = this;\n        this.commands = {};\n        this.commandPrefix = \"-\";\n        let input = document.getElementById('chatInput');\n        input.addEventListener('keypress', key => {this.sendChat(key);}); //This works WTF\n        input.addEventListener('keyup', key => {\n            input = document.getElementById('chatInput');\n            key = key.which || key.keyCode;\n            if (key === GLOBAL.KEY_ESC) {\n                input.value = '';\n                // self.canvas.cv.focus();\n            }\n        });\n    }\n\n    /** \n    * Defines all commands and their behaviors.\n    */\n    registerFunctions() {\n        const self = this;\n\n        this.registerCommand('help', 'Information about the chat commands.', () => {\n            self.printHelp();\n        });\n\n        this.registerCommand('test', 'Gives 5000 of every element', () => {\n            if(GLOBAL.DEBUG) {\n                socket.emit('testCommand', {player: socket.id});\n                updateCompoundButtons();\n                self.addSystemLine(\"Developer Configurations Applied!\");\n            }\n            else {\n                self.addSystemLine(\"Invalid Permission.\");\n            }\n        });\n        this.registerCommand('damage', 'Damages you by the given amount.', (params) => {\n            console.log(params);\n            if(GLOBAL.DEBUG) {\n                if(params[0] !== undefined && typeof parseInt(params[0]) === 'number') {\n                    socket.emit('damage', {damage: parseInt(params[0]), sender: socket.id, player: socket.id});\n                    self.addSystemLine(\"Damaged player by \" + params[0] + \" health points\");\n                }\n                else\n                    self.addSystemLine(\"Invalid parameter. Parameter must be of type number\");\n            }\n            else {\n                self.addSystemLine(\"Invalid Permission.\");\n            }\n        });\n\n        // this.registerCommand('login', 'Login as an admin.', function (args) {\n        //     self.socket.emit('pass', args);\n        // });\n\n        // this.registerCommand('kick', 'Kick a player, for admins only.', function (args) {\n        //     self.socket.emit('kick', args);\n        // });\n        global.chatClient = this;\n    }\n\n    /**\n     * Places the message DOM node into the chat box.\n     * @param {string} innerHTML The message to be displayed.\n     * @param {string} color How the message should be styled - see `main.css` for styles and to create more styles.\n     */\n    appendMessage(innerHTML, color) {\n        if (this.mobile)\n            return;\n\n        const newline = document.createElement('li');\n\n        // Colours the chat input correctly.\n        newline.style.color = color;\n        // Add content\n        newline.innerHTML = innerHTML;\n\n        const chatList = document.getElementById('chatList');\n        // Remove old chats\n        if (chatList.childNodes.length > GLOBAL.MAX_CHATS) {\n            chatList.removeChild(chatList.childNodes[0]);\n        }\n        chatList.appendChild(newline);\n        //Scroll to view new chat\n        chatList.scrollTop += 100;\n\n        // Briefly brighten the chat panel on new messages\n        let box = document.getElementById('chatbox');\n        if (box) {\n            box.classList.add('active');\n            clearTimeout(box.fadeTimer);\n            box.fadeTimer = setTimeout(function () {\n                box.classList.remove('active');\n            }, 4000);\n        }\n    }\n\n    /**\n     * Chat box implementation for the users.\n     * @param {string} name Name of the player who sent the message\n     * @param {string} message Message that was sent\n     * @param {boolean} me True if the sender matches the receiver\n     * @param {string} sendingTeam The name of the team that sent this message\n     */\n    addChatLine(name, message, me, sendingTeam) {\n       let color = '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0];\n       this.appendMessage(\n           `<b style=\"color: ${color}\">${(name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name} ${(me) ? '(YOU)' : ''}</b>: ${message}`,\n           color\n        );\n    }\n\n    /**\n     * Chat box implementation for event announcements (capturing, etc)\n     * @param {string} message What message was sent\n     * @param {string} sendingTeam Subject of the message.\n     */\n    addChatAnnouncement(message, sendingTeam) {\n       this.appendMessage(\n           message, '#' + GLOBAL.TEAM_COLORS[teamColors[sendingTeam] || 0]\n        );\n    }\n\n    /**\n     * \n     */\n\n\n    /**\n     * Chat box implementation for the users.\n     * @param {string} name Name of the player who sent the message\n     * @param {string} message Message that was sent\n     * @param {boolean} me True if the sender matches the receiver\n     */\n    addPrivateMessage(name, message, me) {\n       this.appendMessage(\n           `<b>${(name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name}</b>: ${message}`,\n           (me) ? 'me' : 'friend'\n        );\n    }\n\n    // Message to notify players when a new player joins\n    addLoginMessage(name, me) {\n        console.log(`${name} joined`);\n       \n        this.appendMessage(\n            `<b>${(me) ? '</b>You have' : (name.length < 1) ? GLOBAL.PLACEHOLDER_NAME : name + '</b> has'} joined the room!`,\n            'join'\n        );\n    }\n\n    // Chat box implementation for the system.\n    addSystemLine(message) {\n        this.appendMessage(\n            message,\n            'system'\n        );\n    }\n\n    // Places the message DOM node into the chat box.\n    // appendMessage(node) {\n    //     if (this.mobile) {\n    //         return;\n    //     }\n        // const chatList = document.getElementById('chatList');\n        // // if (chatList.childNodes.length > 10) {\n        // //     chatList.removeChild(chatList.childNodes[0]);\n        // // }\n        // chatList.appendChild(node);\n    // }\n\n    // Sends a message or executes a command on the click of enter.\n    sendChat(key) {\n        const commands = this.commands;\n        const input = document.getElementById('chatInput');\n\n        key = key.which || key.keyCode;\n\n        if (key === GLOBAL.KEY_ENTER) {\n            const text = input.value.replace(/(<([^>]+)>)/ig, '');\n            if (text !== '') {\n\n                // Chat command.\n                if (text.indexOf(this.commandPrefix) === 0) {\n                    const args = text.substring(1).split(' ');\n                    if (commands[args[0]]) {\n                        commands[args[0]].callback(args.slice(1));\n                    } else {\n                        this.addSystemLine(`Unrecognized Command: ${text}, type -help for more info.`);\n                    }\n\n                    // Allows for regular messages to be sent to the server.\n                } else {\n                    //Debug lines for messages - Remove on production\n                    // console.log(\"This Player: \" + this.player);\n                    // console.log(\"This message: \" + text);\n                    socket.emit('playerChat', { sender: this.player, message: text, sendingTeam: this.team});\n                    this.addChatLine(this.player, text, true, this.team);\n                }\n\n                // Resets input.\n                input.value = '';\n                // this.canvas.cv.focus();\n            }\n        }\n    }\n\n    // Allows for addition of commands.\n    registerCommand(name, description, callback) {\n        this.commands[name] = {\n            description,\n            callback\n        };\n    }\n\n    // Allows help to print the list of all the commands and their descriptions.\n    printHelp() {\n        const commands = this.commands;\n        for (const cmd in commands) {\n            if (commands.hasOwnProperty(cmd)) {\n                this.addSystemLine(`-${cmd}: ${commands[cmd].description}`);\n            }\n        }\n    }\n}",
     "static": true,
     "longname": "/home/mw/projects/AtomBlast.io/src/client/js/lib/chat-client.js",
     "access": "public",
@@ -1737,7 +1737,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#addChatLine",
     "access": "public",
     "description": "Chat box implementation for the users.",
-    "lineNumber": 112,
+    "lineNumber": 122,
     "params": [
       {
         "nullable": null,
@@ -1793,7 +1793,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#addChatAnnouncement",
     "access": "public",
     "description": "Chat box implementation for event announcements (capturing, etc)",
-    "lineNumber": 125,
+    "lineNumber": 135,
     "params": [
       {
         "nullable": null,
@@ -1829,7 +1829,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#addPrivateMessage",
     "access": "public",
     "description": "Chat box implementation for the users.",
-    "lineNumber": 142,
+    "lineNumber": 152,
     "params": [
       {
         "nullable": null,
@@ -1875,7 +1875,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#addLoginMessage",
     "access": "public",
     "description": null,
-    "lineNumber": 150,
+    "lineNumber": 160,
     "undocument": true,
     "params": [
       {
@@ -1904,7 +1904,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#addSystemLine",
     "access": "public",
     "description": null,
-    "lineNumber": 160,
+    "lineNumber": 170,
     "undocument": true,
     "params": [
       {
@@ -1927,7 +1927,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#sendChat",
     "access": "public",
     "description": null,
-    "lineNumber": 180,
+    "lineNumber": 190,
     "undocument": true,
     "params": [
       {
@@ -1950,7 +1950,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#registerCommand",
     "access": "public",
     "description": null,
-    "lineNumber": 216,
+    "lineNumber": 226,
     "undocument": true,
     "params": [
       {
@@ -1985,7 +1985,7 @@
     "longname": "src/client/js/lib/chat-client.js~ChatClient#printHelp",
     "access": "public",
     "description": null,
-    "lineNumber": 224,
+    "lineNumber": 234,
     "undocument": true,
     "params": [],
     "return": null
@@ -3191,7 +3191,7 @@
     "__docId__": 168,
     "kind": "file",
     "name": "src/client/js/obj/maptile.js",
-    "content": "import * as PIXI from 'pixi.js'\nimport { TILES } from './tiles'\nimport { GLOBAL } from '../global'\nimport { app, player, screenCenterX, screenCenterY, spritesheet } from '../pixigame'\n/**\n * One Tile component of the map.\n */\nexport class MapTile extends PIXI.Sprite {\n\t/**\n     * Constructs one Tile to add to the map.\n     * @param {string} name Name of the tile to place. Takes this name from `tiles.js` and loads its resources\n     * @param {number} gridX X-coordinate on the grid. Every 1 gridX = 400 posX\n     * @param {number} gridY Y-coordinate on the grid.\n     */\n\tconstructor (name, gridX, gridY) {\n\t\tsuper(spritesheet.textures[TILES[name].texture])\n\t\tthis.tile = TILES[name]\n\t\tthis.posX = gridX * GLOBAL.GRID_SPACING * 2\n\t\tthis.posY = gridY * GLOBAL.GRID_SPACING * 2\n\t\tthis.height = GLOBAL.GRID_SPACING * 2\n\t\tthis.width = GLOBAL.GRID_SPACING * 2\n\n\t\t// To be assigned later\n\t\tthis.owner = null\n\t\tthis.captured = false\n\n\t\tif (TILES[name].type === 'spawner' || TILES[name].type === 'stronghold' || TILES[name].type === 'nucleus') {\n\t\t\t// Create text object\n\t\t\tthis.hpText = new PIXI.Text('HP: ' + GLOBAL[('MAX_' + TILES[name].type + '_HEALTH').toUpperCase()])\n\t\t\t// Set style\n\t\t\tthis.hpText.style = new PIXI.TextStyle({\n\t\t\t\tfontSize: 36\n\t\t\t})\n\t\t\tthis.addChild(this.hpText)\n\t\t}\n\n\t\tapp.stage.addChild(this)\n\t}\n\n\t/**\n     * Draws object in the correct position on the player screen.\n     */\n\ttick () {\n\t\tif (player !== undefined) {\n\t\t\tthis.x = screenCenterX + this.posX - player.posX\n\t\t\tthis.y = screenCenterY + player.posY - this.posY\n\t\t}\n\t}\n\n\tupdateHealth(newHealth) {\n\t\tthis.hpText.text = 'HP: ' + newHealth\n\t}\n\n\t/** TEMP\n     * Moves this tile to (9999, 9999) on local screen space, effectively\n     * hiding it from view.\n     */\n\t// hide() {\n\t//     this.x = 9999;\n\t//     this.y = 9999;\n\t// }\n}\n",
+    "content": "import * as PIXI from 'pixi.js'\nimport { TILES } from './tiles'\nimport { GLOBAL } from '../global'\nimport { mapLayer, player, screenCenterX, screenCenterY, spritesheet } from '../pixigame'\n/**\n * One Tile component of the map.\n */\nexport class MapTile extends PIXI.Sprite {\n\t/**\n     * Constructs one Tile to add to the map.\n     * @param {string} name Name of the tile to place. Takes this name from `tiles.js` and loads its resources\n     * @param {number} gridX X-coordinate on the grid. Every 1 gridX = 400 posX\n     * @param {number} gridY Y-coordinate on the grid.\n     */\n\tconstructor (name, gridX, gridY) {\n\t\tsuper(spritesheet.textures[TILES[name].texture])\n\t\tthis.tile = TILES[name]\n\t\tthis.posX = gridX * GLOBAL.GRID_SPACING * 2\n\t\tthis.posY = gridY * GLOBAL.GRID_SPACING * 2\n\t\tthis.height = GLOBAL.GRID_SPACING * 2\n\t\tthis.width = GLOBAL.GRID_SPACING * 2\n\n\t\t// To be assigned later\n\t\tthis.owner = null\n\t\tthis.captured = false\n\n\t\tif (TILES[name].type === 'spawner' || TILES[name].type === 'stronghold' || TILES[name].type === 'nucleus') {\n\t\t\t// Create text object\n\t\t\tthis.hpText = new PIXI.Text('HP: ' + GLOBAL[('MAX_' + TILES[name].type + '_HEALTH').toUpperCase()])\n\t\t\t// Set style\n\t\t\tthis.hpText.style = new PIXI.TextStyle({\n\t\t\t\tfontSize: 36\n\t\t\t})\n\t\t\tthis.addChild(this.hpText)\n\t\t}\n\n\t\tmapLayer.addChild(this)\n\t}\n\n\t/**\n     * Draws object in the correct position on the player screen.\n     */\n\ttick () {\n\t\tif (player !== undefined) {\n\t\t\tthis.x = screenCenterX + this.posX - player.posX\n\t\t\tthis.y = screenCenterY + player.posY - this.posY\n\t\t}\n\t}\n\n\tupdateHealth(newHealth) {\n\t\tthis.hpText.text = 'HP: ' + newHealth\n\t}\n\n\t/** TEMP\n     * Moves this tile to (9999, 9999) on local screen space, effectively\n     * hiding it from view.\n     */\n\t// hide() {\n\t//     this.x = 9999;\n\t//     this.y = 9999;\n\t// }\n}\n",
     "static": true,
     "longname": "/home/mw/projects/AtomBlast.io/src/client/js/obj/maptile.js",
     "access": "public",
@@ -4093,7 +4093,7 @@
     "__docId__": 215,
     "kind": "file",
     "name": "src/client/js/pixigame.js",
-    "content": "import * as PIXI from 'pixi.js'\nimport { keyboard } from './lib/keyboard'\nimport { GLOBAL } from './global'\nimport { Player } from './obj/player'\nimport { hideElement, showElement, selectedBlueprints, updateCompoundButtons, selectedCompound, mouseX, mouseY } from './app'\nimport { socket, objects, teamColors } from './socket'\nimport { requestCreateCompound, createTiles } from './obj/create'\nimport { joystick } from './app'\n\nexport var isSetup // True after the stage is fully set up\nexport var player // The player being controlled by this client\nexport var screenCenterX // X-coordinate of the center of the screen\nexport var screenCenterY // Y-coordinate of the center of the screen\nexport var app // Pixi app\nexport var spritesheet // Spritesheet containing all sprites that need to be loaded\n\nexport let mouseDown = false // True if mouse is pressed down\nlet inGame = false // True after game has begun\nlet esc, space, blueprintKeys, moveKeys, aimKeys // Key handlers\nlet streamID = 0 // Current stream compound number. Resets when mouse/space is released; otherwise increments by one every time a compound is created.\nlet aimOffsetX = 0 // Keyboard aim offset from the mouse cursor\nlet aimOffsetY = 0\n\nexport function loadTextures () {\n\tif (!isSetup) {\n\t\t// Initialization\n\t\tlet type = (PIXI.utils.isWebGLSupported()) ? 'WebGL' : 'canvas'\n\t\tPIXI.utils.sayHello(type)\n\n\t\t// Create a Pixi Application\n\t\tapp = new PIXI.Application(0, 0, {\n\t\t\tview: document.getElementById('gameView')\n\t\t})\n\t\t// Add the canvas that Pixi automatically created for you to the HTML document\n\t\t// document.body.appendChild(app.view);\n\n\t\t// Renderer settings\n\t\tapp.renderer.autoResize = true\n\t\tapp.renderer.resize(window.innerWidth, window.innerHeight)\n\t\tscreenCenterX = window.innerWidth / 2 - GLOBAL.PLAYER_RADIUS\n\t\tscreenCenterY = window.innerHeight / 2 - GLOBAL.PLAYER_RADIUS\n\n\t\t// Initiate resource loading\n\t\tif (Object.keys(PIXI.loader.resources).length < 1) {\n\t\t\tPIXI.loader\n\t\t\t\t.add(GLOBAL.SPRITESHEET_DIR)\n\t\t\t\t.load(registerCallbacks)\n\t\t}\n\t}\n\n\t// If already initialized, use existing app variable\n\tif (isSetup) {\n\t\tconsole.info('Stage already initialized!')\n\t\tclearStage()\n\t\tregisterCallbacks()\n\t}\n}\n\n/**\n * Sets up the stage. Call after init(), and begins the draw() loop once complete.\n */\nfunction registerCallbacks () {\n\tif (!isSetup) {\n\t\t// Set up key listeners\n\t\tesc = keyboard(GLOBAL.KEY_ESC)\n\t\tspace = keyboard(GLOBAL.KEY_SPACE)\n\n\t\t// All the movement keys for easy access\n\t\tmoveKeys = [\n\t\t\tkeyboard(GLOBAL.KEY_A), // Left\n\t\t\tkeyboard(GLOBAL.KEY_D), // Right\n\t\t\tkeyboard(GLOBAL.KEY_W), // Up\n\t\t\tkeyboard(GLOBAL.KEY_S) // Down\n\t\t]\n\n\t\t// Set up the blueprint key listeners\n\t\tblueprintKeys = [\n\t\t\tkeyboard(GLOBAL.KEY_1),\n\t\t\tkeyboard(GLOBAL.KEY_2),\n\t\t\tkeyboard(GLOBAL.KEY_3),\n\t\t\tkeyboard(GLOBAL.KEY_4)\n\t\t]\n\n\t\t// Arrow-key aiming (see #34)\n\t\taimKeys = [\n\t\t\tkeyboard(GLOBAL.KEY_LEFT),\n\t\t\tkeyboard(GLOBAL.KEY_UP),\n\t\t\tkeyboard(GLOBAL.KEY_RIGHT),\n\t\t\tkeyboard(GLOBAL.KEY_DOWN)\n\t\t]\n\n\t\t// Escape key setup\n\t\tesc.press = () => {\n\t\t\tif (isFocused()) {\n\t\t\t\tif (document.activeElement !== document.getElementById('chatInput')) {\n\t\t\t\t\ttoggleMenu()\n\t\t\t\t}\n\t\t\t\telse {\n\t\t\t\t\tdocument.getElementById('chatInput').blur()\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\t// Chat box styling on select\n\t\tdocument.getElementById('chatInput').onfocus = () => {\n\t\t\tdocument.getElementById('chatbox').style.boxShadow = '0 6px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(149, 117, 255, 0.45)'\n\t\t}\n\n\t\tdocument.getElementById('chatInput').onblur = () => {\n\t\t\tdocument.getElementById('chatbox').style.boxShadow = ''\n\t\t}\n\n\t\t// Bind each blueprint key\n\t\tfor (let key in blueprintKeys) {\n\t\t\tblueprintKeys[key].press = () => {\n\t\t\t\tif (isFocused() && inGame) {\n\t\t\t\t\tupdateCompoundButtons(key)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\t// Shooting on space (single press or held stream)\n\t\tspace.press = () => {\n\t\t\tif (selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type !== 'stream') {\n\t\t\t\tshootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, false)\n\t\t\t}\n\t\t}\n\t\tspace.release = () => {\n\t\t\tstreamID = 0\n\t\t}\n\n\t\t// Background\n\t\tapp.renderer.backgroundColor = 0xFFFFFF\n\n\t\t// Resize\n\t\twindow.onresize = () => {\n\t\t\tapp.renderer.resize(window.innerWidth, window.innerHeight)\n\t\t\tscreenCenterX = window.innerWidth / 2 - GLOBAL.PLAYER_RADIUS\n\t\t\tscreenCenterY = window.innerHeight / 2 - GLOBAL.PLAYER_RADIUS\n\t\t\tif (player !== undefined) {\n\t\t\t\tplayer.x = screenCenterX\n\t\t\t\tplayer.y = screenCenterY\n\t\t\t}\n\t\t}\n\n\t\t// Assign spritesheet object\n\t\tspritesheet = PIXI.loader.resources[GLOBAL.SPRITESHEET_DIR].spritesheet\n\t\tconsole.log(spritesheet)\n\n\t\t// Begin game loop\n\t\tapp.ticker.add(delta => draw(delta))\n\t}\n\n\tisSetup = true\n\n\t// Draw map\n\tcreateTiles()\n\n\tshowGameUI()\n}\n\n/**\n * Called once per frame. Updates all moving sprites on the stage.\n * Also checks key inputs.\n * @param {number} delta Time value from Pixi\n */\nfunction draw (delta) {\n\tlet reticle = document.getElementById('aim-reticle')\n\tif (inGame && isFocused() && aimKeys !== undefined) {\n\t\t// Arrow-key aiming offset (#34); mouse movement resets the offset in app.js\n\t\tif (aimKeys[0].isDown) {\n\t\t\taimOffsetX -= GLOBAL.AIM_STEP\n\t\t}\n\t\tif (aimKeys[1].isDown) {\n\t\t\taimOffsetY -= GLOBAL.AIM_STEP\n\t\t}\n\t\tif (aimKeys[2].isDown) {\n\t\t\taimOffsetX += GLOBAL.AIM_STEP\n\t\t}\n\t\tif (aimKeys[3].isDown) {\n\t\t\taimOffsetY += GLOBAL.AIM_STEP\n\t\t}\n\t\treticle.style.display = 'block'\n\t\treticle.style.left = (mouseX + aimOffsetX) + 'px'\n\t\treticle.style.top = (mouseY + aimOffsetY) + 'px'\n\t}\n\telse {\n\t\treticle.style.display = 'none'\n\t}\n\n\t// Handle this player and movement\n\tif (player !== undefined) {\n\t\tlet mobile = joystick.mobileKey\n\n\t\t// Make sure player is not in chat before checking move\n\t\tif (isFocused() && inGame) {\n\t\t\tplayer.isMoving = moveKeys[0].isDown || moveKeys[1].isDown || moveKeys[2].isDown || moveKeys[3].isDown ||\n\t\t\t\tmobile.leftDown || mobile.rightDown || mobile.upDown || mobile.downDown\n\n\t\t\tif ((moveKeys[0].isDown || mobile.leftDown === true) && player.vx > -GLOBAL.MAX_SPEED * player.speedMult) { // Left\n\t\t\t\tmovePlayer('left')\n\t\t\t}\n\t\t\tif ((moveKeys[1].isDown || mobile.rightDown === true) && player.vx < GLOBAL.MAX_SPEED * player.speedMult) { // Right\n\t\t\t\tmovePlayer('right')\n\t\t\t}\n\t\t\tif ((moveKeys[2].isDown || mobile.upDown === true) && player.vy < GLOBAL.MAX_SPEED * player.speedMult) { // Up\n\t\t\t\tmovePlayer('up')\n\t\t\t}\n\t\t\tif ((moveKeys[3].isDown || mobile.downDown === true) && player.vy > -GLOBAL.MAX_SPEED * player.speedMult) { // Down\n\t\t\t\tmovePlayer('down')\n\t\t\t}\n\t\t}\n\t\telse {\n\t\t\tplayer.isMoving = false\n\n\t\t\t// Because the document is not focused disable all keys(Stops moving!)\n\t\t\tfor (let key in moveKeys) {\n\t\t\t\tmoveKeys[key].isDown = false\n\t\t\t\tmoveKeys[key].isUp = true\n\t\t\t}\n\t\t}\n\n\t\t// Slow down gradually - unaffected by chat input\n\t\tif (!moveKeys[2].isDown && !mobile.upDown && !moveKeys[3].isDown && !mobile.downDown) {\n\t\t\tplayer.vy *= GLOBAL.VELOCITY_STEP\n\t\t}\n\t\tif (!moveKeys[0].isDown && !mobile.leftDown && !moveKeys[1].isDown && !mobile.rightDown) {\n\t\t\tplayer.vx *= GLOBAL.VELOCITY_STEP\n\t\t}\n\n\t\t// Streams\n\t\tif ((space.isDown || mouseDown) && selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type === 'stream') {\n\t\t\tshootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, true)\n\t\t}\n\n\t\t// Move player\n\t\tplayer.tick()\n\n\t\t// Send coordinates\n\t\tsocket.emit('move', {\n\t\t\ttype: 'players',\n\t\t\tid: player.id,\n\t\t\tposX: player.posX,\n\t\t\tposY: player.posY,\n\t\t\tvx: player.vx,\n\t\t\tvy: player.vy\n\t\t})\n\t}\n\n\t// Handle objects except for this player\n\tfor (let objType in objects) {\n\t\tfor (let obj in objects[objType]) {\n\t\t\tif (objType !== 'players' || player !== objects[objType][obj]) {\n\t\t\t\tobjects[objType][obj].tick()\n\t\t\t}\n\t\t}\n\t}\n}\n\n/**\n * Shows or hides the in-game menu box\n */\nfunction toggleMenu () {\n\tif (document.getElementById('menubox').offsetParent === null) {\n\t\tshowElement('menubox')\n\t}\n\telse {\n\t\thideElement('menubox')\n\t}\n}\n\n/**\n * Remove all elements pre-rendered on stage.\n */\nfunction clearStage () {\n\tfor (var i = app.stage.children.length - 1; i >= 0; i--) {\n\t\tapp.stage.removeChild(app.stage.children[i])\n\t}\n}\n\n/**\n * Destroy everything in PIXI. DANGEROUS avoid!\n */\nexport function destroyPIXI () {\n\tapp.destroy(true, {\n\t\tchildren: true,\n\t\ttexture: true,\n\t\tbaseTexture: true\n\t})\n\tPIXI.loader.reset()\n\tisSetup = false\n\tapp = undefined\n}\n\n/**\n * Call this function to hide loading div and show UI\n */\nexport function showGameUI () {\n\t// Hide loading screen\n\thideElement('loading')\n\tif (!inGame) {\n\t\tshowElement('lobby')\n\t}\n}\n\n/**\n * Creates a Player instance once the stage is fully set up and ready.\n * @param {*} data Starting values to assign to the player. Generated from server\n * @returns {Player} The Player object that was created\n */\nexport function createPlayer (data) {\n\tif (isSetup) {\n\t\tconsole.log('create player ' + data.id)\n\t\t// console.log(data)\n\t\tlet newPlayer = new Player(spritesheet.textures[teamColors[data.team] + 'player.png'], data.id, data.name, data.room, data.team, data.health, data.posX, data.posY, data.vx, data.vy)\n\t\tif (data.id === socket.id) {\n\t\t\tplayer = newPlayer\n\t\t}\n\n\t\treturn newPlayer\n\t}\n}\n\n/**\n * If the document is Focused return true otherwise false\n **/\nexport function isFocused () {\n\treturn document.hasFocus() &&\n\t\tdocument.activeElement !== document.getElementById('chatInput') &&\n\t\tdocument.querySelector('.swal-overlay--show-modal') === null\n}\n\n/**\n * Starts the game after lobby closes.\n * @param {boolean} emit True if this client should emit the event to the server.\n * @param {*} teams Array of teams on the scoreboard.\n */\nexport function startGame (emit, teams) {\n\tsetIngame(true)\n\thideElement('lobby')\n\tshowElement('hud')\n\tif (emit) {\n\t\tsocket.emit('startGame', {\n\t\t\tstart: true\n\t\t})\n\t}\n\n\tdocument.getElementById('gameView').style.cursor = 'none'\n\n\t// Init scoreboard\n\tif (teams !== undefined) {\n\t\t// Reset scoreboard from previous rounds\n\t\tlet board = document.getElementById('score')\n\t\tboard.innerHTML = '<span class=\"hud-label\">Teams</span>'\n\n\t\tfor (let i = 0; i < teams.length; i++) {\n\t\t\tlet chip = document.createElement('span')\n\t\t\tchip.className = 'team-chip'\n\t\t\tlet score = document.createElement('span')\n\t\t\tscore.id = 'team-score-' + i\n\t\t\tscore.innerHTML = '0'\n\t\t\tscore.style.color = '#' + GLOBAL.TEAM_COLORS[i]\n\t\t\tchip.appendChild(score)\n\t\t\tboard.appendChild(chip)\n\t\t}\n\n\t\tdocument.getElementById('player-score-value').innerHTML = '0'\n\t\tdocument.getElementById('health-value').innerHTML = GLOBAL.MAX_HEALTH\n\t\tdocument.getElementById('health-bar-fill').style.width = '100%'\n\t}\n}\n\n/**\n * Sets the value of inGame\n * @param {boolean} newValue Value to set inGame to\n */\nexport function setIngame (newValue) {\n\tinGame = newValue\n}\n\n/**\n * @returns {boolean} Returns inGame variable\n */\nexport function getIngame () {\n\treturn inGame\n}\n\n/**\n * Called on mouse up from app.js\n * @param {*} e Click event\n */\nexport function mouseUpHandler (e) {\n\tmouseDown = true\n\tif (selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type !== 'stream') {\n\t\tshootHandler(e, false)\n\t}\n}\n/**\n * Called on mouse down from app.js\n * @param {*} e Click event\n */\nexport function mouseDownHandler (e) {\n\tmouseDown = false\n\tstreamID = 0\n}\n\n/**\n * Handles shooting mechanics on mouse/spacebar click/hold.\n * @param {*} e Click event\n * @param {boolean} stream True if sending a stream (such as water); false otherwise.\n */\nfunction shootHandler (e, stream) {\n\tif (isFocused() && inGame && player !== undefined && !player.spectating && selectedBlueprints[selectedCompound] !== undefined) {\n\t\tif (stream) {\n\t\t\tstreamID++\n\t\t}\n\t\trequestCreateCompound(selectedBlueprints[selectedCompound], e.clientX, e.clientY, streamID)\n\t}\n}\n\n/**\n * Resets the keyboard aim offset when the mouse moves.\n */\nexport function resetAim () {\n\taimOffsetX = 0\n\taimOffsetY = 0\n}\n\n/**\n * Moves the player by changing its velocity.\n * @param {string} direction up, down, left, or right\n */\nexport function movePlayer (direction) {\n\tif (player.isMoving) {\n\t\tif (direction === 'up') {\n\t\t\tplayer.vy += GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t\tif (direction === 'down') {\n\t\t\tplayer.vy += -GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t\tif (direction === 'right') {\n\t\t\tplayer.vx += GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t\tif (direction === 'left') {\n\t\t\tplayer.vx += -GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t}\n}\n",
+    "content": "import * as PIXI from 'pixi.js'\nimport { keyboard } from './lib/keyboard'\nimport { GLOBAL } from './global'\nimport { Player } from './obj/player'\nimport { hideElement, showElement, selectedBlueprints, updateCompoundButtons, selectedCompound, mouseX, mouseY } from './app'\nimport { socket, objects, teamColors } from './socket'\nimport { requestCreateCompound, createTiles } from './obj/create'\nimport { joystick } from './app'\n\nexport var isSetup // True after the stage is fully set up\nexport var player // The player being controlled by this client\nexport var screenCenterX // X-coordinate of the center of the screen\nexport var screenCenterY // Y-coordinate of the center of the screen\nexport var app // Pixi app\nexport var spritesheet // Spritesheet containing all sprites that need to be loaded\nexport var mapLayer // Container for map tiles, softened with a single shared filter\n\nexport let mouseDown = false // True if mouse is pressed down\nlet inGame = false // True after game has begun\nlet esc, space, blueprintKeys, moveKeys, aimKeys // Key handlers\nlet streamID = 0 // Current stream compound number. Resets when mouse/space is released; otherwise increments by one every time a compound is created.\nlet aimOffsetX = 0 // Keyboard aim offset from the mouse cursor\nlet aimOffsetY = 0\n\nexport function loadTextures () {\n\tif (!isSetup) {\n\t\t// Initialization\n\t\tlet type = (PIXI.utils.isWebGLSupported()) ? 'WebGL' : 'canvas'\n\t\tPIXI.utils.sayHello(type)\n\n\t\t// Create a Pixi Application\n\t\tapp = new PIXI.Application(0, 0, {\n\t\t\tview: document.getElementById('gameView')\n\t\t})\n\t\t// Add the canvas that Pixi automatically created for you to the HTML document\n\t\t// document.body.appendChild(app.view);\n\n\t\t// Renderer settings\n\t\tapp.renderer.autoResize = true\n\t\tapp.renderer.resize(window.innerWidth, window.innerHeight)\n\t\tscreenCenterX = window.innerWidth / 2 - GLOBAL.PLAYER_RADIUS\n\t\tscreenCenterY = window.innerHeight / 2 - GLOBAL.PLAYER_RADIUS\n\n\t\t// Initiate resource loading\n\t\tif (Object.keys(PIXI.loader.resources).length < 1) {\n\t\t\tPIXI.loader\n\t\t\t\t.add(GLOBAL.SPRITESHEET_DIR)\n\t\t\t\t.load(registerCallbacks)\n\t\t}\n\t}\n\n\t// If already initialized, use existing app variable\n\tif (isSetup) {\n\t\tconsole.info('Stage already initialized!')\n\t\tclearStage()\n\t\tregisterCallbacks()\n\t}\n}\n\n/**\n * Sets up the stage. Call after init(), and begins the draw() loop once complete.\n */\nfunction registerCallbacks () {\n\tif (!isSetup) {\n\t\t// Set up key listeners\n\t\tesc = keyboard(GLOBAL.KEY_ESC)\n\t\tspace = keyboard(GLOBAL.KEY_SPACE)\n\n\t\t// All the movement keys for easy access\n\t\tmoveKeys = [\n\t\t\tkeyboard(GLOBAL.KEY_A), // Left\n\t\t\tkeyboard(GLOBAL.KEY_D), // Right\n\t\t\tkeyboard(GLOBAL.KEY_W), // Up\n\t\t\tkeyboard(GLOBAL.KEY_S) // Down\n\t\t]\n\n\t\t// Set up the blueprint key listeners\n\t\tblueprintKeys = [\n\t\t\tkeyboard(GLOBAL.KEY_1),\n\t\t\tkeyboard(GLOBAL.KEY_2),\n\t\t\tkeyboard(GLOBAL.KEY_3),\n\t\t\tkeyboard(GLOBAL.KEY_4)\n\t\t]\n\n\t\t// Arrow-key aiming (see #34)\n\t\taimKeys = [\n\t\t\tkeyboard(GLOBAL.KEY_LEFT),\n\t\t\tkeyboard(GLOBAL.KEY_UP),\n\t\t\tkeyboard(GLOBAL.KEY_RIGHT),\n\t\t\tkeyboard(GLOBAL.KEY_DOWN)\n\t\t]\n\n\t\t// Escape key setup\n\t\tesc.press = () => {\n\t\t\tif (isFocused()) {\n\t\t\t\tif (document.activeElement !== document.getElementById('chatInput')) {\n\t\t\t\t\ttoggleMenu()\n\t\t\t\t}\n\t\t\t\telse {\n\t\t\t\t\tdocument.getElementById('chatInput').blur()\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\t// Chat box styling on select\n\t\tdocument.getElementById('chatInput').onfocus = () => {\n\t\t\tdocument.getElementById('chatbox').style.boxShadow = '0 6px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(149, 117, 255, 0.45)'\n\t\t}\n\n\t\tdocument.getElementById('chatInput').onblur = () => {\n\t\t\tdocument.getElementById('chatbox').style.boxShadow = ''\n\t\t}\n\n\t\t// Bind each blueprint key\n\t\tfor (let key in blueprintKeys) {\n\t\t\tblueprintKeys[key].press = () => {\n\t\t\t\tif (isFocused() && inGame) {\n\t\t\t\t\tupdateCompoundButtons(key)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\t// Shooting on space (single press or held stream)\n\t\tspace.press = () => {\n\t\t\tif (selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type !== 'stream') {\n\t\t\t\tshootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, false)\n\t\t\t}\n\t\t}\n\t\tspace.release = () => {\n\t\t\tstreamID = 0\n\t\t}\n\n\t\t// White canvas background with a soft, desaturated grey map layer\n\t\tapp.renderer.backgroundColor = 0xFFFFFF\n\t\tif (mapLayer === undefined) {\n\t\t\tmapLayer = new PIXI.Container()\n\t\t\tlet mapFilter = new PIXI.filters.ColorMatrixFilter()\n\t\t\tmapFilter.desaturate()\n\t\t\tmapFilter.brightness(1.15, true)\n\t\t\tmapFilter.contrast(-0.2, true)\n\t\t\tmapLayer.filters = [mapFilter]\n\t\t\tapp.stage.addChild(mapLayer)\n\t\t}\n\n\t\t// Resize\n\t\twindow.onresize = () => {\n\t\t\tapp.renderer.resize(window.innerWidth, window.innerHeight)\n\t\t\tscreenCenterX = window.innerWidth / 2 - GLOBAL.PLAYER_RADIUS\n\t\t\tscreenCenterY = window.innerHeight / 2 - GLOBAL.PLAYER_RADIUS\n\t\t\tif (player !== undefined) {\n\t\t\t\tplayer.x = screenCenterX\n\t\t\t\tplayer.y = screenCenterY\n\t\t\t}\n\t\t}\n\n\t\t// Assign spritesheet object\n\t\tspritesheet = PIXI.loader.resources[GLOBAL.SPRITESHEET_DIR].spritesheet\n\t\tconsole.log(spritesheet)\n\n\t\t// Begin game loop\n\t\tapp.ticker.add(delta => draw(delta))\n\t}\n\n\tisSetup = true\n\n\t// Draw map\n\tcreateTiles()\n\n\tshowGameUI()\n}\n\n/**\n * Called once per frame. Updates all moving sprites on the stage.\n * Also checks key inputs.\n * @param {number} delta Time value from Pixi\n */\nfunction draw (delta) {\n\tlet reticle = document.getElementById('aim-reticle')\n\tif (inGame && isFocused() && aimKeys !== undefined) {\n\t\t// Arrow-key aiming offset (#34); mouse movement resets the offset in app.js\n\t\tif (aimKeys[0].isDown) {\n\t\t\taimOffsetX -= GLOBAL.AIM_STEP\n\t\t}\n\t\tif (aimKeys[1].isDown) {\n\t\t\taimOffsetY -= GLOBAL.AIM_STEP\n\t\t}\n\t\tif (aimKeys[2].isDown) {\n\t\t\taimOffsetX += GLOBAL.AIM_STEP\n\t\t}\n\t\tif (aimKeys[3].isDown) {\n\t\t\taimOffsetY += GLOBAL.AIM_STEP\n\t\t}\n\t\treticle.style.display = 'block'\n\t\treticle.style.left = (mouseX + aimOffsetX) + 'px'\n\t\treticle.style.top = (mouseY + aimOffsetY) + 'px'\n\t}\n\telse {\n\t\treticle.style.display = 'none'\n\t}\n\n\t// Handle this player and movement\n\tif (player !== undefined) {\n\t\tlet mobile = joystick.mobileKey\n\n\t\t// Make sure player is not in chat before checking move\n\t\tif (isFocused() && inGame) {\n\t\t\tplayer.isMoving = moveKeys[0].isDown || moveKeys[1].isDown || moveKeys[2].isDown || moveKeys[3].isDown ||\n\t\t\t\tmobile.leftDown || mobile.rightDown || mobile.upDown || mobile.downDown\n\n\t\t\tif ((moveKeys[0].isDown || mobile.leftDown === true) && player.vx > -GLOBAL.MAX_SPEED * player.speedMult) { // Left\n\t\t\t\tmovePlayer('left')\n\t\t\t}\n\t\t\tif ((moveKeys[1].isDown || mobile.rightDown === true) && player.vx < GLOBAL.MAX_SPEED * player.speedMult) { // Right\n\t\t\t\tmovePlayer('right')\n\t\t\t}\n\t\t\tif ((moveKeys[2].isDown || mobile.upDown === true) && player.vy < GLOBAL.MAX_SPEED * player.speedMult) { // Up\n\t\t\t\tmovePlayer('up')\n\t\t\t}\n\t\t\tif ((moveKeys[3].isDown || mobile.downDown === true) && player.vy > -GLOBAL.MAX_SPEED * player.speedMult) { // Down\n\t\t\t\tmovePlayer('down')\n\t\t\t}\n\t\t}\n\t\telse {\n\t\t\tplayer.isMoving = false\n\n\t\t\t// Because the document is not focused disable all keys(Stops moving!)\n\t\t\tfor (let key in moveKeys) {\n\t\t\t\tmoveKeys[key].isDown = false\n\t\t\t\tmoveKeys[key].isUp = true\n\t\t\t}\n\t\t}\n\n\t\t// Slow down gradually - unaffected by chat input\n\t\tif (!moveKeys[2].isDown && !mobile.upDown && !moveKeys[3].isDown && !mobile.downDown) {\n\t\t\tplayer.vy *= GLOBAL.VELOCITY_STEP\n\t\t}\n\t\tif (!moveKeys[0].isDown && !mobile.leftDown && !moveKeys[1].isDown && !mobile.rightDown) {\n\t\t\tplayer.vx *= GLOBAL.VELOCITY_STEP\n\t\t}\n\n\t\t// Streams\n\t\tif ((space.isDown || mouseDown) && selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type === 'stream') {\n\t\t\tshootHandler({ clientX: mouseX + aimOffsetX, clientY: mouseY + aimOffsetY }, true)\n\t\t}\n\n\t\t// Move player\n\t\tplayer.tick()\n\n\t\t// Send coordinates\n\t\tsocket.emit('move', {\n\t\t\ttype: 'players',\n\t\t\tid: player.id,\n\t\t\tposX: player.posX,\n\t\t\tposY: player.posY,\n\t\t\tvx: player.vx,\n\t\t\tvy: player.vy\n\t\t})\n\t}\n\n\t// Handle objects except for this player\n\tfor (let objType in objects) {\n\t\tfor (let obj in objects[objType]) {\n\t\t\tif (objType !== 'players' || player !== objects[objType][obj]) {\n\t\t\t\tobjects[objType][obj].tick()\n\t\t\t}\n\t\t}\n\t}\n}\n\n/**\n * Shows or hides the in-game menu box\n */\nfunction toggleMenu () {\n\tif (document.getElementById('menubox').offsetParent === null) {\n\t\tshowElement('menubox')\n\t}\n\telse {\n\t\thideElement('menubox')\n\t}\n}\n\n/**\n * Remove all elements pre-rendered on stage.\n */\nfunction clearStage () {\n\tfor (var i = app.stage.children.length - 1; i >= 0; i--) {\n\t\tif (app.stage.children[i] !== mapLayer) {\n\t\t\tapp.stage.removeChild(app.stage.children[i])\n\t\t}\n\t}\n\tif (mapLayer !== undefined) {\n\t\tmapLayer.removeChildren()\n\t}\n\tobjects.tiles = {}\n}\n\n/**\n * Destroy everything in PIXI. DANGEROUS avoid!\n */\nexport function destroyPIXI () {\n\tapp.destroy(true, {\n\t\tchildren: true,\n\t\ttexture: true,\n\t\tbaseTexture: true\n\t})\n\tPIXI.loader.reset()\n\tisSetup = false\n\tapp = undefined\n}\n\n/**\n * Call this function to hide loading div and show UI\n */\nexport function showGameUI () {\n\t// Hide loading screen\n\thideElement('loading')\n\tif (!inGame) {\n\t\tshowElement('lobby')\n\t}\n}\n\n/**\n * Creates a Player instance once the stage is fully set up and ready.\n * @param {*} data Starting values to assign to the player. Generated from server\n * @returns {Player} The Player object that was created\n */\nexport function createPlayer (data) {\n\tif (isSetup) {\n\t\tconsole.log('create player ' + data.id)\n\t\t// console.log(data)\n\t\tlet newPlayer = new Player(spritesheet.textures[teamColors[data.team] + 'player.png'], data.id, data.name, data.room, data.team, data.health, data.posX, data.posY, data.vx, data.vy)\n\t\tif (data.id === socket.id) {\n\t\t\tplayer = newPlayer\n\t\t}\n\n\t\treturn newPlayer\n\t}\n}\n\n/**\n * If the document is Focused return true otherwise false\n **/\nexport function isFocused () {\n\treturn document.hasFocus() &&\n\t\tdocument.activeElement !== document.getElementById('chatInput') &&\n\t\tdocument.querySelector('.swal-overlay--show-modal') === null\n}\n\n/**\n * Starts the game after lobby closes.\n * @param {boolean} emit True if this client should emit the event to the server.\n * @param {*} teams Array of teams on the scoreboard.\n */\nexport function startGame (emit, teams) {\n\tsetIngame(true)\n\thideElement('lobby')\n\tshowElement('hud')\n\tif (emit) {\n\t\tsocket.emit('startGame', {\n\t\t\tstart: true\n\t\t})\n\t}\n\n\tdocument.getElementById('gameView').style.cursor = 'none'\n\n\t// Init scoreboard\n\tif (teams !== undefined) {\n\t\t// Reset scoreboard from previous rounds\n\t\tlet board = document.getElementById('score')\n\t\tboard.innerHTML = '<span class=\"hud-label\">Teams</span>'\n\n\t\tfor (let i = 0; i < teams.length; i++) {\n\t\t\tlet chip = document.createElement('span')\n\t\t\tchip.className = 'team-chip'\n\t\t\tlet score = document.createElement('span')\n\t\t\tscore.id = 'team-score-' + i\n\t\t\tscore.innerHTML = '0'\n\t\t\tscore.style.color = '#' + GLOBAL.TEAM_COLORS[i]\n\t\t\tchip.appendChild(score)\n\t\t\tboard.appendChild(chip)\n\t\t}\n\n\t\tdocument.getElementById('player-score-value').innerHTML = '0'\n\t\tdocument.getElementById('health-value').innerHTML = GLOBAL.MAX_HEALTH\n\t\tdocument.getElementById('health-bar-fill').style.width = '100%'\n\t}\n}\n\n/**\n * Sets the value of inGame\n * @param {boolean} newValue Value to set inGame to\n */\nexport function setIngame (newValue) {\n\tinGame = newValue\n}\n\n/**\n * @returns {boolean} Returns inGame variable\n */\nexport function getIngame () {\n\treturn inGame\n}\n\n/**\n * Called on mouse up from app.js\n * @param {*} e Click event\n */\nexport function mouseUpHandler (e) {\n\tmouseDown = true\n\tif (selectedBlueprints[selectedCompound] && selectedBlueprints[selectedCompound].type !== 'stream') {\n\t\tshootHandler(e, false)\n\t}\n}\n/**\n * Called on mouse down from app.js\n * @param {*} e Click event\n */\nexport function mouseDownHandler (e) {\n\tmouseDown = false\n\tstreamID = 0\n}\n\n/**\n * Handles shooting mechanics on mouse/spacebar click/hold.\n * @param {*} e Click event\n * @param {boolean} stream True if sending a stream (such as water); false otherwise.\n */\nfunction shootHandler (e, stream) {\n\tif (isFocused() && inGame && player !== undefined && !player.spectating && selectedBlueprints[selectedCompound] !== undefined) {\n\t\tif (stream) {\n\t\t\tstreamID++\n\t\t}\n\t\trequestCreateCompound(selectedBlueprints[selectedCompound], e.clientX, e.clientY, streamID)\n\t}\n}\n\n/**\n * Resets the keyboard aim offset when the mouse moves.\n */\nexport function resetAim () {\n\taimOffsetX = 0\n\taimOffsetY = 0\n}\n\n/**\n * Moves the player by changing its velocity.\n * @param {string} direction up, down, left, or right\n */\nexport function movePlayer (direction) {\n\tif (player.isMoving) {\n\t\tif (direction === 'up') {\n\t\t\tplayer.vy += GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t\tif (direction === 'down') {\n\t\t\tplayer.vy += -GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t\tif (direction === 'right') {\n\t\t\tplayer.vx += GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t\tif (direction === 'left') {\n\t\t\tplayer.vx += -GLOBAL.VELOCITY_STEP * player.speedMult\n\t\t}\n\t}\n}\n",
     "static": true,
     "longname": "/home/mw/projects/AtomBlast.io/src/client/js/pixigame.js",
     "access": "public",
@@ -4112,7 +4112,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{mouseDown}",
     "description": null,
-    "lineNumber": 17,
+    "lineNumber": 18,
     "undocument": true,
     "type": {
       "types": [
@@ -4132,7 +4132,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": null,
-    "lineNumber": 18,
+    "lineNumber": 19,
     "undocument": true,
     "type": {
       "types": [
@@ -4153,7 +4153,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": null,
-    "lineNumber": 20,
+    "lineNumber": 21,
     "undocument": true,
     "type": {
       "types": [
@@ -4174,7 +4174,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": null,
-    "lineNumber": 21,
+    "lineNumber": 22,
     "undocument": true,
     "type": {
       "types": [
@@ -4195,7 +4195,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": null,
-    "lineNumber": 22,
+    "lineNumber": 23,
     "undocument": true,
     "type": {
       "types": [
@@ -4218,7 +4218,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{loadTextures}",
     "description": null,
-    "lineNumber": 24,
+    "lineNumber": 25,
     "undocument": true,
     "params": [],
     "return": null
@@ -4237,7 +4237,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": "Sets up the stage. Call after init(), and begins the draw() loop once complete.",
-    "lineNumber": 62,
+    "lineNumber": 63,
     "params": [],
     "return": null,
     "ignore": true
@@ -4256,7 +4256,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": "Called once per frame. Updates all moving sprites on the stage.\nAlso checks key inputs.",
-    "lineNumber": 167,
+    "lineNumber": 177,
     "params": [
       {
         "nullable": null,
@@ -4286,7 +4286,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": "Shows or hides the in-game menu box",
-    "lineNumber": 263,
+    "lineNumber": 273,
     "params": [],
     "return": null,
     "ignore": true
@@ -4305,7 +4305,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": "Remove all elements pre-rendered on stage.",
-    "lineNumber": 275,
+    "lineNumber": 285,
     "params": [],
     "return": null,
     "ignore": true
@@ -4324,7 +4324,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{destroyPIXI}",
     "description": "Destroy everything in PIXI. DANGEROUS avoid!",
-    "lineNumber": 284,
+    "lineNumber": 300,
     "params": [],
     "return": null
   },
@@ -4342,7 +4342,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{showGameUI}",
     "description": "Call this function to hide loading div and show UI",
-    "lineNumber": 298,
+    "lineNumber": 314,
     "params": [],
     "return": null
   },
@@ -4360,7 +4360,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{createPlayer}",
     "description": "Creates a Player instance once the stage is fully set up and ready.",
-    "lineNumber": 311,
+    "lineNumber": 327,
     "unknown": [
       {
         "tagName": "@returns",
@@ -4402,7 +4402,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{isFocused}",
     "description": "If the document is Focused return true otherwise false",
-    "lineNumber": 327,
+    "lineNumber": 343,
     "params": [],
     "return": {
       "types": [
@@ -4424,7 +4424,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{startGame}",
     "description": "Starts the game after lobby closes.",
-    "lineNumber": 338,
+    "lineNumber": 354,
     "params": [
       {
         "nullable": null,
@@ -4463,7 +4463,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{setIngame}",
     "description": "Sets the value of inGame",
-    "lineNumber": 377,
+    "lineNumber": 393,
     "params": [
       {
         "nullable": null,
@@ -4492,7 +4492,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{getIngame}",
     "description": "",
-    "lineNumber": 384,
+    "lineNumber": 400,
     "unknown": [
       {
         "tagName": "@returns",
@@ -4523,7 +4523,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{mouseUpHandler}",
     "description": "Called on mouse up from app.js",
-    "lineNumber": 392,
+    "lineNumber": 408,
     "params": [
       {
         "nullable": null,
@@ -4552,7 +4552,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{mouseDownHandler}",
     "description": "Called on mouse down from app.js",
-    "lineNumber": 402,
+    "lineNumber": 418,
     "params": [
       {
         "nullable": null,
@@ -4581,7 +4581,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": null,
     "description": "Handles shooting mechanics on mouse/spacebar click/hold.",
-    "lineNumber": 412,
+    "lineNumber": 428,
     "params": [
       {
         "nullable": null,
@@ -4621,7 +4621,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{resetAim}",
     "description": "Resets the keyboard aim offset when the mouse moves.",
-    "lineNumber": 424,
+    "lineNumber": 440,
     "params": [],
     "return": null
   },
@@ -4639,7 +4639,7 @@
     "importPath": "atomblast.io/src/client/js/pixigame.js",
     "importStyle": "{movePlayer}",
     "description": "Moves the player by changing its velocity.",
-    "lineNumber": 433,
+    "lineNumber": 449,
     "params": [
       {
         "nullable": null,

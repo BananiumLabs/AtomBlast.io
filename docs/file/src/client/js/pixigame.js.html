@@ -135,6 +135,7 @@ export var screenCenterX // X-coordinate of the center of the screen
 export var screenCenterY // Y-coordinate of the center of the screen
 export var app // Pixi app
 export var spritesheet // Spritesheet containing all sprites that need to be loaded
+export var mapLayer // Container for map tiles, softened with a single shared filter
 
 export let mouseDown = false // True if mouse is pressed down
 let inGame = false // True after game has begun
@@ -251,8 +252,17 @@ function registerCallbacks () {
 			streamID = 0
 		}
 
-		// Background
+		// White canvas background with a soft, desaturated grey map layer
 		app.renderer.backgroundColor = 0xFFFFFF
+		if (mapLayer === undefined) {
+			mapLayer = new PIXI.Container()
+			let mapFilter = new PIXI.filters.ColorMatrixFilter()
+			mapFilter.desaturate()
+			mapFilter.brightness(1.15, true)
+			mapFilter.contrast(-0.2, true)
+			mapLayer.filters = [mapFilter]
+			app.stage.addChild(mapLayer)
+		}
 
 		// Resize
 		window.onresize = () =&gt; {
@@ -396,8 +406,14 @@ function toggleMenu () {
  */
 function clearStage () {
 	for (var i = app.stage.children.length - 1; i &gt;= 0; i--) {
-		app.stage.removeChild(app.stage.children[i])
+		if (app.stage.children[i] !== mapLayer) {
+			app.stage.removeChild(app.stage.children[i])
+		}
 	}
+	if (mapLayer !== undefined) {
+		mapLayer.removeChildren()
+	}
+	objects.tiles = {}
 }
 
 /**
