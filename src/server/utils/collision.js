@@ -132,8 +132,8 @@ export function collisionDetect (socket, room, thisPlayer, tempObjects) {
 			}
 			else {
 				thisPlayer.stronghold = (owner === thisPlayer.team) ? 'team' : 'notteam'
-				if (thisPlayer.stronghold === 'notteam' && getField(['rooms', room, 'time', 'frames']) % 30 === 0) {
-					damage({ damage: GLOBAL.STRONGHOLD_DEFENSE / 5, player: thisPlayer.id }, room, socket)
+				if (thisPlayer.stronghold === 'notteam' && getField(['rooms', room, 'time', 'frames']) % GLOBAL.STRONGHOLD_DAMAGE_INTERVAL === 0) {
+					damage({ damage: GLOBAL.STRONGHOLD_DAMAGE, player: thisPlayer.id }, room, socket)
 				}
 			}
 		}

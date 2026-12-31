@@ -95,6 +95,8 @@ export const GLOBAL = {
 	MAX_NUCLEUS_HEALTH: 300,
 	STRONGHOLD_RADIUS: 100,
 	STRONGHOLD_DEFENSE: 5,
+	STRONGHOLD_DAMAGE: 1, // Damage per tick to players in an enemy stronghold (#71)
+	STRONGHOLD_DAMAGE_INTERVAL: 30, // Frames between stronghold damage ticks
 	SPLASH_RADIUS: 50, // Default radius for explosive/splash damage
 	RADIOACTIVE_SPAWN_DELAY: 30000, // How often radioactive material appears (#56)
 	MAX_RADIOACTIVE: 2, // Maximum simultaneous radioactive compounds per room
