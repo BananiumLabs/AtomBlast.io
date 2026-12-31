@@ -5,6 +5,7 @@ import ChatClient from './lib/chat-client'
 import { loadTextures, app, createPlayer, isSetup, startGame, setIngame, spritesheet, screenCenterX, screenCenterY, player } from './pixigame'
 import { createRenderAtom, createRenderCompound } from './obj/create'
 import { DamageIndicator } from './obj/damageindicator'
+import { playHitSfx } from './lib/sfx'
 
 /**
  * Socket.js contains all of the clientside networking interface.
@@ -203,61 +204,23 @@ function setupSocketObjectRetrieval() {
 		}
 	})
 
-	// Sync objects when they are deleted or move out of view. ONLY call after objectSync to avoid issue
+	// Sync objects when they are deleted or move out of view.
+	// Objects can be removed before their first objectSync arrives, so retry once silently (#64).
 	socket.on('serverSendObjectRemoval', (data) => {
 		if (GLOBAL.VERBOSE_SOCKET) {
-			console.info('serverSendObjectRemoval() called on: ')
-			console.info(data)
-			console.info(objects[data.type][data.id])
-			console.info(objects)
+			console.info('serverSendObjectRemoval()', data)
 		}
-		if (objects[data.type][data.id] === undefined || objects[data.type][data.id] === null) {
-			if (GLOBAL.VERBOSE_SOCKET) {
-				console.warn('serverSendObjectRemoval() called on invalid object. Retry.', data)
-			}
-			setTimeout(() => {
-				try {
-					if (removeObject(data)) {
-						if (GLOBAL.VERBOSE_SOCKET) {
-							console.info('Retry successfully removed object. While this worked, it should not happen. Please fix root cause of issue. ')
-						}
-						return 0
-					}
-				}
-				catch (err) {
-					if (GLOBAL.VERBOSE_SOCKET) {
-						console.error('Retry failed. Object removal failed. Abandoning request. ')
-					}
-					return 1
-				}
-				// removeObject(data);
-			}, 1000 / 60)
-			// return 1
-		}
-		else {
-			// console.log(objects[data.type][data.id].destroyed);
-			// An object was removed
-			if (!objects[data.type][data.id].destroyed) { // Only remove if not already
+		let removeIfPresent = () => {
+			let obj = objects[data.type] && objects[data.type][data.id]
+			if (obj !== undefined && obj !== null && !obj.destroyed) {
 				removeObject(data)
+				return true
 			}
-			else {
-				console.warn('serverSendObjectRemoval() called despite object has already been destroyed.') // Sanity check
-				return 1
-			}
+			return false
 		}
-
-		// Must keep checking if the object was not created at time of destruction.
-		// One example of this needing to be run is when a player instantly collects an atom on spawn.
-		// if (objects[data.type][data.id] === undefined) {
-		// 	let thisInterval = setTimeout(() => {
-		// 		if (objects[data.type][data.id].destroyed) {
-		// 			clearInterval(thisInterval)
-		// 		}
-		// 		else {
-		// 			removeObject(data)
-		// 		}
-		// 	}, 200)
-		// }
+		if (!removeIfPresent() && objects[data.type] !== undefined) {
+			setTimeout(removeIfPresent, 1000 / GLOBAL.FRAME_RATE)
+		}
 	})
 }
 
@@ -396,6 +359,7 @@ function setupSocketInfo(chat) {
 	// Damage Indicators
 	objects.di = {}
 	socket.on('serverSendDamageIndicator', (data) => {
+		playHitSfx()
 		let randID = generateID()
 		objects.di[randID] = (new DamageIndicator(data.damage, data.posX, data.posY))
 		setTimeout(() => {

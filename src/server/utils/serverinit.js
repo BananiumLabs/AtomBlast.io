@@ -2,6 +2,7 @@ import { getField, setField } from '../server'
 import { MAP_LAYOUT, TILES, TILE_NAMES } from '../../client/js/obj/tiles'
 import { generateID, GLOBAL } from '../../client/js/global'
 import { spawnAtomAtVent } from './atoms'
+import { spawnRadioactive } from './radioactive'
 import colors from 'colors' // Console colors :D
 import { frameSync } from './framesync'
 import { clearRoomLoop } from './serverutils'
@@ -27,6 +28,15 @@ export function initGlobal() {
 			}
 		}
 	}, GLOBAL.ATOM_SPAWN_DELAY)
+
+	// Rare radioactive material spawning (#56)
+	setInterval(() => {
+		for (let room in getField(['rooms'])) {
+			if (getField(['rooms', room, 'started'])) {
+				spawnRadioactive(room)
+			}
+		}
+	}, GLOBAL.RADIOACTIVE_SPAWN_DELAY)
 
 	// Timer
 	setInterval(() => {

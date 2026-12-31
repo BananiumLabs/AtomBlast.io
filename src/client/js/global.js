@@ -96,6 +96,8 @@ export const GLOBAL = {
 	STRONGHOLD_RADIUS: 100,
 	STRONGHOLD_DEFENSE: 5,
 	SPLASH_RADIUS: 50, // Default radius for explosive/splash damage
+	RADIOACTIVE_SPAWN_DELAY: 30000, // How often radioactive material appears (#56)
+	MAX_RADIOACTIVE: 2, // Maximum simultaneous radioactive compounds per room
 
 	// Drawing
 	DRAW_RADIUS: 1000, // Radius around player in which to draw other objects

@@ -122,10 +122,20 @@ export function collisionDetect (socket, room, thisPlayer, tempObjects) {
 			}
 		}
 
-		// Check for stronghold buff
+		// Check for stronghold buff / hazard (#71)
 		let currTile = getTileID(getGlobalLocation(thisPlayer), room)
-		if (currTile && getField(['rooms', room, 'tiles', currTile, 'type']) === 'stronghold' && getField(['rooms', room, 'tiles', currTile, 'owner']) !== 'all') {
-			thisPlayer.stronghold = (getField(['rooms', room, 'tiles', currTile, 'owner']) === thisPlayer.team) ? 'team' : 'notteam'
+		if (currTile && getField(['rooms', room, 'tiles', currTile, 'type']) === 'stronghold') {
+			let owner = getField(['rooms', room, 'tiles', currTile, 'owner'])
+			if (owner === 'all') {
+				// Neutral strongholds buff everyone
+				thisPlayer.stronghold = 'team'
+			}
+			else {
+				thisPlayer.stronghold = (owner === thisPlayer.team) ? 'team' : 'notteam'
+				if (thisPlayer.stronghold === 'notteam' && getField(['rooms', room, 'time', 'frames']) % 30 === 0) {
+					damage({ damage: GLOBAL.STRONGHOLD_DEFENSE / 5, player: thisPlayer.id }, room, socket)
+				}
+			}
 		}
 		else {
 			thisPlayer.stronghold = 'none'

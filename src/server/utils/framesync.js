@@ -2,7 +2,7 @@ import { distanceBetween, isInBounds, GLOBAL } from '../../client/js/global'
 import { deleteObject, getField, setField, incrementField } from '../server'
 import { collisionDetect } from './collision'
 import { tickCompound } from './compound'
-import { Socket } from 'net'
+import { resolveCompoundReactions } from './reactions'
 import { smartEmit, clearRoomLoop } from './serverutils'
 
 /**
@@ -35,6 +35,9 @@ export function frameSync(io, room) {
 		let thisRoom = getField(['rooms', room])
 
 		if (thisRoom !== undefined) {
+			// Acid traps and acid/base reactions (#53, #54), once per room per frame
+			resolveCompoundReactions(socket, room)
+
 			// Move compounds
 			for (let compound in thisRoom.compounds) {
 				let compoundRef = thisRoom.compounds[compound]

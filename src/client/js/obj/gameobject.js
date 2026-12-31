@@ -118,6 +118,11 @@ export class GameObject extends PIXI.Sprite {
 			this.texture = spritesheet.textures[GLOBAL.IGNITE_SPRITE]
 		}
 
+		// Subtle pulsing for gas-like clouds (#75)
+		if (this.blueprint !== undefined && ['toxic', 'acid', 'base', 'radioactive'].includes(this.blueprint.type)) {
+			this.alpha = 0.72 + 0.2 * Math.sin(Date.now() / 250 + this.id)
+		}
+
 		if (!noDraw) {
 			this.draw()
 		}

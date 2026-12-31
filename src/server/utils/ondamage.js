@@ -232,8 +232,8 @@ export function damageTile (tileID, damageAmount, player, room, socket) {
  */
 export function splash (data, room, socket) {
 	let thisRoom = getField(['rooms', room])
-	let attacker = thisRoom.players[data.sentBy]
-	if (attacker === undefined) {
+	let attacker = (data.sentBy !== undefined) ? thisRoom.players[data.sentBy] : undefined
+	if (data.sentBy !== undefined && attacker === undefined) {
 		return
 	}
 
@@ -244,7 +244,9 @@ export function splash (data, room, socket) {
 
 	for (let playerID in thisRoom.players) {
 		let target = thisRoom.players[playerID]
-		if (target.team === attacker.team || target.dead || target.spectating || playerID === data.excluded) {
+		// Environmental damage (no attacker) hits everyone; otherwise skip allies
+		if (target.dead || target.spectating || playerID === data.excluded ||
+			(attacker !== undefined && target.team === attacker.team)) {
 			continue
 		}
 		if (distanceBetween({ posX: data.posX, posY: data.posY }, target) <= radius) {

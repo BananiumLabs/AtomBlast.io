@@ -10,6 +10,7 @@ import { beginConnection, disconnect, teamColors, socket } from './socket.js'
 import { player, setIngame, startGame, mouseUpHandler, mouseDownHandler, resetAim } from './pixigame.js'
 import swal from 'sweetalert'
 import VirtualJoystick from './lib/mobilejoystick.js'
+import { playCollectSfx } from './lib/sfx.js'
 
 // Array containing all inputs which require cookies, and their values
 export const cookieInputs = GLOBAL.COOKIES.map(val => document.getElementById(val))
@@ -496,6 +497,9 @@ window.onkeydown = (e) => {
  * @param {string} atomID The ID of the atom to update.
  */
 export function updateAtomList(atomID) {
+	if (atomID !== undefined) {
+		playCollectSfx()
+	}
 	let list = document.getElementById('atom-count')
 
 	if (document.getElementById('atom-list-' + atomID) === null) {

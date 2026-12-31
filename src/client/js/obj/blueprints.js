@@ -16,7 +16,7 @@ export const BLUEPRINTS = {
 		name: 'Hydrogen',
 		unlocked: true,
 		tooltip: 'This is quite literally the smallest compound in the universe. Why are you using this as a weapon?',
-		texture: 'compound_PLACEHOLDER.png',
+		texture: 'gas1.png',
 		type: 'flammable',
 		params: {
 			speed: 5 * 3,
@@ -66,7 +66,7 @@ export const BLUEPRINTS = {
 		name: 'Water',
 		unlocked: true,
 		tooltip: 'Why life exists. Are you trying to drown someone?',
-		texture: 'compound_PLACEHOLDER.png',
+		texture: 'gas5.png',
 		type: 'stream',
 		params: {
 			speed: 4 * 3,
@@ -86,7 +86,7 @@ export const BLUEPRINTS = {
 		name: 'Nitrogen',
 		unlocked: true,
 		tooltip: '78% of your air, and also why you get the bends.',
-		texture: 'compound_PLACEHOLDER.png',
+		texture: 'gas4.png',
 		type: 'inert',
 		params: {
 			speed: 3 * 3,
@@ -248,6 +248,87 @@ export const BLUEPRINTS = {
 			n: 1,
 			o: 3
 		}
+	},
+	dioxygen: {
+		name: 'Dioxygen',
+		unlocked: true,
+		tooltip: 'Not to be confused with the movie. Highly reactive when ignited!',
+		texture: 'gas1.png',
+		type: 'flammable',
+		params: {
+			speed: 12,
+			damage: 4,
+			splashDamage: 9,
+			splash: 60,
+			size: 20
+		},
+		atoms: {
+			o: 2
+		}
+	},
+	carbonMonoxide: {
+		name: 'Carbon Monoxide',
+		unlocked: true,
+		tooltip: 'Odorless, colorless, and decidedly unwelcome.',
+		texture: 'gas3.png',
+		type: 'toxic',
+		params: {
+			speed: 4,
+			splashDamage: 0.4,
+			size: 80
+		},
+		atoms: {
+			c: 1,
+			o: 1
+		}
+	},
+	ammonia: {
+		name: 'Ammonia',
+		unlocked: true,
+		tooltip: 'A trusty base. Neutralizes acid pools on contact!',
+		texture: 'gas4.png',
+		type: 'base',
+		params: {
+			speed: 12,
+			damage: 2,
+			size: 20
+		},
+		atoms: {
+			n: 1,
+			h: 3
+		}
+	},
+	uranium: {
+		name: 'Uranium',
+		unlocked: false,
+		tooltip: 'Rare radioactive material that decays into thorium and helium.',
+		texture: 'gas1.png',
+		type: 'radioactive',
+		params: {
+			size: 40,
+			speed: 0,
+			damagePerSecond: 1.5,
+			radiationRadius: 100,
+			decayFrames: 1800,
+			decayProduct: 'thorium'
+		},
+		atoms: {}
+	},
+	thorium: {
+		name: 'Thorium',
+		unlocked: false,
+		tooltip: 'Decay product of uranium. Still radioactive!',
+		texture: 'gas2.png',
+		type: 'radioactive',
+		params: {
+			size: 30,
+			speed: 0,
+			damagePerSecond: 1,
+			radiationRadius: 80,
+			decayFrames: 900,
+			decayProduct: null
+		},
+		atoms: {}
 	}
 }
 
@@ -262,6 +343,7 @@ export const TOOLTIPS = {
 	speed: 'Speed: When consumed, it makes you move faster!',
 	defense: 'Defense: When consumed, it increases your shield. Damage below your shield amount will not harm you.',
 	toxic: 'Toxic: Moves slowly, but deals splash damage to everyone inside the radius.',
-	acid: 'Acid: Places a stationary pool of corrosive material that damages all who touches it. If a base touches it, then both react to create water.',
-	base: 'Base: Acts like an inert compound, but when it is shot at acid, it will react to create water.'
+	acid: 'Acid: Places a stationary pool of corrosive material that damages all who touch it. If a base touches it, then both react to create water.',
+	base: 'Base: Acts like an inert compound, but when it is shot at acid, it will react to create water.',
+	radioactive: 'Radioactive: Rare map hazardous material that damages nearby players and decays over time.'
 }

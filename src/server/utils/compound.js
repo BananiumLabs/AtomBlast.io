@@ -4,7 +4,9 @@
  */
 import { GLOBAL, getCurrTile, generateID } from '../../client/js/global'
 import { BLUEPRINTS } from '../../client/js/obj/blueprints'
-import { canCraft } from './atoms'
+import { canCraft, spawnAtom } from './atoms'
+import { spawnRadioactive } from './radioactive'
+import { splash } from './ondamage'
 import { getField, incrementField, setField, deleteObject } from '../server'
 import { addExperience } from './experience'
 
@@ -80,10 +82,33 @@ export function tickCompound (compound, room, socket) {
 		case 'flammable':
 			if (getCurrTile(compound) === 'F' && !compound.ignited) {
 				setField(true, ['rooms', room, 'compounds', compound.id, 'ignited'])
-				// compound.ignited = true (above statement)
-				// compound.texture = PIXI.loader.resources[GLOBAL.IGNITE_SPRITE].texture; moved to client
 			}
 			break
+		case 'radioactive': {
+			let params = compound.blueprint.params
+			splash({
+				posX: compound.posX,
+				posY: compound.posY,
+				damage: params.damagePerSecond,
+				radius: params.radiationRadius,
+				sentBy: undefined,
+				effect: false
+			}, room, socket)
+
+			// Alpha decay releases helium and (optionally) a daughter isotope (#56)
+			let age = getField(['rooms', room, 'time', 'frames']) - (compound.createdAt || 0)
+			if (age >= params.decayFrames) {
+				let x = compound.posX
+				let y = compound.posY
+				let product = params.decayProduct
+				deleteObject('compounds', compound.id, room, socket)
+				spawnAtom(x, y, 'he', room, 'all', false)
+				if (product !== null && product !== undefined) {
+					spawnRadioactive(room, product, x, y, true)
+				}
+			}
+			break
+		}
 	}
 
 	if (compound.blueprint.params.evaporate) {
