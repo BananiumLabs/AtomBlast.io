@@ -1,11 +1,11 @@
 {
-  "coverage": "51.2%",
-  "expectCount": 207,
-  "actualCount": 106,
+  "coverage": "51.44%",
+  "expectCount": 208,
+  "actualCount": 107,
   "files": {
     "src/client/js/app.js": {
-      "expectCount": 28,
-      "actualCount": 18,
+      "expectCount": 29,
+      "actualCount": 19,
       "undocumentLines": [
         16,
         19,
@@ -14,9 +14,9 @@
         35,
         37,
         40,
-        367,
-        457,
-        571
+        349,
+        441,
+        555
       ]
     },
     "src/client/js/global.js": {
