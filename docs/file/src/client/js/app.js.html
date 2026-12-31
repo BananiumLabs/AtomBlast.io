@@ -285,31 +285,29 @@ window.onload = () =&gt; {
 	})
 
 	bindHandler(&apos;optionsButton&apos;, function () {
-		toggleMusic()
+		let muted = toggleMusic()
+		swal(&apos;Options&apos;, (muted ? &apos;Menu music is now muted.&apos; : &apos;Menu music is now unmuted.&apos;) +
+			&apos;\n\nPress M on the main menu to toggle music at any time.&apos;, &apos;info&apos;)
 	})
 
 	bindHandler(&apos;controlsButton&apos;, function () {
 		swal(&apos;Controls&apos;,
-			&apos;&lt;div style=&quot;text-align:left&quot;&gt;&apos; +
-			&apos;&lt;b&gt;WASD&lt;/b&gt; or &lt;b&gt;mobile joystick&lt;/b&gt;: Move&lt;br&gt;&apos; +
-			&apos;&lt;b&gt;Mouse&lt;/b&gt; or &lt;b&gt;Arrow keys&lt;/b&gt;: Aim&lt;br&gt;&apos; +
-			&apos;&lt;b&gt;Left click&lt;/b&gt;, &lt;b&gt;Space&lt;/b&gt;, or &lt;b&gt;touch&lt;/b&gt;: Craft &amp;amp; shoot&lt;br&gt;&apos; +
-			&apos;&lt;b&gt;1 - 4&lt;/b&gt;: Select compound slot&lt;br&gt;&apos; +
-			&apos;&lt;b&gt;Esc&lt;/b&gt;: Pause menu / leave chat&lt;br&gt;&apos; +
-			&apos;&lt;b&gt;M&lt;/b&gt; (on menu): Mute / unmute music&lt;br&gt;&apos; +
-			&apos;&lt;b&gt;-help&lt;/b&gt; (in chat): Chat commands&apos; +
-			&apos;&lt;/div&gt;&apos;, &apos;info&apos;)
+			&apos;WASD or mobile joystick: Move\n&apos; +
+			&apos;Mouse or Arrow keys: Aim\n&apos; +
+			&apos;Left click, Space, or touch: Craft and shoot\n&apos; +
+			&apos;1 - 4: Select compound slot\n&apos; +
+			&apos;Esc: Pause menu / leave chat\n&apos; +
+			&apos;M (on menu): Mute / unmute menu music\n&apos; +
+			&apos;-help (in chat): Chat commands&apos;, &apos;info&apos;)
 	})
 
 	bindHandler(&apos;creditsButton&apos;, function () {
 		swal(&apos;Credits&apos;,
-			&apos;&lt;div style=&quot;text-align:left&quot;&gt;&apos; +
-			&apos;&lt;b&gt;AtomBlast.io&lt;/b&gt; by Bananium Labs&lt;br&gt;&lt;br&gt;&apos; +
-			&apos;Ben Cuan (64bitpandas)&lt;br&gt;&apos; +
-			&apos;Vikram Peddinti (DarkFlamex1)&lt;br&gt;&apos; +
-			&apos;Eric Qian (EnumC)&lt;br&gt;&lt;br&gt;&apos; +
-			&apos;With contributions from the AtomBlast community.&apos; +
-			&apos;&lt;/div&gt;&apos;, &apos;info&apos;)
+			&apos;AtomBlast.io by Bananium Labs\n\n&apos; +
+			&apos;Ben Cuan (64bitpandas)\n&apos; +
+			&apos;Vikram Peddinti (DarkFlamex1)\n&apos; +
+			&apos;Eric Qian (EnumC)\n\n&apos; +
+			&apos;With contributions from the AtomBlast community.&apos;, &apos;info&apos;)
 	})
 
 	bindHandler(&apos;btn-start-game&apos;, function () {
@@ -417,18 +415,20 @@ function updateMenuFields() {
 
 /**
  * Toggles main menu music playback.
+ * @returns {boolean} True if music is now muted.
  */
 function toggleMusic() {
 	if (music === undefined) {
-		return
+		return false
 	}
 	music.muted = !music.muted
 	if (music.muted) {
 		music.pause()
 	}
-	else {
+	else if (document.getElementById(&apos;startMenuWrapper&apos;).style.display !== &apos;none&apos;) {
 		music.play()
 	}
+	return music.muted
 }
 
 /**
