@@ -163,31 +163,29 @@ window.onload = () => {
 	})
 
 	bindHandler('optionsButton', function () {
-		toggleMusic()
+		let muted = toggleMusic()
+		swal('Options', (muted ? 'Menu music is now muted.' : 'Menu music is now unmuted.') +
+			'\n\nPress M on the main menu to toggle music at any time.', 'info')
 	})
 
 	bindHandler('controlsButton', function () {
 		swal('Controls',
-			'<div style="text-align:left">' +
-			'<b>WASD</b> or <b>mobile joystick</b>: Move<br>' +
-			'<b>Mouse</b> or <b>Arrow keys</b>: Aim<br>' +
-			'<b>Left click</b>, <b>Space</b>, or <b>touch</b>: Craft &amp; shoot<br>' +
-			'<b>1 - 4</b>: Select compound slot<br>' +
-			'<b>Esc</b>: Pause menu / leave chat<br>' +
-			'<b>M</b> (on menu): Mute / unmute music<br>' +
-			'<b>-help</b> (in chat): Chat commands' +
-			'</div>', 'info')
+			'WASD or mobile joystick: Move\n' +
+			'Mouse or Arrow keys: Aim\n' +
+			'Left click, Space, or touch: Craft and shoot\n' +
+			'1 - 4: Select compound slot\n' +
+			'Esc: Pause menu / leave chat\n' +
+			'M (on menu): Mute / unmute menu music\n' +
+			'-help (in chat): Chat commands', 'info')
 	})
 
 	bindHandler('creditsButton', function () {
 		swal('Credits',
-			'<div style="text-align:left">' +
-			'<b>AtomBlast.io</b> by Bananium Labs<br><br>' +
-			'Ben Cuan (64bitpandas)<br>' +
-			'Vikram Peddinti (DarkFlamex1)<br>' +
-			'Eric Qian (EnumC)<br><br>' +
-			'With contributions from the AtomBlast community.' +
-			'</div>', 'info')
+			'AtomBlast.io by Bananium Labs\n\n' +
+			'Ben Cuan (64bitpandas)\n' +
+			'Vikram Peddinti (DarkFlamex1)\n' +
+			'Eric Qian (EnumC)\n\n' +
+			'With contributions from the AtomBlast community.', 'info')
 	})
 
 	bindHandler('btn-start-game', function () {
@@ -295,18 +293,20 @@ function updateMenuFields() {
 
 /**
  * Toggles main menu music playback.
+ * @returns {boolean} True if music is now muted.
  */
 function toggleMusic() {
 	if (music === undefined) {
-		return
+		return false
 	}
 	music.muted = !music.muted
 	if (music.muted) {
 		music.pause()
 	}
-	else {
+	else if (document.getElementById('startMenuWrapper').style.display !== 'none') {
 		music.play()
 	}
+	return music.muted
 }
 
 /**

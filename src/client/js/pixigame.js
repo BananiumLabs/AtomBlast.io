@@ -325,7 +325,9 @@ export function createPlayer (data) {
  * If the document is Focused return true otherwise false
  **/
 export function isFocused () {
-	return document.hasFocus() && document.activeElement !== document.getElementById('chatInput')
+	return document.hasFocus() &&
+		document.activeElement !== document.getElementById('chatInput') &&
+		document.querySelector('.swal-overlay--show-modal') === null
 }
 
 /**

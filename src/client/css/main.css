@@ -396,11 +396,20 @@ select:focus {
     right: 0;
 }
 
-#atom-count-wrapper {
+#right-hud {
     position: absolute;
-    top: 6rem;
+    top: 2rem;
     right: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2rem;
     max-width: 30vw;
+    z-index: 21;
+}
+
+#atom-count-wrapper {
+    width: 100%;
 }
 
 #atom-count-wrapper h3 {
@@ -415,9 +424,6 @@ select:focus {
 }
 
 #player-score {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
     font-size: 3vw;
     text-align: right;
 }
