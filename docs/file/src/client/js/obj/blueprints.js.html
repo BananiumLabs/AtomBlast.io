@@ -71,6 +71,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getCookie">getCookie</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setCookie">setCookie</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-keyboard">keyboard</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-playCollectSfx">playCollectSfx</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-playHitSfx">playHitSfx</a></span></span></li>
 <li data-ice="doc"><a data-ice="dirPath" class="nav-dir-path" href="identifiers.html#client-js-obj">client/js/obj</a><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/damageindicator.js~DamageIndicator.html">DamageIndicator</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/gameobject.js~GameObject.html">GameObject</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/maptile.js~MapTile.html">MapTile</a></span></span></li>
@@ -101,6 +103,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-spawnRadioactive">spawnRadioactive</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resolveCompoundReactions">resolveCompoundReactions</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
@@ -134,7 +138,7 @@ export const BLUEPRINTS = {
 		name: &apos;Hydrogen&apos;,
 		unlocked: true,
 		tooltip: &apos;This is quite literally the smallest compound in the universe. Why are you using this as a weapon?&apos;,
-		texture: &apos;compound_PLACEHOLDER.png&apos;,
+		texture: &apos;gas1.png&apos;,
 		type: &apos;flammable&apos;,
 		params: {
 			speed: 5 * 3,
@@ -184,7 +188,7 @@ export const BLUEPRINTS = {
 		name: &apos;Water&apos;,
 		unlocked: true,
 		tooltip: &apos;Why life exists. Are you trying to drown someone?&apos;,
-		texture: &apos;compound_PLACEHOLDER.png&apos;,
+		texture: &apos;gas5.png&apos;,
 		type: &apos;stream&apos;,
 		params: {
 			speed: 4 * 3,
@@ -204,7 +208,7 @@ export const BLUEPRINTS = {
 		name: &apos;Nitrogen&apos;,
 		unlocked: true,
 		tooltip: &apos;78% of your air, and also why you get the bends.&apos;,
-		texture: &apos;compound_PLACEHOLDER.png&apos;,
+		texture: &apos;gas4.png&apos;,
 		type: &apos;inert&apos;,
 		params: {
 			speed: 3 * 3,
@@ -366,6 +370,87 @@ export const BLUEPRINTS = {
 			n: 1,
 			o: 3
 		}
+	},
+	dioxygen: {
+		name: &apos;Dioxygen&apos;,
+		unlocked: true,
+		tooltip: &apos;Not to be confused with the movie. Highly reactive when ignited!&apos;,
+		texture: &apos;gas1.png&apos;,
+		type: &apos;flammable&apos;,
+		params: {
+			speed: 12,
+			damage: 4,
+			splashDamage: 9,
+			splash: 60,
+			size: 20
+		},
+		atoms: {
+			o: 2
+		}
+	},
+	carbonMonoxide: {
+		name: &apos;Carbon Monoxide&apos;,
+		unlocked: true,
+		tooltip: &apos;Odorless, colorless, and decidedly unwelcome.&apos;,
+		texture: &apos;gas3.png&apos;,
+		type: &apos;toxic&apos;,
+		params: {
+			speed: 4,
+			splashDamage: 0.4,
+			size: 80
+		},
+		atoms: {
+			c: 1,
+			o: 1
+		}
+	},
+	ammonia: {
+		name: &apos;Ammonia&apos;,
+		unlocked: true,
+		tooltip: &apos;A trusty base. Neutralizes acid pools on contact!&apos;,
+		texture: &apos;gas4.png&apos;,
+		type: &apos;base&apos;,
+		params: {
+			speed: 12,
+			damage: 2,
+			size: 20
+		},
+		atoms: {
+			n: 1,
+			h: 3
+		}
+	},
+	uranium: {
+		name: &apos;Uranium&apos;,
+		unlocked: false,
+		tooltip: &apos;Rare radioactive material that decays into thorium and helium.&apos;,
+		texture: &apos;gas1.png&apos;,
+		type: &apos;radioactive&apos;,
+		params: {
+			size: 40,
+			speed: 0,
+			damagePerSecond: 1.5,
+			radiationRadius: 100,
+			decayFrames: 1800,
+			decayProduct: &apos;thorium&apos;
+		},
+		atoms: {}
+	},
+	thorium: {
+		name: &apos;Thorium&apos;,
+		unlocked: false,
+		tooltip: &apos;Decay product of uranium. Still radioactive!&apos;,
+		texture: &apos;gas2.png&apos;,
+		type: &apos;radioactive&apos;,
+		params: {
+			size: 30,
+			speed: 0,
+			damagePerSecond: 1,
+			radiationRadius: 80,
+			decayFrames: 900,
+			decayProduct: null
+		},
+		atoms: {}
 	}
 }
 
@@ -380,8 +465,9 @@ export const TOOLTIPS = {
 	speed: &apos;Speed: When consumed, it makes you move faster!&apos;,
 	defense: &apos;Defense: When consumed, it increases your shield. Damage below your shield amount will not harm you.&apos;,
 	toxic: &apos;Toxic: Moves slowly, but deals splash damage to everyone inside the radius.&apos;,
-	acid: &apos;Acid: Places a stationary pool of corrosive material that damages all who touches it. If a base touches it, then both react to create water.&apos;,
-	base: &apos;Base: Acts like an inert compound, but when it is shot at acid, it will react to create water.&apos;
+	acid: &apos;Acid: Places a stationary pool of corrosive material that damages all who touch it. If a base touches it, then both react to create water.&apos;,
+	base: &apos;Base: Acts like an inert compound, but when it is shot at acid, it will react to create water.&apos;,
+	radioactive: &apos;Radioactive: Rare map hazardous material that damages nearby players and decays over time.&apos;
 }
 </code></pre>
 

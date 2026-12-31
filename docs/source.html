@@ -71,6 +71,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getCookie">getCookie</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setCookie">setCookie</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-keyboard">keyboard</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-playCollectSfx">playCollectSfx</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-playHitSfx">playHitSfx</a></span></span></li>
 <li data-ice="doc"><a data-ice="dirPath" class="nav-dir-path" href="identifiers.html#client-js-obj">client/js/obj</a><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/damageindicator.js~DamageIndicator.html">DamageIndicator</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/gameobject.js~GameObject.html">GameObject</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/maptile.js~MapTile.html">MapTile</a></span></span></li>
@@ -101,6 +103,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-spawnRadioactive">spawnRadioactive</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resolveCompoundReactions">resolveCompoundReactions</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
@@ -115,7 +119,7 @@
 </div>
 </nav>
 
-<div class="content" data-ice="content"><h1>Source <img data-ice="coverageBadge" src="./badge.svg"><span data-ice="totalCoverageCount" class="total-coverage-count">101/200</span></h1>
+<div class="content" data-ice="content"><h1>Source <img data-ice="coverageBadge" src="./badge.svg"><span data-ice="totalCoverageCount" class="total-coverage-count">106/207</span></h1>
 
 <table class="files-summary" data-ice="files" data-use-coverage="true">
   <thead>
@@ -131,7 +135,7 @@
   <tbody>
     
   <tr data-ice="file">
-      <td data-ice="filePath"><span><a href="file/src/client/js/app.js.html#errorLines=15,18,20,26,34,36,366,39,456,567">src/client/js/app.js</a></span></td>
+      <td data-ice="filePath"><span><a href="file/src/client/js/app.js.html#errorLines=16,19,21,27,35,367,37,40,457,571">src/client/js/app.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-bindHandler">bindHandler</a></span>
 <span><a href="variable/index.html#static-variable-cookieInputs">cookieInputs</a></span>
 <span><a href="function/index.html#static-function-displayWinner">displayWinner</a></span>
@@ -146,9 +150,9 @@
 <span><a href="function/index.html#static-function-updateLobby">updateLobby</a></span>
 <span><a href="function/index.html#static-function-updateScores">updateScores</a></span></td>
       <td class="coverage"><span data-ice="coverage">64 %</span><span data-ice="coverageCount" class="coverage-count">18/28</span></td>
-      <td style="display: none;" data-ice="size">19979 byte</td>
-      <td style="display: none;" data-ice="lines">676</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:59:51 (UTC)</td>
+      <td style="display: none;" data-ice="size">20076 byte</td>
+      <td style="display: none;" data-ice="lines">680</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:28:11 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/client/js/app.test.js.html">src/client/js/app.test.js</a></span></td>
@@ -159,7 +163,7 @@
       <td style="display: none;" data-ice="updated">2026-12-04 09:01:15 (UTC)</td>
     </tr>
 <tr data-ice="file">
-      <td data-ice="filePath"><span><a href="file/src/client/js/global.js.html#errorLines=183,5">src/client/js/global.js</a></span></td>
+      <td data-ice="filePath"><span><a href="file/src/client/js/global.js.html#errorLines=185,5">src/client/js/global.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="variable/index.html#static-variable-GLOBAL">GLOBAL</a></span>
 <span><a href="function/index.html#static-function-distanceBetween">distanceBetween</a></span>
 <span><a href="function/index.html#static-function-generateID">generateID</a></span>
@@ -167,9 +171,9 @@
 <span><a href="function/index.html#static-function-getGlobalLocation">getGlobalLocation</a></span>
 <span><a href="function/index.html#static-function-isInBounds">isInBounds</a></span></td>
       <td class="coverage"><span data-ice="coverage">66 %</span><span data-ice="coverageCount" class="coverage-count">4/6</span></td>
-      <td style="display: none;" data-ice="size">6534 byte</td>
-      <td style="display: none;" data-ice="lines">230</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:54:40 (UTC)</td>
+      <td style="display: none;" data-ice="size">6691 byte</td>
+      <td style="display: none;" data-ice="lines">232</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:27:11 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/client/js/lib/chat-client.js.html#errorLines=11,14,150,160,17,18,180,20,21,216,224">src/client/js/lib/chat-client.js</a></span></td>
@@ -206,13 +210,22 @@
       <td style="display: none;" data-ice="updated">2026-12-05 04:53:56 (UTC)</td>
     </tr>
 <tr data-ice="file">
-      <td data-ice="filePath"><span><a href="file/src/client/js/obj/blueprints.js.html#errorLines=257">src/client/js/obj/blueprints.js</a></span></td>
+      <td data-ice="filePath"><span><a href="file/src/client/js/lib/sfx.js.html#errorLines=7">src/client/js/lib/sfx.js</a></span></td>
+      <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-playCollectSfx">playCollectSfx</a></span>
+<span><a href="function/index.html#static-function-playHitSfx">playHitSfx</a></span></td>
+      <td class="coverage"><span data-ice="coverage">75 %</span><span data-ice="coverageCount" class="coverage-count">3/4</span></td>
+      <td style="display: none;" data-ice="size">1514 byte</td>
+      <td style="display: none;" data-ice="lines">63</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:28:00 (UTC)</td>
+    </tr>
+<tr data-ice="file">
+      <td data-ice="filePath"><span><a href="file/src/client/js/obj/blueprints.js.html#errorLines=338">src/client/js/obj/blueprints.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="variable/index.html#static-variable-BLUEPRINTS">BLUEPRINTS</a></span>
 <span><a href="variable/index.html#static-variable-TOOLTIPS">TOOLTIPS</a></span></td>
       <td class="coverage"><span data-ice="coverage">50 %</span><span data-ice="coverageCount" class="coverage-count">1/2</span></td>
-      <td style="display: none;" data-ice="size">5896 byte</td>
-      <td style="display: none;" data-ice="lines">267</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:57:02 (UTC)</td>
+      <td style="display: none;" data-ice="size">7391 byte</td>
+      <td style="display: none;" data-ice="lines">349</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:26:48 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/client/js/obj/create.js.html#errorLines=112">src/client/js/obj/create.js</a></span></td>
@@ -234,12 +247,12 @@
       <td style="display: none;" data-ice="updated">2026-12-07 10:30:25 (UTC)</td>
     </tr>
 <tr data-ice="file">
-      <td data-ice="filePath"><span><a href="file/src/client/js/obj/gameobject.js.html#errorLines=118,26,27,28,29,30,31,65,66">src/client/js/obj/gameobject.js</a></span></td>
+      <td data-ice="filePath"><span><a href="file/src/client/js/obj/gameobject.js.html#errorLines=118,123,26,27,28,29,30,31,65,66">src/client/js/obj/gameobject.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="class/src/client/js/obj/gameobject.js~GameObject.html">GameObject</a></span></td>
-      <td class="coverage"><span data-ice="coverage">50 %</span><span data-ice="coverageCount" class="coverage-count">9/18</span></td>
-      <td style="display: none;" data-ice="size">3671 byte</td>
-      <td style="display: none;" data-ice="lines">133</td>
-      <td style="display: none;" data-ice="updated">2026-12-07 10:30:25 (UTC)</td>
+      <td class="coverage"><span data-ice="coverage">47 %</span><span data-ice="coverageCount" class="coverage-count">9/19</span></td>
+      <td style="display: none;" data-ice="size">3900 byte</td>
+      <td style="display: none;" data-ice="lines">138</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:28:26 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/client/js/obj/maptile.js.html#errorLines=17,18,19,20,21,24,25,29,45,46,50">src/client/js/obj/maptile.js</a></span></td>
@@ -288,15 +301,15 @@
       <td style="display: none;" data-ice="updated">2026-12-05 04:57:13 (UTC)</td>
     </tr>
 <tr data-ice="file">
-      <td data-ice="filePath"><span><a href="file/src/client/js/socket.js.html#errorLines=20,35,433">src/client/js/socket.js</a></span></td>
+      <td data-ice="filePath"><span><a href="file/src/client/js/socket.js.html#errorLines=21,36,397">src/client/js/socket.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-beginConnection">beginConnection</a></span>
 <span><a href="function/index.html#static-function-disconnect">disconnect</a></span>
 <span><a href="variable/index.html#static-variable-objects">objects</a></span>
 <span><a href="variable/index.html#static-variable-teamColors">teamColors</a></span></td>
       <td class="coverage"><span data-ice="coverage">66 %</span><span data-ice="coverageCount" class="coverage-count">6/9</span></td>
-      <td style="display: none;" data-ice="size">13377 byte</td>
-      <td style="display: none;" data-ice="lines">443</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:55:55 (UTC)</td>
+      <td style="display: none;" data-ice="size">12243 byte</td>
+      <td style="display: none;" data-ice="lines">407</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:28:44 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/server/entry.js.html">src/server/entry.js</a></span></td>
@@ -332,18 +345,18 @@
       <td data-ice="filePath"><span><a href="file/src/server/utils/collision.js.html">src/server/utils/collision.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-collisionDetect">collisionDetect</a></span></td>
       <td class="coverage"><span data-ice="coverage">100 %</span><span data-ice="coverageCount" class="coverage-count">1/1</span></td>
-      <td style="display: none;" data-ice="size">5576 byte</td>
-      <td style="display: none;" data-ice="lines">134</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:54:56 (UTC)</td>
+      <td style="display: none;" data-ice="size">5871 byte</td>
+      <td style="display: none;" data-ice="lines">144</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:30:10 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/server/utils/compound.js.html">src/server/utils/compound.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-createCompound">createCompound</a></span>
 <span><a href="function/index.html#static-function-tickCompound">tickCompound</a></span></td>
       <td class="coverage"><span data-ice="coverage">100 %</span><span data-ice="coverageCount" class="coverage-count">2/2</span></td>
-      <td style="display: none;" data-ice="size">3915 byte</td>
-      <td style="display: none;" data-ice="lines">94</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:55:32 (UTC)</td>
+      <td style="display: none;" data-ice="size">4645 byte</td>
+      <td style="display: none;" data-ice="lines">119</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:27:38 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/server/utils/experience.js.html">src/server/utils/experience.js</a></span></td>
@@ -357,9 +370,9 @@
       <td data-ice="filePath"><span><a href="file/src/server/utils/framesync.js.html">src/server/utils/framesync.js</a></span></td>
       <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-frameSync">frameSync</a></span></td>
       <td class="coverage"><span data-ice="coverage">100 %</span><span data-ice="coverageCount" class="coverage-count">1/1</span></td>
-      <td style="display: none;" data-ice="size">5366 byte</td>
-      <td style="display: none;" data-ice="lines">134</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:49:55 (UTC)</td>
+      <td style="display: none;" data-ice="size">5512 byte</td>
+      <td style="display: none;" data-ice="lines">137</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:27:53 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/server/utils/matchmaker.js.html">src/server/utils/matchmaker.js</a></span></td>
@@ -375,9 +388,25 @@
 <span><a href="function/index.html#static-function-damageTile">damageTile</a></span>
 <span><a href="function/index.html#static-function-splash">splash</a></span></td>
       <td class="coverage"><span data-ice="coverage">66 %</span><span data-ice="coverageCount" class="coverage-count">2/3</span></td>
-      <td style="display: none;" data-ice="size">9928 byte</td>
-      <td style="display: none;" data-ice="lines">254</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:58:41 (UTC)</td>
+      <td style="display: none;" data-ice="size">10107 byte</td>
+      <td style="display: none;" data-ice="lines">256</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:26:54 (UTC)</td>
+    </tr>
+<tr data-ice="file">
+      <td data-ice="filePath"><span><a href="file/src/server/utils/radioactive.js.html">src/server/utils/radioactive.js</a></span></td>
+      <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-spawnRadioactive">spawnRadioactive</a></span></td>
+      <td class="coverage"><span data-ice="coverage">100 %</span><span data-ice="coverageCount" class="coverage-count">1/1</span></td>
+      <td style="display: none;" data-ice="size">1652 byte</td>
+      <td style="display: none;" data-ice="lines">53</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:27:18 (UTC)</td>
+    </tr>
+<tr data-ice="file">
+      <td data-ice="filePath"><span><a href="file/src/server/utils/reactions.js.html">src/server/utils/reactions.js</a></span></td>
+      <td data-ice="identifier" class="identifiers"><span><a href="function/index.html#static-function-resolveCompoundReactions">resolveCompoundReactions</a></span></td>
+      <td class="coverage"><span data-ice="coverage">100 %</span><span data-ice="coverageCount" class="coverage-count">1/1</span></td>
+      <td style="display: none;" data-ice="size">2295 byte</td>
+      <td style="display: none;" data-ice="lines">79</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:27:02 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/server/utils/score.js.html">src/server/utils/score.js</a></span></td>
@@ -394,9 +423,9 @@
 <span><a href="function/index.html#static-function-initPlayer">initPlayer</a></span>
 <span><a href="function/index.html#static-function-initRoom">initRoom</a></span></td>
       <td class="coverage"><span data-ice="coverage">100 %</span><span data-ice="coverageCount" class="coverage-count">3/3</span></td>
-      <td style="display: none;" data-ice="size">5011 byte</td>
-      <td style="display: none;" data-ice="lines">148</td>
-      <td style="display: none;" data-ice="updated">2026-12-05 04:50:05 (UTC)</td>
+      <td style="display: none;" data-ice="size">5288 byte</td>
+      <td style="display: none;" data-ice="lines">158</td>
+      <td style="display: none;" data-ice="updated">2026-12-05 07:27:27 (UTC)</td>
     </tr>
 <tr data-ice="file">
       <td data-ice="filePath"><span><a href="file/src/server/utils/serverutils.js.html">src/server/utils/serverutils.js</a></span></td>

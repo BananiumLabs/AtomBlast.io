@@ -1,28 +1,28 @@
 {
   "type": "File",
   "start": 0,
-  "end": 9928,
+  "end": 10107,
   "loc": {
     "start": {
       "line": 1,
       "column": 0
     },
     "end": {
-      "line": 255,
+      "line": 257,
       "column": 0
     }
   },
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 9928,
+    "end": 10107,
     "loc": {
       "start": {
         "line": 1,
         "column": 0
       },
       "end": {
-        "line": 255,
+        "line": 257,
         "column": 0
       }
     },
@@ -20346,14 +20346,14 @@
       {
         "type": "ExportNamedDeclaration",
         "start": 9180,
-        "end": 9927,
+        "end": 10106,
         "loc": {
           "start": {
             "line": 233,
             "column": 0
           },
           "end": {
-            "line": 254,
+            "line": 256,
             "column": 1
           }
         },
@@ -20362,14 +20362,14 @@
         "declaration": {
           "type": "FunctionDeclaration",
           "start": 9187,
-          "end": 9927,
+          "end": 10106,
           "loc": {
             "start": {
               "line": 233,
               "column": 7
             },
             "end": {
-              "line": 254,
+              "line": 256,
               "column": 1
             }
           },
@@ -20450,14 +20450,14 @@
           "body": {
             "type": "BlockStatement",
             "start": 9224,
-            "end": 9927,
+            "end": 10106,
             "loc": {
               "start": {
                 "line": 233,
                 "column": 44
               },
               "end": {
-                "line": 254,
+                "line": 256,
                 "column": 1
               }
             },
@@ -20603,7 +20603,7 @@
               {
                 "type": "VariableDeclaration",
                 "start": 9269,
-                "end": 9313,
+                "end": 9355,
                 "loc": {
                   "start": {
                     "line": 235,
@@ -20611,14 +20611,14 @@
                   },
                   "end": {
                     "line": 235,
-                    "column": 45
+                    "column": 87
                   }
                 },
                 "declarations": [
                   {
                     "type": "VariableDeclarator",
                     "start": 9273,
-                    "end": 9313,
+                    "end": 9355,
                     "loc": {
                       "start": {
                         "line": 235,
@@ -20626,7 +20626,7 @@
                       },
                       "end": {
                         "line": 235,
-                        "column": 45
+                        "column": 87
                       }
                     },
                     "id": {
@@ -20647,9 +20647,9 @@
                       "name": "attacker"
                     },
                     "init": {
-                      "type": "MemberExpression",
+                      "type": "ConditionalExpression",
                       "start": 9284,
-                      "end": 9313,
+                      "end": 9355,
                       "loc": {
                         "start": {
                           "line": 235,
@@ -20657,77 +20657,78 @@
                         },
                         "end": {
                           "line": 235,
-                          "column": 45
+                          "column": 87
                         }
                       },
-                      "object": {
-                        "type": "MemberExpression",
-                        "start": 9284,
-                        "end": 9300,
+                      "test": {
+                        "type": "BinaryExpression",
+                        "start": 9285,
+                        "end": 9310,
                         "loc": {
                           "start": {
                             "line": 235,
-                            "column": 16
+                            "column": 17
                           },
                           "end": {
                             "line": 235,
-                            "column": 32
+                            "column": 42
                           }
                         },
-                        "object": {
-                          "type": "Identifier",
-                          "start": 9284,
-                          "end": 9292,
+                        "left": {
+                          "type": "MemberExpression",
+                          "start": 9285,
+                          "end": 9296,
                           "loc": {
                             "start": {
                               "line": 235,
-                              "column": 16
+                              "column": 17
                             },
                             "end": {
                               "line": 235,
-                              "column": 24
-                            },
-                            "identifierName": "thisRoom"
+                              "column": 28
+                            }
                           },
-                          "name": "thisRoom"
-                        },
-                        "property": {
-                          "type": "Identifier",
-                          "start": 9293,
-                          "end": 9300,
-                          "loc": {
-                            "start": {
-                              "line": 235,
-                              "column": 25
+                          "object": {
+                            "type": "Identifier",
+                            "start": 9285,
+                            "end": 9289,
+                            "loc": {
+                              "start": {
+                                "line": 235,
+                                "column": 17
+                              },
+                              "end": {
+                                "line": 235,
+                                "column": 21
+                              },
+                              "identifierName": "data"
                             },
-                            "end": {
-                              "line": 235,
-                              "column": 32
+                            "name": "data"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 9290,
+                            "end": 9296,
+                            "loc": {
+                              "start": {
+                                "line": 235,
+                                "column": 22
+                              },
+                              "end": {
+                                "line": 235,
+                                "column": 28
+                              },
+                              "identifierName": "sentBy"
                             },
-                            "identifierName": "players"
+                            "name": "sentBy"
                           },
-                          "name": "players"
+                          "computed": false
                         },
-                        "computed": false
-                      },
-                      "property": {
-                        "type": "MemberExpression",
-                        "start": 9301,
-                        "end": 9312,
-                        "loc": {
-                          "start": {
-                            "line": 235,
-                            "column": 33
-                          },
-                          "end": {
-                            "line": 235,
-                            "column": 44
-                          }
-                        },
-                        "object": {
+                        "operator": "!==",
+                        "right": {
                           "type": "Identifier",
                           "start": 9301,
-                          "end": 9305,
+                          "end": 9310,
                           "loc": {
                             "start": {
                               "line": 235,
@@ -20735,32 +20736,150 @@
                             },
                             "end": {
                               "line": 235,
-                              "column": 37
+                              "column": 42
                             },
-                            "identifierName": "data"
+                            "identifierName": "undefined"
                           },
-                          "name": "data"
+                          "name": "undefined"
                         },
-                        "property": {
-                          "type": "Identifier",
-                          "start": 9306,
-                          "end": 9312,
+                        "extra": {
+                          "parenthesized": true,
+                          "parenStart": 9284
+                        }
+                      },
+                      "consequent": {
+                        "type": "MemberExpression",
+                        "start": 9314,
+                        "end": 9343,
+                        "loc": {
+                          "start": {
+                            "line": 235,
+                            "column": 46
+                          },
+                          "end": {
+                            "line": 235,
+                            "column": 75
+                          }
+                        },
+                        "object": {
+                          "type": "MemberExpression",
+                          "start": 9314,
+                          "end": 9330,
                           "loc": {
                             "start": {
                               "line": 235,
-                              "column": 38
+                              "column": 46
                             },
                             "end": {
                               "line": 235,
-                              "column": 44
-                            },
-                            "identifierName": "sentBy"
+                              "column": 62
+                            }
                           },
-                          "name": "sentBy"
+                          "object": {
+                            "type": "Identifier",
+                            "start": 9314,
+                            "end": 9322,
+                            "loc": {
+                              "start": {
+                                "line": 235,
+                                "column": 46
+                              },
+                              "end": {
+                                "line": 235,
+                                "column": 54
+                              },
+                              "identifierName": "thisRoom"
+                            },
+                            "name": "thisRoom"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 9323,
+                            "end": 9330,
+                            "loc": {
+                              "start": {
+                                "line": 235,
+                                "column": 55
+                              },
+                              "end": {
+                                "line": 235,
+                                "column": 62
+                              },
+                              "identifierName": "players"
+                            },
+                            "name": "players"
+                          },
+                          "computed": false
                         },
-                        "computed": false
+                        "property": {
+                          "type": "MemberExpression",
+                          "start": 9331,
+                          "end": 9342,
+                          "loc": {
+                            "start": {
+                              "line": 235,
+                              "column": 63
+                            },
+                            "end": {
+                              "line": 235,
+                              "column": 74
+                            }
+                          },
+                          "object": {
+                            "type": "Identifier",
+                            "start": 9331,
+                            "end": 9335,
+                            "loc": {
+                              "start": {
+                                "line": 235,
+                                "column": 63
+                              },
+                              "end": {
+                                "line": 235,
+                                "column": 67
+                              },
+                              "identifierName": "data"
+                            },
+                            "name": "data"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 9336,
+                            "end": 9342,
+                            "loc": {
+                              "start": {
+                                "line": 235,
+                                "column": 68
+                              },
+                              "end": {
+                                "line": 235,
+                                "column": 74
+                              },
+                              "identifierName": "sentBy"
+                            },
+                            "name": "sentBy"
+                          },
+                          "computed": false
+                        },
+                        "computed": true
                       },
-                      "computed": true
+                      "alternate": {
+                        "type": "Identifier",
+                        "start": 9346,
+                        "end": 9355,
+                        "loc": {
+                          "start": {
+                            "line": 235,
+                            "column": 78
+                          },
+                          "end": {
+                            "line": 235,
+                            "column": 87
+                          },
+                          "identifierName": "undefined"
+                        },
+                        "name": "undefined"
+                      }
                     }
                   }
                 ],
@@ -20768,8 +20887,8 @@
               },
               {
                 "type": "IfStatement",
-                "start": 9315,
-                "end": 9356,
+                "start": 9357,
+                "end": 9427,
                 "loc": {
                   "start": {
                     "line": 236,
@@ -20781,9 +20900,9 @@
                   }
                 },
                 "test": {
-                  "type": "BinaryExpression",
-                  "start": 9319,
-                  "end": 9341,
+                  "type": "LogicalExpression",
+                  "start": 9361,
+                  "end": 9412,
                   "loc": {
                     "start": {
                       "line": 236,
@@ -20791,13 +20910,13 @@
                     },
                     "end": {
                       "line": 236,
-                      "column": 27
+                      "column": 56
                     }
                   },
                   "left": {
-                    "type": "Identifier",
-                    "start": 9319,
-                    "end": 9327,
+                    "type": "BinaryExpression",
+                    "start": 9361,
+                    "end": 9386,
                     "loc": {
                       "start": {
                         "line": 236,
@@ -20805,39 +20924,138 @@
                       },
                       "end": {
                         "line": 236,
-                        "column": 13
-                      },
-                      "identifierName": "attacker"
+                        "column": 30
+                      }
                     },
-                    "name": "attacker"
+                    "left": {
+                      "type": "MemberExpression",
+                      "start": 9361,
+                      "end": 9372,
+                      "loc": {
+                        "start": {
+                          "line": 236,
+                          "column": 5
+                        },
+                        "end": {
+                          "line": 236,
+                          "column": 16
+                        }
+                      },
+                      "object": {
+                        "type": "Identifier",
+                        "start": 9361,
+                        "end": 9365,
+                        "loc": {
+                          "start": {
+                            "line": 236,
+                            "column": 5
+                          },
+                          "end": {
+                            "line": 236,
+                            "column": 9
+                          },
+                          "identifierName": "data"
+                        },
+                        "name": "data"
+                      },
+                      "property": {
+                        "type": "Identifier",
+                        "start": 9366,
+                        "end": 9372,
+                        "loc": {
+                          "start": {
+                            "line": 236,
+                            "column": 10
+                          },
+                          "end": {
+                            "line": 236,
+                            "column": 16
+                          },
+                          "identifierName": "sentBy"
+                        },
+                        "name": "sentBy"
+                      },
+                      "computed": false
+                    },
+                    "operator": "!==",
+                    "right": {
+                      "type": "Identifier",
+                      "start": 9377,
+                      "end": 9386,
+                      "loc": {
+                        "start": {
+                          "line": 236,
+                          "column": 21
+                        },
+                        "end": {
+                          "line": 236,
+                          "column": 30
+                        },
+                        "identifierName": "undefined"
+                      },
+                      "name": "undefined"
+                    }
                   },
-                  "operator": "===",
+                  "operator": "&&",
                   "right": {
-                    "type": "Identifier",
-                    "start": 9332,
-                    "end": 9341,
+                    "type": "BinaryExpression",
+                    "start": 9390,
+                    "end": 9412,
                     "loc": {
                       "start": {
                         "line": 236,
-                        "column": 18
+                        "column": 34
                       },
                       "end": {
                         "line": 236,
-                        "column": 27
-                      },
-                      "identifierName": "undefined"
+                        "column": 56
+                      }
                     },
-                    "name": "undefined"
+                    "left": {
+                      "type": "Identifier",
+                      "start": 9390,
+                      "end": 9398,
+                      "loc": {
+                        "start": {
+                          "line": 236,
+                          "column": 34
+                        },
+                        "end": {
+                          "line": 236,
+                          "column": 42
+                        },
+                        "identifierName": "attacker"
+                      },
+                      "name": "attacker"
+                    },
+                    "operator": "===",
+                    "right": {
+                      "type": "Identifier",
+                      "start": 9403,
+                      "end": 9412,
+                      "loc": {
+                        "start": {
+                          "line": 236,
+                          "column": 47
+                        },
+                        "end": {
+                          "line": 236,
+                          "column": 56
+                        },
+                        "identifierName": "undefined"
+                      },
+                      "name": "undefined"
+                    }
                   }
                 },
                 "consequent": {
                   "type": "BlockStatement",
-                  "start": 9343,
-                  "end": 9356,
+                  "start": 9414,
+                  "end": 9427,
                   "loc": {
                     "start": {
                       "line": 236,
-                      "column": 29
+                      "column": 58
                     },
                     "end": {
                       "line": 238,
@@ -20847,8 +21065,8 @@
                   "body": [
                     {
                       "type": "ReturnStatement",
-                      "start": 9347,
-                      "end": 9353,
+                      "start": 9418,
+                      "end": 9424,
                       "loc": {
                         "start": {
                           "line": 237,
@@ -20868,8 +21086,8 @@
               },
               {
                 "type": "VariableDeclaration",
-                "start": 9359,
-                "end": 9407,
+                "start": 9430,
+                "end": 9478,
                 "loc": {
                   "start": {
                     "line": 240,
@@ -20883,8 +21101,8 @@
                 "declarations": [
                   {
                     "type": "VariableDeclarator",
-                    "start": 9363,
-                    "end": 9407,
+                    "start": 9434,
+                    "end": 9478,
                     "loc": {
                       "start": {
                         "line": 240,
@@ -20897,8 +21115,8 @@
                     },
                     "id": {
                       "type": "Identifier",
-                      "start": 9363,
-                      "end": 9369,
+                      "start": 9434,
+                      "end": 9440,
                       "loc": {
                         "start": {
                           "line": 240,
@@ -20914,8 +21132,8 @@
                     },
                     "init": {
                       "type": "LogicalExpression",
-                      "start": 9372,
-                      "end": 9407,
+                      "start": 9443,
+                      "end": 9478,
                       "loc": {
                         "start": {
                           "line": 240,
@@ -20928,8 +21146,8 @@
                       },
                       "left": {
                         "type": "MemberExpression",
-                        "start": 9372,
-                        "end": 9383,
+                        "start": 9443,
+                        "end": 9454,
                         "loc": {
                           "start": {
                             "line": 240,
@@ -20942,8 +21160,8 @@
                         },
                         "object": {
                           "type": "Identifier",
-                          "start": 9372,
-                          "end": 9376,
+                          "start": 9443,
+                          "end": 9447,
                           "loc": {
                             "start": {
                               "line": 240,
@@ -20959,8 +21177,8 @@
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 9377,
-                          "end": 9383,
+                          "start": 9448,
+                          "end": 9454,
                           "loc": {
                             "start": {
                               "line": 240,
@@ -20979,8 +21197,8 @@
                       "operator": "||",
                       "right": {
                         "type": "MemberExpression",
-                        "start": 9387,
-                        "end": 9407,
+                        "start": 9458,
+                        "end": 9478,
                         "loc": {
                           "start": {
                             "line": 240,
@@ -20993,8 +21211,8 @@
                         },
                         "object": {
                           "type": "Identifier",
-                          "start": 9387,
-                          "end": 9393,
+                          "start": 9458,
+                          "end": 9464,
                           "loc": {
                             "start": {
                               "line": 240,
@@ -21010,8 +21228,8 @@
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 9394,
-                          "end": 9407,
+                          "start": 9465,
+                          "end": 9478,
                           "loc": {
                             "start": {
                               "line": 240,
@@ -21034,8 +21252,8 @@
               },
               {
                 "type": "IfStatement",
-                "start": 9409,
-                "end": 9543,
+                "start": 9480,
+                "end": 9614,
                 "loc": {
                   "start": {
                     "line": 241,
@@ -21048,8 +21266,8 @@
                 },
                 "test": {
                   "type": "BinaryExpression",
-                  "start": 9413,
-                  "end": 9434,
+                  "start": 9484,
+                  "end": 9505,
                   "loc": {
                     "start": {
                       "line": 241,
@@ -21062,8 +21280,8 @@
                   },
                   "left": {
                     "type": "MemberExpression",
-                    "start": 9413,
-                    "end": 9424,
+                    "start": 9484,
+                    "end": 9495,
                     "loc": {
                       "start": {
                         "line": 241,
@@ -21076,8 +21294,8 @@
                     },
                     "object": {
                       "type": "Identifier",
-                      "start": 9413,
-                      "end": 9417,
+                      "start": 9484,
+                      "end": 9488,
                       "loc": {
                         "start": {
                           "line": 241,
@@ -21093,8 +21311,8 @@
                     },
                     "property": {
                       "type": "Identifier",
-                      "start": 9418,
-                      "end": 9424,
+                      "start": 9489,
+                      "end": 9495,
                       "loc": {
                         "start": {
                           "line": 241,
@@ -21113,8 +21331,8 @@
                   "operator": "!==",
                   "right": {
                     "type": "BooleanLiteral",
-                    "start": 9429,
-                    "end": 9434,
+                    "start": 9500,
+                    "end": 9505,
                     "loc": {
                       "start": {
                         "line": 241,
@@ -21130,8 +21348,8 @@
                 },
                 "consequent": {
                   "type": "BlockStatement",
-                  "start": 9436,
-                  "end": 9543,
+                  "start": 9507,
+                  "end": 9614,
                   "loc": {
                     "start": {
                       "line": 241,
@@ -21145,8 +21363,8 @@
                   "body": [
                     {
                       "type": "ExpressionStatement",
-                      "start": 9440,
-                      "end": 9540,
+                      "start": 9511,
+                      "end": 9611,
                       "loc": {
                         "start": {
                           "line": 242,
@@ -21159,8 +21377,8 @@
                       },
                       "expression": {
                         "type": "CallExpression",
-                        "start": 9440,
-                        "end": 9540,
+                        "start": 9511,
+                        "end": 9611,
                         "loc": {
                           "start": {
                             "line": 242,
@@ -21173,8 +21391,8 @@
                         },
                         "callee": {
                           "type": "Identifier",
-                          "start": 9440,
-                          "end": 9449,
+                          "start": 9511,
+                          "end": 9520,
                           "loc": {
                             "start": {
                               "line": 242,
@@ -21191,8 +21409,8 @@
                         "arguments": [
                           {
                             "type": "Identifier",
-                            "start": 9450,
-                            "end": 9456,
+                            "start": 9521,
+                            "end": 9527,
                             "loc": {
                               "start": {
                                 "line": 242,
@@ -21208,8 +21426,8 @@
                           },
                           {
                             "type": "Identifier",
-                            "start": 9458,
-                            "end": 9462,
+                            "start": 9529,
+                            "end": 9533,
                             "loc": {
                               "start": {
                                 "line": 242,
@@ -21225,8 +21443,8 @@
                           },
                           {
                             "type": "StringLiteral",
-                            "start": 9464,
-                            "end": 9485,
+                            "start": 9535,
+                            "end": 9556,
                             "loc": {
                               "start": {
                                 "line": 242,
@@ -21245,8 +21463,8 @@
                           },
                           {
                             "type": "ObjectExpression",
-                            "start": 9487,
-                            "end": 9539,
+                            "start": 9558,
+                            "end": 9610,
                             "loc": {
                               "start": {
                                 "line": 242,
@@ -21260,8 +21478,8 @@
                             "properties": [
                               {
                                 "type": "ObjectProperty",
-                                "start": 9489,
-                                "end": 9504,
+                                "start": 9560,
+                                "end": 9575,
                                 "loc": {
                                   "start": {
                                     "line": 242,
@@ -21277,8 +21495,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 9489,
-                                  "end": 9493,
+                                  "start": 9560,
+                                  "end": 9564,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -21294,8 +21512,8 @@
                                 },
                                 "value": {
                                   "type": "MemberExpression",
-                                  "start": 9495,
-                                  "end": 9504,
+                                  "start": 9566,
+                                  "end": 9575,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -21308,8 +21526,8 @@
                                   },
                                   "object": {
                                     "type": "Identifier",
-                                    "start": 9495,
-                                    "end": 9499,
+                                    "start": 9566,
+                                    "end": 9570,
                                     "loc": {
                                       "start": {
                                         "line": 242,
@@ -21325,8 +21543,8 @@
                                   },
                                   "property": {
                                     "type": "Identifier",
-                                    "start": 9500,
-                                    "end": 9504,
+                                    "start": 9571,
+                                    "end": 9575,
                                     "loc": {
                                       "start": {
                                         "line": 242,
@@ -21345,8 +21563,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 9506,
-                                "end": 9521,
+                                "start": 9577,
+                                "end": 9592,
                                 "loc": {
                                   "start": {
                                     "line": 242,
@@ -21362,8 +21580,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 9506,
-                                  "end": 9510,
+                                  "start": 9577,
+                                  "end": 9581,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -21379,8 +21597,8 @@
                                 },
                                 "value": {
                                   "type": "MemberExpression",
-                                  "start": 9512,
-                                  "end": 9521,
+                                  "start": 9583,
+                                  "end": 9592,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -21393,8 +21611,8 @@
                                   },
                                   "object": {
                                     "type": "Identifier",
-                                    "start": 9512,
-                                    "end": 9516,
+                                    "start": 9583,
+                                    "end": 9587,
                                     "loc": {
                                       "start": {
                                         "line": 242,
@@ -21410,8 +21628,8 @@
                                   },
                                   "property": {
                                     "type": "Identifier",
-                                    "start": 9517,
-                                    "end": 9521,
+                                    "start": 9588,
+                                    "end": 9592,
                                     "loc": {
                                       "start": {
                                         "line": 242,
@@ -21430,8 +21648,8 @@
                               },
                               {
                                 "type": "ObjectProperty",
-                                "start": 9523,
-                                "end": 9537,
+                                "start": 9594,
+                                "end": 9608,
                                 "loc": {
                                   "start": {
                                     "line": 242,
@@ -21447,8 +21665,8 @@
                                 "computed": false,
                                 "key": {
                                   "type": "Identifier",
-                                  "start": 9523,
-                                  "end": 9529,
+                                  "start": 9594,
+                                  "end": 9600,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -21464,8 +21682,8 @@
                                 },
                                 "value": {
                                   "type": "Identifier",
-                                  "start": 9531,
-                                  "end": 9537,
+                                  "start": 9602,
+                                  "end": 9608,
                                   "loc": {
                                     "start": {
                                       "line": 242,
@@ -21492,22 +21710,22 @@
               },
               {
                 "type": "ForInStatement",
-                "start": 9546,
-                "end": 9925,
+                "start": 9617,
+                "end": 10104,
                 "loc": {
                   "start": {
                     "line": 245,
                     "column": 1
                   },
                   "end": {
-                    "line": 253,
+                    "line": 255,
                     "column": 2
                   }
                 },
                 "left": {
                   "type": "VariableDeclaration",
-                  "start": 9551,
-                  "end": 9563,
+                  "start": 9622,
+                  "end": 9634,
                   "loc": {
                     "start": {
                       "line": 245,
@@ -21521,8 +21739,8 @@
                   "declarations": [
                     {
                       "type": "VariableDeclarator",
-                      "start": 9555,
-                      "end": 9563,
+                      "start": 9626,
+                      "end": 9634,
                       "loc": {
                         "start": {
                           "line": 245,
@@ -21535,8 +21753,8 @@
                       },
                       "id": {
                         "type": "Identifier",
-                        "start": 9555,
-                        "end": 9563,
+                        "start": 9626,
+                        "end": 9634,
                         "loc": {
                           "start": {
                             "line": 245,
@@ -21557,8 +21775,8 @@
                 },
                 "right": {
                   "type": "MemberExpression",
-                  "start": 9567,
-                  "end": 9583,
+                  "start": 9638,
+                  "end": 9654,
                   "loc": {
                     "start": {
                       "line": 245,
@@ -21571,8 +21789,8 @@
                   },
                   "object": {
                     "type": "Identifier",
-                    "start": 9567,
-                    "end": 9575,
+                    "start": 9638,
+                    "end": 9646,
                     "loc": {
                       "start": {
                         "line": 245,
@@ -21588,8 +21806,8 @@
                   },
                   "property": {
                     "type": "Identifier",
-                    "start": 9576,
-                    "end": 9583,
+                    "start": 9647,
+                    "end": 9654,
                     "loc": {
                       "start": {
                         "line": 245,
@@ -21607,23 +21825,23 @@
                 },
                 "body": {
                   "type": "BlockStatement",
-                  "start": 9585,
-                  "end": 9925,
+                  "start": 9656,
+                  "end": 10104,
                   "loc": {
                     "start": {
                       "line": 245,
                       "column": 40
                     },
                     "end": {
-                      "line": 253,
+                      "line": 255,
                       "column": 2
                     }
                   },
                   "body": [
                     {
                       "type": "VariableDeclaration",
-                      "start": 9589,
-                      "end": 9628,
+                      "start": 9660,
+                      "end": 9699,
                       "loc": {
                         "start": {
                           "line": 246,
@@ -21637,8 +21855,8 @@
                       "declarations": [
                         {
                           "type": "VariableDeclarator",
-                          "start": 9593,
-                          "end": 9628,
+                          "start": 9664,
+                          "end": 9699,
                           "loc": {
                             "start": {
                               "line": 246,
@@ -21651,8 +21869,8 @@
                           },
                           "id": {
                             "type": "Identifier",
-                            "start": 9593,
-                            "end": 9599,
+                            "start": 9664,
+                            "end": 9670,
                             "loc": {
                               "start": {
                                 "line": 246,
@@ -21668,8 +21886,8 @@
                           },
                           "init": {
                             "type": "MemberExpression",
-                            "start": 9602,
-                            "end": 9628,
+                            "start": 9673,
+                            "end": 9699,
                             "loc": {
                               "start": {
                                 "line": 246,
@@ -21682,8 +21900,8 @@
                             },
                             "object": {
                               "type": "MemberExpression",
-                              "start": 9602,
-                              "end": 9618,
+                              "start": 9673,
+                              "end": 9689,
                               "loc": {
                                 "start": {
                                   "line": 246,
@@ -21696,8 +21914,8 @@
                               },
                               "object": {
                                 "type": "Identifier",
-                                "start": 9602,
-                                "end": 9610,
+                                "start": 9673,
+                                "end": 9681,
                                 "loc": {
                                   "start": {
                                     "line": 246,
@@ -21713,8 +21931,8 @@
                               },
                               "property": {
                                 "type": "Identifier",
-                                "start": 9611,
-                                "end": 9618,
+                                "start": 9682,
+                                "end": 9689,
                                 "loc": {
                                   "start": {
                                     "line": 246,
@@ -21732,8 +21950,8 @@
                             },
                             "property": {
                               "type": "Identifier",
-                              "start": 9619,
-                              "end": 9627,
+                              "start": 9690,
+                              "end": 9698,
                               "loc": {
                                 "start": {
                                   "line": 246,
@@ -21747,211 +21965,167 @@
                               },
                               "name": "playerID"
                             },
-                            "computed": true
-                          }
+                            "computed": true,
+                            "trailingComments": null
+                          },
+                          "trailingComments": null
                         }
                       ],
-                      "kind": "let"
+                      "kind": "let",
+                      "trailingComments": [
+                        {
+                          "type": "CommentLine",
+                          "value": " Environmental damage (no attacker) hits everyone; otherwise skip allies",
+                          "start": 9702,
+                          "end": 9776,
+                          "loc": {
+                            "start": {
+                              "line": 247,
+                              "column": 2
+                            },
+                            "end": {
+                              "line": 247,
+                              "column": 76
+                            }
+                          }
+                        }
+                      ]
                     },
                     {
                       "type": "IfStatement",
-                      "start": 9631,
-                      "end": 9749,
+                      "start": 9779,
+                      "end": 9928,
                       "loc": {
                         "start": {
-                          "line": 247,
+                          "line": 248,
                           "column": 2
                         },
                         "end": {
-                          "line": 249,
+                          "line": 251,
                           "column": 3
                         }
                       },
                       "test": {
                         "type": "LogicalExpression",
-                        "start": 9635,
-                        "end": 9730,
+                        "start": 9783,
+                        "end": 9909,
                         "loc": {
                           "start": {
-                            "line": 247,
+                            "line": 248,
                             "column": 6
                           },
                           "end": {
-                            "line": 247,
-                            "column": 101
+                            "line": 249,
+                            "column": 60
                           }
                         },
                         "left": {
                           "type": "LogicalExpression",
-                          "start": 9635,
-                          "end": 9700,
+                          "start": 9783,
+                          "end": 9845,
                           "loc": {
                             "start": {
-                              "line": 247,
+                              "line": 248,
                               "column": 6
                             },
                             "end": {
-                              "line": 247,
-                              "column": 71
+                              "line": 248,
+                              "column": 68
                             }
                           },
                           "left": {
                             "type": "LogicalExpression",
-                            "start": 9635,
-                            "end": 9679,
+                            "start": 9783,
+                            "end": 9815,
                             "loc": {
                               "start": {
-                                "line": 247,
+                                "line": 248,
                                 "column": 6
                               },
                               "end": {
-                                "line": 247,
-                                "column": 50
+                                "line": 248,
+                                "column": 38
                               }
                             },
                             "left": {
-                              "type": "BinaryExpression",
-                              "start": 9635,
-                              "end": 9664,
+                              "type": "MemberExpression",
+                              "start": 9783,
+                              "end": 9794,
                               "loc": {
                                 "start": {
-                                  "line": 247,
+                                  "line": 248,
                                   "column": 6
                                 },
                                 "end": {
-                                  "line": 247,
-                                  "column": 35
-                                }
-                              },
-                              "left": {
-                                "type": "MemberExpression",
-                                "start": 9635,
-                                "end": 9646,
-                                "loc": {
-                                  "start": {
-                                    "line": 247,
-                                    "column": 6
-                                  },
-                                  "end": {
-                                    "line": 247,
-                                    "column": 17
-                                  }
-                                },
-                                "object": {
-                                  "type": "Identifier",
-                                  "start": 9635,
-                                  "end": 9641,
-                                  "loc": {
-                                    "start": {
-                                      "line": 247,
-                                      "column": 6
-                                    },
-                                    "end": {
-                                      "line": 247,
-                                      "column": 12
-                                    },
-                                    "identifierName": "target"
-                                  },
-                                  "name": "target"
-                                },
-                                "property": {
-                                  "type": "Identifier",
-                                  "start": 9642,
-                                  "end": 9646,
-                                  "loc": {
-                                    "start": {
-                                      "line": 247,
-                                      "column": 13
-                                    },
-                                    "end": {
-                                      "line": 247,
-                                      "column": 17
-                                    },
-                                    "identifierName": "team"
-                                  },
-                                  "name": "team"
-                                },
-                                "computed": false
-                              },
-                              "operator": "===",
-                              "right": {
-                                "type": "MemberExpression",
-                                "start": 9651,
-                                "end": 9664,
-                                "loc": {
-                                  "start": {
-                                    "line": 247,
-                                    "column": 22
-                                  },
-                                  "end": {
-                                    "line": 247,
-                                    "column": 35
-                                  }
-                                },
-                                "object": {
-                                  "type": "Identifier",
-                                  "start": 9651,
-                                  "end": 9659,
-                                  "loc": {
-                                    "start": {
-                                      "line": 247,
-                                      "column": 22
-                                    },
-                                    "end": {
-                                      "line": 247,
-                                      "column": 30
-                                    },
-                                    "identifierName": "attacker"
-                                  },
-                                  "name": "attacker"
-                                },
-                                "property": {
-                                  "type": "Identifier",
-                                  "start": 9660,
-                                  "end": 9664,
-                                  "loc": {
-                                    "start": {
-                                      "line": 247,
-                                      "column": 31
-                                    },
-                                    "end": {
-                                      "line": 247,
-                                      "column": 35
-                                    },
-                                    "identifierName": "team"
-                                  },
-                                  "name": "team"
-                                },
-                                "computed": false
-                              }
-                            },
-                            "operator": "||",
-                            "right": {
-                              "type": "MemberExpression",
-                              "start": 9668,
-                              "end": 9679,
-                              "loc": {
-                                "start": {
-                                  "line": 247,
-                                  "column": 39
-                                },
-                                "end": {
-                                  "line": 247,
-                                  "column": 50
+                                  "line": 248,
+                                  "column": 17
                                 }
                               },
                               "object": {
                                 "type": "Identifier",
-                                "start": 9668,
-                                "end": 9674,
+                                "start": 9783,
+                                "end": 9789,
                                 "loc": {
                                   "start": {
-                                    "line": 247,
-                                    "column": 39
+                                    "line": 248,
+                                    "column": 6
                                   },
                                   "end": {
-                                    "line": 247,
-                                    "column": 45
+                                    "line": 248,
+                                    "column": 12
+                                  },
+                                  "identifierName": "target"
+                                },
+                                "name": "target",
+                                "leadingComments": null
+                              },
+                              "property": {
+                                "type": "Identifier",
+                                "start": 9790,
+                                "end": 9794,
+                                "loc": {
+                                  "start": {
+                                    "line": 248,
+                                    "column": 13
+                                  },
+                                  "end": {
+                                    "line": 248,
+                                    "column": 17
+                                  },
+                                  "identifierName": "dead"
+                                },
+                                "name": "dead"
+                              },
+                              "computed": false,
+                              "leadingComments": null
+                            },
+                            "operator": "||",
+                            "right": {
+                              "type": "MemberExpression",
+                              "start": 9798,
+                              "end": 9815,
+                              "loc": {
+                                "start": {
+                                  "line": 248,
+                                  "column": 21
+                                },
+                                "end": {
+                                  "line": 248,
+                                  "column": 38
+                                }
+                              },
+                              "object": {
+                                "type": "Identifier",
+                                "start": 9798,
+                                "end": 9804,
+                                "loc": {
+                                  "start": {
+                                    "line": 248,
+                                    "column": 21
+                                  },
+                                  "end": {
+                                    "line": 248,
+                                    "column": 27
                                   },
                                   "identifierName": "target"
                                 },
@@ -21959,187 +22133,326 @@
                               },
                               "property": {
                                 "type": "Identifier",
-                                "start": 9675,
-                                "end": 9679,
+                                "start": 9805,
+                                "end": 9815,
                                 "loc": {
                                   "start": {
-                                    "line": 247,
-                                    "column": 46
+                                    "line": 248,
+                                    "column": 28
                                   },
                                   "end": {
-                                    "line": 247,
-                                    "column": 50
+                                    "line": 248,
+                                    "column": 38
                                   },
-                                  "identifierName": "dead"
+                                  "identifierName": "spectating"
                                 },
-                                "name": "dead"
+                                "name": "spectating"
+                              },
+                              "computed": false
+                            },
+                            "leadingComments": null
+                          },
+                          "operator": "||",
+                          "right": {
+                            "type": "BinaryExpression",
+                            "start": 9819,
+                            "end": 9845,
+                            "loc": {
+                              "start": {
+                                "line": 248,
+                                "column": 42
+                              },
+                              "end": {
+                                "line": 248,
+                                "column": 68
+                              }
+                            },
+                            "left": {
+                              "type": "Identifier",
+                              "start": 9819,
+                              "end": 9827,
+                              "loc": {
+                                "start": {
+                                  "line": 248,
+                                  "column": 42
+                                },
+                                "end": {
+                                  "line": 248,
+                                  "column": 50
+                                },
+                                "identifierName": "playerID"
+                              },
+                              "name": "playerID"
+                            },
+                            "operator": "===",
+                            "right": {
+                              "type": "MemberExpression",
+                              "start": 9832,
+                              "end": 9845,
+                              "loc": {
+                                "start": {
+                                  "line": 248,
+                                  "column": 55
+                                },
+                                "end": {
+                                  "line": 248,
+                                  "column": 68
+                                }
+                              },
+                              "object": {
+                                "type": "Identifier",
+                                "start": 9832,
+                                "end": 9836,
+                                "loc": {
+                                  "start": {
+                                    "line": 248,
+                                    "column": 55
+                                  },
+                                  "end": {
+                                    "line": 248,
+                                    "column": 59
+                                  },
+                                  "identifierName": "data"
+                                },
+                                "name": "data"
+                              },
+                              "property": {
+                                "type": "Identifier",
+                                "start": 9837,
+                                "end": 9845,
+                                "loc": {
+                                  "start": {
+                                    "line": 248,
+                                    "column": 60
+                                  },
+                                  "end": {
+                                    "line": 248,
+                                    "column": 68
+                                  },
+                                  "identifierName": "excluded"
+                                },
+                                "name": "excluded"
                               },
                               "computed": false
                             }
                           },
-                          "operator": "||",
-                          "right": {
-                            "type": "MemberExpression",
-                            "start": 9683,
-                            "end": 9700,
-                            "loc": {
-                              "start": {
-                                "line": 247,
-                                "column": 54
-                              },
-                              "end": {
-                                "line": 247,
-                                "column": 71
-                              }
-                            },
-                            "object": {
-                              "type": "Identifier",
-                              "start": 9683,
-                              "end": 9689,
-                              "loc": {
-                                "start": {
-                                  "line": 247,
-                                  "column": 54
-                                },
-                                "end": {
-                                  "line": 247,
-                                  "column": 60
-                                },
-                                "identifierName": "target"
-                              },
-                              "name": "target"
-                            },
-                            "property": {
-                              "type": "Identifier",
-                              "start": 9690,
-                              "end": 9700,
-                              "loc": {
-                                "start": {
-                                  "line": 247,
-                                  "column": 61
-                                },
-                                "end": {
-                                  "line": 247,
-                                  "column": 71
-                                },
-                                "identifierName": "spectating"
-                              },
-                              "name": "spectating"
-                            },
-                            "computed": false
-                          }
+                          "leadingComments": null
                         },
                         "operator": "||",
                         "right": {
-                          "type": "BinaryExpression",
-                          "start": 9704,
-                          "end": 9730,
+                          "type": "LogicalExpression",
+                          "start": 9853,
+                          "end": 9908,
                           "loc": {
                             "start": {
-                              "line": 247,
-                              "column": 75
+                              "line": 249,
+                              "column": 4
                             },
                             "end": {
-                              "line": 247,
-                              "column": 101
+                              "line": 249,
+                              "column": 59
                             }
                           },
                           "left": {
-                            "type": "Identifier",
-                            "start": 9704,
-                            "end": 9712,
+                            "type": "BinaryExpression",
+                            "start": 9853,
+                            "end": 9875,
                             "loc": {
                               "start": {
-                                "line": 247,
-                                "column": 75
+                                "line": 249,
+                                "column": 4
                               },
                               "end": {
-                                "line": 247,
-                                "column": 83
-                              },
-                              "identifierName": "playerID"
-                            },
-                            "name": "playerID"
-                          },
-                          "operator": "===",
-                          "right": {
-                            "type": "MemberExpression",
-                            "start": 9717,
-                            "end": 9730,
-                            "loc": {
-                              "start": {
-                                "line": 247,
-                                "column": 88
-                              },
-                              "end": {
-                                "line": 247,
-                                "column": 101
+                                "line": 249,
+                                "column": 26
                               }
                             },
-                            "object": {
+                            "left": {
                               "type": "Identifier",
-                              "start": 9717,
-                              "end": 9721,
+                              "start": 9853,
+                              "end": 9861,
                               "loc": {
                                 "start": {
-                                  "line": 247,
-                                  "column": 88
+                                  "line": 249,
+                                  "column": 4
                                 },
                                 "end": {
-                                  "line": 247,
-                                  "column": 92
+                                  "line": 249,
+                                  "column": 12
                                 },
-                                "identifierName": "data"
+                                "identifierName": "attacker"
                               },
-                              "name": "data"
+                              "name": "attacker"
                             },
-                            "property": {
+                            "operator": "!==",
+                            "right": {
                               "type": "Identifier",
-                              "start": 9722,
-                              "end": 9730,
+                              "start": 9866,
+                              "end": 9875,
                               "loc": {
                                 "start": {
-                                  "line": 247,
-                                  "column": 93
+                                  "line": 249,
+                                  "column": 17
                                 },
                                 "end": {
-                                  "line": 247,
-                                  "column": 101
+                                  "line": 249,
+                                  "column": 26
                                 },
-                                "identifierName": "excluded"
+                                "identifierName": "undefined"
                               },
-                              "name": "excluded"
+                              "name": "undefined"
+                            }
+                          },
+                          "operator": "&&",
+                          "right": {
+                            "type": "BinaryExpression",
+                            "start": 9879,
+                            "end": 9908,
+                            "loc": {
+                              "start": {
+                                "line": 249,
+                                "column": 30
+                              },
+                              "end": {
+                                "line": 249,
+                                "column": 59
+                              }
                             },
-                            "computed": false
+                            "left": {
+                              "type": "MemberExpression",
+                              "start": 9879,
+                              "end": 9890,
+                              "loc": {
+                                "start": {
+                                  "line": 249,
+                                  "column": 30
+                                },
+                                "end": {
+                                  "line": 249,
+                                  "column": 41
+                                }
+                              },
+                              "object": {
+                                "type": "Identifier",
+                                "start": 9879,
+                                "end": 9885,
+                                "loc": {
+                                  "start": {
+                                    "line": 249,
+                                    "column": 30
+                                  },
+                                  "end": {
+                                    "line": 249,
+                                    "column": 36
+                                  },
+                                  "identifierName": "target"
+                                },
+                                "name": "target"
+                              },
+                              "property": {
+                                "type": "Identifier",
+                                "start": 9886,
+                                "end": 9890,
+                                "loc": {
+                                  "start": {
+                                    "line": 249,
+                                    "column": 37
+                                  },
+                                  "end": {
+                                    "line": 249,
+                                    "column": 41
+                                  },
+                                  "identifierName": "team"
+                                },
+                                "name": "team"
+                              },
+                              "computed": false
+                            },
+                            "operator": "===",
+                            "right": {
+                              "type": "MemberExpression",
+                              "start": 9895,
+                              "end": 9908,
+                              "loc": {
+                                "start": {
+                                  "line": 249,
+                                  "column": 46
+                                },
+                                "end": {
+                                  "line": 249,
+                                  "column": 59
+                                }
+                              },
+                              "object": {
+                                "type": "Identifier",
+                                "start": 9895,
+                                "end": 9903,
+                                "loc": {
+                                  "start": {
+                                    "line": 249,
+                                    "column": 46
+                                  },
+                                  "end": {
+                                    "line": 249,
+                                    "column": 54
+                                  },
+                                  "identifierName": "attacker"
+                                },
+                                "name": "attacker"
+                              },
+                              "property": {
+                                "type": "Identifier",
+                                "start": 9904,
+                                "end": 9908,
+                                "loc": {
+                                  "start": {
+                                    "line": 249,
+                                    "column": 55
+                                  },
+                                  "end": {
+                                    "line": 249,
+                                    "column": 59
+                                  },
+                                  "identifierName": "team"
+                                },
+                                "name": "team"
+                              },
+                              "computed": false
+                            }
+                          },
+                          "extra": {
+                            "parenthesized": true,
+                            "parenStart": 9852
                           }
-                        }
+                        },
+                        "leadingComments": null
                       },
                       "consequent": {
                         "type": "BlockStatement",
-                        "start": 9732,
-                        "end": 9749,
+                        "start": 9911,
+                        "end": 9928,
                         "loc": {
                           "start": {
-                            "line": 247,
-                            "column": 103
+                            "line": 249,
+                            "column": 62
                           },
                           "end": {
-                            "line": 249,
+                            "line": 251,
                             "column": 3
                           }
                         },
                         "body": [
                           {
                             "type": "ContinueStatement",
-                            "start": 9737,
-                            "end": 9745,
+                            "start": 9916,
+                            "end": 9924,
                             "loc": {
                               "start": {
-                                "line": 248,
+                                "line": 250,
                                 "column": 3
                               },
                               "end": {
-                                "line": 248,
+                                "line": 250,
                                 "column": 11
                               }
                             },
@@ -22148,61 +22461,79 @@
                         ],
                         "directives": []
                       },
-                      "alternate": null
+                      "alternate": null,
+                      "leadingComments": [
+                        {
+                          "type": "CommentLine",
+                          "value": " Environmental damage (no attacker) hits everyone; otherwise skip allies",
+                          "start": 9702,
+                          "end": 9776,
+                          "loc": {
+                            "start": {
+                              "line": 247,
+                              "column": 2
+                            },
+                            "end": {
+                              "line": 247,
+                              "column": 76
+                            }
+                          }
+                        }
+                      ]
                     },
                     {
                       "type": "IfStatement",
-                      "start": 9752,
-                      "end": 9922,
+                      "start": 9931,
+                      "end": 10101,
                       "loc": {
                         "start": {
-                          "line": 250,
+                          "line": 252,
                           "column": 2
                         },
                         "end": {
-                          "line": 252,
+                          "line": 254,
                           "column": 3
                         }
                       },
                       "test": {
                         "type": "BinaryExpression",
-                        "start": 9756,
-                        "end": 9827,
+                        "start": 9935,
+                        "end": 10006,
                         "loc": {
                           "start": {
-                            "line": 250,
+                            "line": 252,
                             "column": 6
                           },
                           "end": {
-                            "line": 250,
+                            "line": 252,
                             "column": 77
                           }
                         },
                         "left": {
                           "type": "CallExpression",
-                          "start": 9756,
-                          "end": 9817,
+                          "start": 9935,
+                          "end": 9996,
                           "loc": {
                             "start": {
-                              "line": 250,
+                              "line": 252,
                               "column": 6
                             },
                             "end": {
-                              "line": 250,
+                              "line": 252,
                               "column": 67
                             }
                           },
                           "callee": {
                             "type": "Identifier",
-                            "start": 9756,
-                            "end": 9771,
+                            "start": 9935,
+                            "end": 9950,
                             "loc": {
                               "start": {
-                                "line": 250,
+                                "line": 252,
                                 "column": 6
                               },
                               "end": {
-                                "line": 250,
+                                "line": 252,
                                 "column": 21
                               },
                               "identifierName": "distanceBetween"
@@ -22212,30 +22543,30 @@
                           "arguments": [
                             {
                               "type": "ObjectExpression",
-                              "start": 9772,
-                              "end": 9808,
+                              "start": 9951,
+                              "end": 9987,
                               "loc": {
                                 "start": {
-                                  "line": 250,
+                                  "line": 252,
                                   "column": 22
                                 },
                                 "end": {
-                                  "line": 250,
+                                  "line": 252,
                                   "column": 58
                                 }
                               },
                               "properties": [
                                 {
                                   "type": "ObjectProperty",
-                                  "start": 9774,
-                                  "end": 9789,
+                                  "start": 9953,
+                                  "end": 9968,
                                   "loc": {
                                     "start": {
-                                      "line": 250,
+                                      "line": 252,
                                       "column": 24
                                     },
                                     "end": {
-                                      "line": 250,
+                                      "line": 252,
                                       "column": 39
                                     }
                                   },
@@ -22244,15 +22575,15 @@
                                   "computed": false,
                                   "key": {
                                     "type": "Identifier",
-                                    "start": 9774,
-                                    "end": 9778,
+                                    "start": 9953,
+                                    "end": 9957,
                                     "loc": {
                                       "start": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 24
                                       },
                                       "end": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 28
                                       },
                                       "identifierName": "posX"
@@ -22261,29 +22592,29 @@
                                   },
                                   "value": {
                                     "type": "MemberExpression",
-                                    "start": 9780,
-                                    "end": 9789,
+                                    "start": 9959,
+                                    "end": 9968,
                                     "loc": {
                                       "start": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 30
                                       },
                                       "end": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 39
                                       }
                                     },
                                     "object": {
                                       "type": "Identifier",
-                                      "start": 9780,
-                                      "end": 9784,
+                                      "start": 9959,
+                                      "end": 9963,
                                       "loc": {
                                         "start": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 30
                                         },
                                         "end": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 34
                                         },
                                         "identifierName": "data"
@@ -22292,15 +22623,15 @@
                                     },
                                     "property": {
                                       "type": "Identifier",
-                                      "start": 9785,
-                                      "end": 9789,
+                                      "start": 9964,
+                                      "end": 9968,
                                       "loc": {
                                         "start": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 35
                                         },
                                         "end": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 39
                                         },
                                         "identifierName": "posX"
@@ -22312,15 +22643,15 @@
                                 },
                                 {
                                   "type": "ObjectProperty",
-                                  "start": 9791,
-                                  "end": 9806,
+                                  "start": 9970,
+                                  "end": 9985,
                                   "loc": {
                                     "start": {
-                                      "line": 250,
+                                      "line": 252,
                                       "column": 41
                                     },
                                     "end": {
-                                      "line": 250,
+                                      "line": 252,
                                       "column": 56
                                     }
                                   },
@@ -22329,15 +22660,15 @@
                                   "computed": false,
                                   "key": {
                                     "type": "Identifier",
-                                    "start": 9791,
-                                    "end": 9795,
+                                    "start": 9970,
+                                    "end": 9974,
                                     "loc": {
                                       "start": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 41
                                       },
                                       "end": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 45
                                       },
                                       "identifierName": "posY"
@@ -22346,29 +22677,29 @@
                                   },
                                   "value": {
                                     "type": "MemberExpression",
-                                    "start": 9797,
-                                    "end": 9806,
+                                    "start": 9976,
+                                    "end": 9985,
                                     "loc": {
                                       "start": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 47
                                       },
                                       "end": {
-                                        "line": 250,
+                                        "line": 252,
                                         "column": 56
                                       }
                                     },
                                     "object": {
                                       "type": "Identifier",
-                                      "start": 9797,
-                                      "end": 9801,
+                                      "start": 9976,
+                                      "end": 9980,
                                       "loc": {
                                         "start": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 47
                                         },
                                         "end": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 51
                                         },
                                         "identifierName": "data"
@@ -22377,15 +22708,15 @@
                                     },
                                     "property": {
                                       "type": "Identifier",
-                                      "start": 9802,
-                                      "end": 9806,
+                                      "start": 9981,
+                                      "end": 9985,
                                       "loc": {
                                         "start": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 52
                                         },
                                         "end": {
-                                          "line": 250,
+                                          "line": 252,
                                           "column": 56
                                         },
                                         "identifierName": "posY"
@@ -22399,15 +22730,15 @@
                             },
                             {
                               "type": "Identifier",
-                              "start": 9810,
-                              "end": 9816,
+                              "start": 9989,
+                              "end": 9995,
                               "loc": {
                                 "start": {
-                                  "line": 250,
+                                  "line": 252,
                                   "column": 60
                                 },
                                 "end": {
-                                  "line": 250,
+                                  "line": 252,
                                   "column": 66
                                 },
                                 "identifierName": "target"
@@ -22419,15 +22750,15 @@
                         "operator": "<=",
                         "right": {
                           "type": "Identifier",
-                          "start": 9821,
-                          "end": 9827,
+                          "start": 10000,
+                          "end": 10006,
                           "loc": {
                             "start": {
-                              "line": 250,
+                              "line": 252,
                               "column": 71
                             },
                             "end": {
-                              "line": 250,
+                              "line": 252,
                               "column": 77
                             },
                             "identifierName": "radius"
@@ -22437,58 +22768,58 @@
                       },
                       "consequent": {
                         "type": "BlockStatement",
-                        "start": 9829,
-                        "end": 9922,
+                        "start": 10008,
+                        "end": 10101,
                         "loc": {
                           "start": {
-                            "line": 250,
+                            "line": 252,
                             "column": 79
                           },
                           "end": {
-                            "line": 252,
+                            "line": 254,
                             "column": 3
                           }
                         },
                         "body": [
                           {
                             "type": "ExpressionStatement",
-                            "start": 9834,
-                            "end": 9918,
+                            "start": 10013,
+                            "end": 10097,
                             "loc": {
                               "start": {
-                                "line": 251,
+                                "line": 253,
                                 "column": 3
                               },
                               "end": {
-                                "line": 251,
+                                "line": 253,
                                 "column": 87
                               }
                             },
                             "expression": {
                               "type": "CallExpression",
-                              "start": 9834,
-                              "end": 9918,
+                              "start": 10013,
+                              "end": 10097,
                               "loc": {
                                 "start": {
-                                  "line": 251,
+                                  "line": 253,
                                   "column": 3
                                 },
                                 "end": {
-                                  "line": 251,
+                                  "line": 253,
                                   "column": 87
                                 }
                               },
                               "callee": {
                                 "type": "Identifier",
-                                "start": 9834,
-                                "end": 9840,
+                                "start": 10013,
+                                "end": 10019,
                                 "loc": {
                                   "start": {
-                                    "line": 251,
+                                    "line": 253,
                                     "column": 3
                                   },
                                   "end": {
-                                    "line": 251,
+                                    "line": 253,
                                     "column": 9
                                   },
                                   "identifierName": "damage"
@@ -22498,30 +22829,30 @@
                               "arguments": [
                                 {
                                   "type": "ObjectExpression",
-                                  "start": 9841,
-                                  "end": 9903,
+                                  "start": 10020,
+                                  "end": 10082,
                                   "loc": {
                                     "start": {
-                                      "line": 251,
+                                      "line": 253,
                                       "column": 10
                                     },
                                     "end": {
-                                      "line": 251,
+                                      "line": 253,
                                       "column": 72
                                     }
                                   },
                                   "properties": [
                                     {
                                       "type": "ObjectProperty",
-                                      "start": 9843,
-                                      "end": 9862,
+                                      "start": 10022,
+                                      "end": 10041,
                                       "loc": {
                                         "start": {
-                                          "line": 251,
+                                          "line": 253,
                                           "column": 12
                                         },
                                         "end": {
-                                          "line": 251,
+                                          "line": 253,
                                           "column": 31
                                         }
                                       },
@@ -22530,15 +22861,15 @@
                                       "computed": false,
                                       "key": {
                                         "type": "Identifier",
-                                        "start": 9843,
-                                        "end": 9849,
+                                        "start": 10022,
+                                        "end": 10028,
                                         "loc": {
                                           "start": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 12
                                           },
                                           "end": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 18
                                           },
                                           "identifierName": "damage"
@@ -22547,29 +22878,29 @@
                                       },
                                       "value": {
                                         "type": "MemberExpression",
-                                        "start": 9851,
-                                        "end": 9862,
+                                        "start": 10030,
+                                        "end": 10041,
                                         "loc": {
                                           "start": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 20
                                           },
                                           "end": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 31
                                           }
                                         },
                                         "object": {
                                           "type": "Identifier",
-                                          "start": 9851,
-                                          "end": 9855,
+                                          "start": 10030,
+                                          "end": 10034,
                                           "loc": {
                                             "start": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 20
                                             },
                                             "end": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 24
                                             },
                                             "identifierName": "data"
@@ -22578,15 +22909,15 @@
                                         },
                                         "property": {
                                           "type": "Identifier",
-                                          "start": 9856,
-                                          "end": 9862,
+                                          "start": 10035,
+                                          "end": 10041,
                                           "loc": {
                                             "start": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 25
                                             },
                                             "end": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 31
                                             },
                                             "identifierName": "damage"
@@ -22598,15 +22929,15 @@
                                     },
                                     {
                                       "type": "ObjectProperty",
-                                      "start": 9864,
-                                      "end": 9880,
+                                      "start": 10043,
+                                      "end": 10059,
                                       "loc": {
                                         "start": {
-                                          "line": 251,
+                                          "line": 253,
                                           "column": 33
                                         },
                                         "end": {
-                                          "line": 251,
+                                          "line": 253,
                                           "column": 49
                                         }
                                       },
@@ -22615,15 +22946,15 @@
                                       "computed": false,
                                       "key": {
                                         "type": "Identifier",
-                                        "start": 9864,
-                                        "end": 9870,
+                                        "start": 10043,
+                                        "end": 10049,
                                         "loc": {
                                           "start": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 33
                                           },
                                           "end": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 39
                                           },
                                           "identifierName": "player"
@@ -22632,15 +22963,15 @@
                                       },
                                       "value": {
                                         "type": "Identifier",
-                                        "start": 9872,
-                                        "end": 9880,
+                                        "start": 10051,
+                                        "end": 10059,
                                         "loc": {
                                           "start": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 41
                                           },
                                           "end": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 49
                                           },
                                           "identifierName": "playerID"
@@ -22650,15 +22981,15 @@
                                     },
                                     {
                                       "type": "ObjectProperty",
-                                      "start": 9882,
-                                      "end": 9901,
+                                      "start": 10061,
+                                      "end": 10080,
                                       "loc": {
                                         "start": {
-                                          "line": 251,
+                                          "line": 253,
                                           "column": 51
                                         },
                                         "end": {
-                                          "line": 251,
+                                          "line": 253,
                                           "column": 70
                                         }
                                       },
@@ -22667,15 +22998,15 @@
                                       "computed": false,
                                       "key": {
                                         "type": "Identifier",
-                                        "start": 9882,
-                                        "end": 9888,
+                                        "start": 10061,
+                                        "end": 10067,
                                         "loc": {
                                           "start": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 51
                                           },
                                           "end": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 57
                                           },
                                           "identifierName": "sentBy"
@@ -22684,29 +23015,29 @@
                                       },
                                       "value": {
                                         "type": "MemberExpression",
-                                        "start": 9890,
-                                        "end": 9901,
+                                        "start": 10069,
+                                        "end": 10080,
                                         "loc": {
                                           "start": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 59
                                           },
                                           "end": {
-                                            "line": 251,
+                                            "line": 253,
                                             "column": 70
                                           }
                                         },
                                         "object": {
                                           "type": "Identifier",
-                                          "start": 9890,
-                                          "end": 9894,
+                                          "start": 10069,
+                                          "end": 10073,
                                           "loc": {
                                             "start": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 59
                                             },
                                             "end": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 63
                                             },
                                             "identifierName": "data"
@@ -22715,15 +23046,15 @@
                                         },
                                         "property": {
                                           "type": "Identifier",
-                                          "start": 9895,
-                                          "end": 9901,
+                                          "start": 10074,
+                                          "end": 10080,
                                           "loc": {
                                             "start": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 64
                                             },
                                             "end": {
-                                              "line": 251,
+                                              "line": 253,
                                               "column": 70
                                             },
                                             "identifierName": "sentBy"
@@ -22737,15 +23068,15 @@
                                 },
                                 {
                                   "type": "Identifier",
-                                  "start": 9905,
-                                  "end": 9909,
+                                  "start": 10084,
+                                  "end": 10088,
                                   "loc": {
                                     "start": {
-                                      "line": 251,
+                                      "line": 253,
                                       "column": 74
                                     },
                                     "end": {
-                                      "line": 251,
+                                      "line": 253,
                                       "column": 78
                                     },
                                     "identifierName": "room"
@@ -22754,15 +23085,15 @@
                                 },
                                 {
                                   "type": "Identifier",
-                                  "start": 9911,
-                                  "end": 9917,
+                                  "start": 10090,
+                                  "end": 10096,
                                   "loc": {
                                     "start": {
-                                      "line": 251,
+                                      "line": 253,
                                       "column": 80
                                     },
                                     "end": {
-                                      "line": 251,
+                                      "line": 253,
                                       "column": 86
                                     },
                                     "identifierName": "socket"
@@ -23288,6 +23619,22 @@
         "end": {
           "line": 232,
           "column": 3
+        }
+      }
+    },
+    {
+      "type": "CommentLine",
+      "value": " Environmental damage (no attacker) hits everyone; otherwise skip allies",
+      "start": 9702,
+      "end": 9776,
+      "loc": {
+        "start": {
+          "line": 247,
+          "column": 2
+        },
+        "end": {
+          "line": 247,
+          "column": 76
         }
       }
     }
@@ -64886,85 +65233,7 @@
     },
     {
       "type": {
-        "label": "name",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null
-      },
-      "value": "thisRoom",
-      "start": 9284,
-      "end": 9292,
-      "loc": {
-        "start": {
-          "line": 235,
-          "column": 16
-        },
-        "end": {
-          "line": 235,
-          "column": 24
-        }
-      }
-    },
-    {
-      "type": {
-        "label": ".",
-        "beforeExpr": false,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null,
-        "updateContext": null
-      },
-      "start": 9292,
-      "end": 9293,
-      "loc": {
-        "start": {
-          "line": 235,
-          "column": 24
-        },
-        "end": {
-          "line": 235,
-          "column": 25
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "name",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null
-      },
-      "value": "players",
-      "start": 9293,
-      "end": 9300,
-      "loc": {
-        "start": {
-          "line": 235,
-          "column": 25
-        },
-        "end": {
-          "line": 235,
-          "column": 32
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "[",
+        "label": "(",
         "beforeExpr": true,
         "startsExpr": true,
         "rightAssociative": false,
@@ -64972,19 +65241,18 @@
         "isAssign": false,
         "prefix": false,
         "postfix": false,
-        "binop": null,
-        "updateContext": null
+        "binop": null
       },
-      "start": 9300,
-      "end": 9301,
+      "start": 9284,
+      "end": 9285,
       "loc": {
         "start": {
           "line": 235,
-          "column": 32
+          "column": 16
         },
         "end": {
           "line": 235,
-          "column": 33
+          "column": 17
         }
       }
     },
@@ -65001,16 +65269,16 @@
         "binop": null
       },
       "value": "data",
-      "start": 9301,
-      "end": 9305,
+      "start": 9285,
+      "end": 9289,
       "loc": {
         "start": {
           "line": 235,
-          "column": 33
+          "column": 17
         },
         "end": {
           "line": 235,
-          "column": 37
+          "column": 21
         }
       }
     },
@@ -65027,16 +65295,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9305,
-      "end": 9306,
+      "start": 9289,
+      "end": 9290,
       "loc": {
         "start": {
           "line": 235,
-          "column": 37
+          "column": 21
         },
         "end": {
           "line": 235,
-          "column": 38
+          "column": 22
         }
       }
     },
@@ -65053,23 +65321,101 @@
         "binop": null
       },
       "value": "sentBy",
-      "start": 9306,
-      "end": 9312,
+      "start": 9290,
+      "end": 9296,
       "loc": {
         "start": {
           "line": 235,
-          "column": 38
+          "column": 22
         },
         "end": {
           "line": 235,
-          "column": 44
+          "column": 28
         }
       }
     },
     {
       "type": {
-        "label": "]",
+        "label": "==/!=",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 6,
+        "updateContext": null
+      },
+      "value": "!==",
+      "start": 9297,
+      "end": 9300,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 29
+        },
+        "end": {
+          "line": 235,
+          "column": 32
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
         "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "undefined",
+      "start": 9301,
+      "end": 9310,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 33
+        },
+        "end": {
+          "line": 235,
+          "column": 42
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ")",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 9310,
+      "end": 9311,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 42
+        },
+        "end": {
+          "line": 235,
+          "column": 43
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "?",
+        "beforeExpr": true,
         "startsExpr": false,
         "rightAssociative": false,
         "isLoop": false,
@@ -65094,6 +65440,266 @@
     },
     {
       "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "thisRoom",
+      "start": 9314,
+      "end": 9322,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 46
+        },
+        "end": {
+          "line": 235,
+          "column": 54
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ".",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9322,
+      "end": 9323,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 54
+        },
+        "end": {
+          "line": 235,
+          "column": 55
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "players",
+      "start": 9323,
+      "end": 9330,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 55
+        },
+        "end": {
+          "line": 235,
+          "column": 62
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "[",
+        "beforeExpr": true,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9330,
+      "end": 9331,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 62
+        },
+        "end": {
+          "line": 235,
+          "column": 63
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "data",
+      "start": 9331,
+      "end": 9335,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 63
+        },
+        "end": {
+          "line": 235,
+          "column": 67
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ".",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9335,
+      "end": 9336,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 67
+        },
+        "end": {
+          "line": 235,
+          "column": 68
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "sentBy",
+      "start": 9336,
+      "end": 9342,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 68
+        },
+        "end": {
+          "line": 235,
+          "column": 74
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "]",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9342,
+      "end": 9343,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 74
+        },
+        "end": {
+          "line": 235,
+          "column": 75
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ":",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9344,
+      "end": 9345,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 76
+        },
+        "end": {
+          "line": 235,
+          "column": 77
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "undefined",
+      "start": 9346,
+      "end": 9355,
+      "loc": {
+        "start": {
+          "line": 235,
+          "column": 78
+        },
+        "end": {
+          "line": 235,
+          "column": 87
+        }
+      }
+    },
+    {
+      "type": {
         "label": "if",
         "keyword": "if",
         "beforeExpr": false,
@@ -65107,8 +65713,8 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 9315,
-      "end": 9317,
+      "start": 9357,
+      "end": 9359,
       "loc": {
         "start": {
           "line": 236,
@@ -65132,8 +65738,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9318,
-      "end": 9319,
+      "start": 9360,
+      "end": 9361,
       "loc": {
         "start": {
           "line": 236,
@@ -65157,9 +65763,9 @@
         "postfix": false,
         "binop": null
       },
-      "value": "attacker",
-      "start": 9319,
-      "end": 9327,
+      "value": "data",
+      "start": 9361,
+      "end": 9365,
       "loc": {
         "start": {
           "line": 236,
@@ -65167,7 +65773,165 @@
         },
         "end": {
           "line": 236,
-          "column": 13
+          "column": 9
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ".",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9365,
+      "end": 9366,
+      "loc": {
+        "start": {
+          "line": 236,
+          "column": 9
+        },
+        "end": {
+          "line": 236,
+          "column": 10
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "sentBy",
+      "start": 9366,
+      "end": 9372,
+      "loc": {
+        "start": {
+          "line": 236,
+          "column": 10
+        },
+        "end": {
+          "line": 236,
+          "column": 16
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "==/!=",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 6,
+        "updateContext": null
+      },
+      "value": "!==",
+      "start": 9373,
+      "end": 9376,
+      "loc": {
+        "start": {
+          "line": 236,
+          "column": 17
+        },
+        "end": {
+          "line": 236,
+          "column": 20
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "undefined",
+      "start": 9377,
+      "end": 9386,
+      "loc": {
+        "start": {
+          "line": 236,
+          "column": 21
+        },
+        "end": {
+          "line": 236,
+          "column": 30
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "&&",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 2,
+        "updateContext": null
+      },
+      "value": "&&",
+      "start": 9387,
+      "end": 9389,
+      "loc": {
+        "start": {
+          "line": 236,
+          "column": 31
+        },
+        "end": {
+          "line": 236,
+          "column": 33
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "attacker",
+      "start": 9390,
+      "end": 9398,
+      "loc": {
+        "start": {
+          "line": 236,
+          "column": 34
+        },
+        "end": {
+          "line": 236,
+          "column": 42
         }
       }
     },
@@ -65185,16 +65949,16 @@
         "updateContext": null
       },
       "value": "===",
-      "start": 9328,
-      "end": 9331,
+      "start": 9399,
+      "end": 9402,
       "loc": {
         "start": {
           "line": 236,
-          "column": 14
+          "column": 43
         },
         "end": {
           "line": 236,
-          "column": 17
+          "column": 46
         }
       }
     },
@@ -65211,16 +65975,16 @@
         "binop": null
       },
       "value": "undefined",
-      "start": 9332,
-      "end": 9341,
+      "start": 9403,
+      "end": 9412,
       "loc": {
         "start": {
           "line": 236,
-          "column": 18
+          "column": 47
         },
         "end": {
           "line": 236,
-          "column": 27
+          "column": 56
         }
       }
     },
@@ -65236,16 +66000,16 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9341,
-      "end": 9342,
+      "start": 9412,
+      "end": 9413,
       "loc": {
         "start": {
           "line": 236,
-          "column": 27
+          "column": 56
         },
         "end": {
           "line": 236,
-          "column": 28
+          "column": 57
         }
       }
     },
@@ -65261,16 +66025,16 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9343,
-      "end": 9344,
+      "start": 9414,
+      "end": 9415,
       "loc": {
         "start": {
           "line": 236,
-          "column": 29
+          "column": 58
         },
         "end": {
           "line": 236,
-          "column": 30
+          "column": 59
         }
       }
     },
@@ -65289,8 +66053,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 9347,
-      "end": 9353,
+      "start": 9418,
+      "end": 9424,
       "loc": {
         "start": {
           "line": 237,
@@ -65314,8 +66078,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9355,
-      "end": 9356,
+      "start": 9426,
+      "end": 9427,
       "loc": {
         "start": {
           "line": 238,
@@ -65342,8 +66106,8 @@
         "updateContext": null
       },
       "value": "let",
-      "start": 9359,
-      "end": 9362,
+      "start": 9430,
+      "end": 9433,
       "loc": {
         "start": {
           "line": 240,
@@ -65368,8 +66132,8 @@
         "binop": null
       },
       "value": "radius",
-      "start": 9363,
-      "end": 9369,
+      "start": 9434,
+      "end": 9440,
       "loc": {
         "start": {
           "line": 240,
@@ -65395,8 +66159,8 @@
         "updateContext": null
       },
       "value": "=",
-      "start": 9370,
-      "end": 9371,
+      "start": 9441,
+      "end": 9442,
       "loc": {
         "start": {
           "line": 240,
@@ -65421,8 +66185,8 @@
         "binop": null
       },
       "value": "data",
-      "start": 9372,
-      "end": 9376,
+      "start": 9443,
+      "end": 9447,
       "loc": {
         "start": {
           "line": 240,
@@ -65447,8 +66211,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9376,
-      "end": 9377,
+      "start": 9447,
+      "end": 9448,
       "loc": {
         "start": {
           "line": 240,
@@ -65473,8 +66237,8 @@
         "binop": null
       },
       "value": "radius",
-      "start": 9377,
-      "end": 9383,
+      "start": 9448,
+      "end": 9454,
       "loc": {
         "start": {
           "line": 240,
@@ -65500,8 +66264,8 @@
         "updateContext": null
       },
       "value": "||",
-      "start": 9384,
-      "end": 9386,
+      "start": 9455,
+      "end": 9457,
       "loc": {
         "start": {
           "line": 240,
@@ -65526,8 +66290,8 @@
         "binop": null
       },
       "value": "GLOBAL",
-      "start": 9387,
-      "end": 9393,
+      "start": 9458,
+      "end": 9464,
       "loc": {
         "start": {
           "line": 240,
@@ -65552,8 +66316,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9393,
-      "end": 9394,
+      "start": 9464,
+      "end": 9465,
       "loc": {
         "start": {
           "line": 240,
@@ -65578,8 +66342,8 @@
         "binop": null
       },
       "value": "SPLASH_RADIUS",
-      "start": 9394,
-      "end": 9407,
+      "start": 9465,
+      "end": 9478,
       "loc": {
         "start": {
           "line": 240,
@@ -65606,8 +66370,8 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 9409,
-      "end": 9411,
+      "start": 9480,
+      "end": 9482,
       "loc": {
         "start": {
           "line": 241,
@@ -65631,8 +66395,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9412,
-      "end": 9413,
+      "start": 9483,
+      "end": 9484,
       "loc": {
         "start": {
           "line": 241,
@@ -65657,8 +66421,8 @@
         "binop": null
       },
       "value": "data",
-      "start": 9413,
-      "end": 9417,
+      "start": 9484,
+      "end": 9488,
       "loc": {
         "start": {
           "line": 241,
@@ -65683,8 +66447,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9417,
-      "end": 9418,
+      "start": 9488,
+      "end": 9489,
       "loc": {
         "start": {
           "line": 241,
@@ -65709,8 +66473,8 @@
         "binop": null
       },
       "value": "effect",
-      "start": 9418,
-      "end": 9424,
+      "start": 9489,
+      "end": 9495,
       "loc": {
         "start": {
           "line": 241,
@@ -65736,8 +66500,8 @@
         "updateContext": null
       },
       "value": "!==",
-      "start": 9425,
-      "end": 9428,
+      "start": 9496,
+      "end": 9499,
       "loc": {
         "start": {
           "line": 241,
@@ -65764,8 +66528,8 @@
         "updateContext": null
       },
       "value": "false",
-      "start": 9429,
-      "end": 9434,
+      "start": 9500,
+      "end": 9505,
       "loc": {
         "start": {
           "line": 241,
@@ -65789,8 +66553,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9434,
-      "end": 9435,
+      "start": 9505,
+      "end": 9506,
       "loc": {
         "start": {
           "line": 241,
@@ -65814,8 +66578,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9436,
-      "end": 9437,
+      "start": 9507,
+      "end": 9508,
       "loc": {
         "start": {
           "line": 241,
@@ -65840,8 +66604,8 @@
         "binop": null
       },
       "value": "smartEmit",
-      "start": 9440,
-      "end": 9449,
+      "start": 9511,
+      "end": 9520,
       "loc": {
         "start": {
           "line": 242,
@@ -65865,8 +66629,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9449,
-      "end": 9450,
+      "start": 9520,
+      "end": 9521,
       "loc": {
         "start": {
           "line": 242,
@@ -65891,8 +66655,8 @@
         "binop": null
       },
       "value": "socket",
-      "start": 9450,
-      "end": 9456,
+      "start": 9521,
+      "end": 9527,
       "loc": {
         "start": {
           "line": 242,
@@ -65917,8 +66681,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9456,
-      "end": 9457,
+      "start": 9527,
+      "end": 9528,
       "loc": {
         "start": {
           "line": 242,
@@ -65943,8 +66707,8 @@
         "binop": null
       },
       "value": "room",
-      "start": 9458,
-      "end": 9462,
+      "start": 9529,
+      "end": 9533,
       "loc": {
         "start": {
           "line": 242,
@@ -65969,8 +66733,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9462,
-      "end": 9463,
+      "start": 9533,
+      "end": 9534,
       "loc": {
         "start": {
           "line": 242,
@@ -65996,8 +66760,8 @@
         "updateContext": null
       },
       "value": "serverSendExplosion",
-      "start": 9464,
-      "end": 9485,
+      "start": 9535,
+      "end": 9556,
       "loc": {
         "start": {
           "line": 242,
@@ -66022,8 +66786,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9485,
-      "end": 9486,
+      "start": 9556,
+      "end": 9557,
       "loc": {
         "start": {
           "line": 242,
@@ -66047,8 +66811,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9487,
-      "end": 9488,
+      "start": 9558,
+      "end": 9559,
       "loc": {
         "start": {
           "line": 242,
@@ -66073,8 +66837,8 @@
         "binop": null
       },
       "value": "posX",
-      "start": 9489,
-      "end": 9493,
+      "start": 9560,
+      "end": 9564,
       "loc": {
         "start": {
           "line": 242,
@@ -66099,8 +66863,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9493,
-      "end": 9494,
+      "start": 9564,
+      "end": 9565,
       "loc": {
         "start": {
           "line": 242,
@@ -66125,8 +66889,8 @@
         "binop": null
       },
       "value": "data",
-      "start": 9495,
-      "end": 9499,
+      "start": 9566,
+      "end": 9570,
       "loc": {
         "start": {
           "line": 242,
@@ -66151,8 +66915,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9499,
-      "end": 9500,
+      "start": 9570,
+      "end": 9571,
       "loc": {
         "start": {
           "line": 242,
@@ -66177,8 +66941,8 @@
         "binop": null
       },
       "value": "posX",
-      "start": 9500,
-      "end": 9504,
+      "start": 9571,
+      "end": 9575,
       "loc": {
         "start": {
           "line": 242,
@@ -66203,8 +66967,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9504,
-      "end": 9505,
+      "start": 9575,
+      "end": 9576,
       "loc": {
         "start": {
           "line": 242,
@@ -66229,8 +66993,8 @@
         "binop": null
       },
       "value": "posY",
-      "start": 9506,
-      "end": 9510,
+      "start": 9577,
+      "end": 9581,
       "loc": {
         "start": {
           "line": 242,
@@ -66255,8 +67019,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9510,
-      "end": 9511,
+      "start": 9581,
+      "end": 9582,
       "loc": {
         "start": {
           "line": 242,
@@ -66281,8 +67045,8 @@
         "binop": null
       },
       "value": "data",
-      "start": 9512,
-      "end": 9516,
+      "start": 9583,
+      "end": 9587,
       "loc": {
         "start": {
           "line": 242,
@@ -66307,8 +67071,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9516,
-      "end": 9517,
+      "start": 9587,
+      "end": 9588,
       "loc": {
         "start": {
           "line": 242,
@@ -66333,8 +67097,8 @@
         "binop": null
       },
       "value": "posY",
-      "start": 9517,
-      "end": 9521,
+      "start": 9588,
+      "end": 9592,
       "loc": {
         "start": {
           "line": 242,
@@ -66359,8 +67123,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9521,
-      "end": 9522,
+      "start": 9592,
+      "end": 9593,
       "loc": {
         "start": {
           "line": 242,
@@ -66385,8 +67149,8 @@
         "binop": null
       },
       "value": "radius",
-      "start": 9523,
-      "end": 9529,
+      "start": 9594,
+      "end": 9600,
       "loc": {
         "start": {
           "line": 242,
@@ -66411,8 +67175,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9529,
-      "end": 9530,
+      "start": 9600,
+      "end": 9601,
       "loc": {
         "start": {
           "line": 242,
@@ -66437,8 +67201,8 @@
         "binop": null
       },
       "value": "radius",
-      "start": 9531,
-      "end": 9537,
+      "start": 9602,
+      "end": 9608,
       "loc": {
         "start": {
           "line": 242,
@@ -66462,8 +67226,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9538,
-      "end": 9539,
+      "start": 9609,
+      "end": 9610,
       "loc": {
         "start": {
           "line": 242,
@@ -66487,8 +67251,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9539,
-      "end": 9540,
+      "start": 9610,
+      "end": 9611,
       "loc": {
         "start": {
           "line": 242,
@@ -66512,8 +67276,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9542,
-      "end": 9543,
+      "start": 9613,
+      "end": 9614,
       "loc": {
         "start": {
           "line": 243,
@@ -66540,8 +67304,8 @@
         "updateContext": null
       },
       "value": "for",
-      "start": 9546,
-      "end": 9549,
+      "start": 9617,
+      "end": 9620,
       "loc": {
         "start": {
           "line": 245,
@@ -66565,8 +67329,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9550,
-      "end": 9551,
+      "start": 9621,
+      "end": 9622,
       "loc": {
         "start": {
           "line": 245,
@@ -66593,8 +67357,8 @@
         "updateContext": null
       },
       "value": "let",
-      "start": 9551,
-      "end": 9554,
+      "start": 9622,
+      "end": 9625,
       "loc": {
         "start": {
           "line": 245,
@@ -66619,8 +67383,8 @@
         "binop": null
       },
       "value": "playerID",
-      "start": 9555,
-      "end": 9563,
+      "start": 9626,
+      "end": 9634,
       "loc": {
         "start": {
           "line": 245,
@@ -66647,8 +67411,8 @@
         "updateContext": null
       },
       "value": "in",
-      "start": 9564,
-      "end": 9566,
+      "start": 9635,
+      "end": 9637,
       "loc": {
         "start": {
           "line": 245,
@@ -66673,8 +67437,8 @@
         "binop": null
       },
       "value": "thisRoom",
-      "start": 9567,
-      "end": 9575,
+      "start": 9638,
+      "end": 9646,
       "loc": {
         "start": {
           "line": 245,
@@ -66699,8 +67463,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9575,
-      "end": 9576,
+      "start": 9646,
+      "end": 9647,
       "loc": {
         "start": {
           "line": 245,
@@ -66725,8 +67489,8 @@
         "binop": null
       },
       "value": "players",
-      "start": 9576,
-      "end": 9583,
+      "start": 9647,
+      "end": 9654,
       "loc": {
         "start": {
           "line": 245,
@@ -66750,8 +67514,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9583,
-      "end": 9584,
+      "start": 9654,
+      "end": 9655,
       "loc": {
         "start": {
           "line": 245,
@@ -66775,8 +67539,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9585,
-      "end": 9586,
+      "start": 9656,
+      "end": 9657,
       "loc": {
         "start": {
           "line": 245,
@@ -66803,8 +67567,8 @@
         "updateContext": null
       },
       "value": "let",
-      "start": 9589,
-      "end": 9592,
+      "start": 9660,
+      "end": 9663,
       "loc": {
         "start": {
           "line": 246,
@@ -66829,8 +67593,8 @@
         "binop": null
       },
       "value": "target",
-      "start": 9593,
-      "end": 9599,
+      "start": 9664,
+      "end": 9670,
       "loc": {
         "start": {
           "line": 246,
@@ -66856,8 +67620,8 @@
         "updateContext": null
       },
       "value": "=",
-      "start": 9600,
-      "end": 9601,
+      "start": 9671,
+      "end": 9672,
       "loc": {
         "start": {
           "line": 246,
@@ -66882,8 +67646,8 @@
         "binop": null
       },
       "value": "thisRoom",
-      "start": 9602,
-      "end": 9610,
+      "start": 9673,
+      "end": 9681,
       "loc": {
         "start": {
           "line": 246,
@@ -66908,8 +67672,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9610,
-      "end": 9611,
+      "start": 9681,
+      "end": 9682,
       "loc": {
         "start": {
           "line": 246,
@@ -66934,8 +67698,8 @@
         "binop": null
       },
       "value": "players",
-      "start": 9611,
-      "end": 9618,
+      "start": 9682,
+      "end": 9689,
       "loc": {
         "start": {
           "line": 246,
@@ -66960,8 +67724,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9618,
-      "end": 9619,
+      "start": 9689,
+      "end": 9690,
       "loc": {
         "start": {
           "line": 246,
@@ -66986,8 +67750,8 @@
         "binop": null
       },
       "value": "playerID",
-      "start": 9619,
-      "end": 9627,
+      "start": 9690,
+      "end": 9698,
       "loc": {
         "start": {
           "line": 246,
@@ -67012,8 +67776,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9627,
-      "end": 9628,
+      "start": 9698,
+      "end": 9699,
       "loc": {
         "start": {
           "line": 246,
@@ -67022,6 +67786,22 @@
         "end": {
           "line": 246,
           "column": 41
+        }
+      }
+    },
+    {
+      "type": "CommentLine",
+      "value": " Environmental damage (no attacker) hits everyone; otherwise skip allies",
+      "start": 9702,
+      "end": 9776,
+      "loc": {
+        "start": {
+          "line": 247,
+          "column": 2
+        },
+        "end": {
+          "line": 247,
+          "column": 76
         }
       }
     },
@@ -67040,15 +67820,15 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 9631,
-      "end": 9633,
+      "start": 9779,
+      "end": 9781,
       "loc": {
         "start": {
-          "line": 247,
+          "line": 248,
           "column": 2
         },
         "end": {
-          "line": 247,
+          "line": 248,
           "column": 4
         }
       }
@@ -67065,15 +67845,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9634,
-      "end": 9635,
+      "start": 9782,
+      "end": 9783,
       "loc": {
         "start": {
-          "line": 247,
+          "line": 248,
           "column": 5
         },
         "end": {
-          "line": 247,
+          "line": 248,
           "column": 6
         }
       }
@@ -67091,15 +67871,15 @@
         "binop": null
       },
       "value": "target",
-      "start": 9635,
-      "end": 9641,
+      "start": 9783,
+      "end": 9789,
       "loc": {
         "start": {
-          "line": 247,
+          "line": 248,
           "column": 6
         },
         "end": {
-          "line": 247,
+          "line": 248,
           "column": 12
         }
       }
@@ -67117,226 +67897,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9641,
-      "end": 9642,
+      "start": 9789,
+      "end": 9790,
       "loc": {
         "start": {
-          "line": 247,
+          "line": 248,
           "column": 12
         },
         "end": {
-          "line": 247,
+          "line": 248,
           "column": 13
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "name",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null
-      },
-      "value": "team",
-      "start": 9642,
-      "end": 9646,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 13
-        },
-        "end": {
-          "line": 247,
-          "column": 17
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "==/!=",
-        "beforeExpr": true,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": 6,
-        "updateContext": null
-      },
-      "value": "===",
-      "start": 9647,
-      "end": 9650,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 18
-        },
-        "end": {
-          "line": 247,
-          "column": 21
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "name",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null
-      },
-      "value": "attacker",
-      "start": 9651,
-      "end": 9659,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 22
-        },
-        "end": {
-          "line": 247,
-          "column": 30
-        }
-      }
-    },
-    {
-      "type": {
-        "label": ".",
-        "beforeExpr": false,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null,
-        "updateContext": null
-      },
-      "start": 9659,
-      "end": 9660,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 30
-        },
-        "end": {
-          "line": 247,
-          "column": 31
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "name",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null
-      },
-      "value": "team",
-      "start": 9660,
-      "end": 9664,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 31
-        },
-        "end": {
-          "line": 247,
-          "column": 35
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "||",
-        "beforeExpr": true,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": 1,
-        "updateContext": null
-      },
-      "value": "||",
-      "start": 9665,
-      "end": 9667,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 36
-        },
-        "end": {
-          "line": 247,
-          "column": 38
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "name",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null
-      },
-      "value": "target",
-      "start": 9668,
-      "end": 9674,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 39
-        },
-        "end": {
-          "line": 247,
-          "column": 45
-        }
-      }
-    },
-    {
-      "type": {
-        "label": ".",
-        "beforeExpr": false,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null,
-        "updateContext": null
-      },
-      "start": 9674,
-      "end": 9675,
-      "loc": {
-        "start": {
-          "line": 247,
-          "column": 45
-        },
-        "end": {
-          "line": 247,
-          "column": 46
         }
       }
     },
@@ -67353,16 +67923,16 @@
         "binop": null
       },
       "value": "dead",
-      "start": 9675,
-      "end": 9679,
+      "start": 9790,
+      "end": 9794,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 46
+          "line": 248,
+          "column": 13
         },
         "end": {
-          "line": 247,
-          "column": 50
+          "line": 248,
+          "column": 17
         }
       }
     },
@@ -67380,16 +67950,16 @@
         "updateContext": null
       },
       "value": "||",
-      "start": 9680,
-      "end": 9682,
+      "start": 9795,
+      "end": 9797,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 51
+          "line": 248,
+          "column": 18
         },
         "end": {
-          "line": 247,
-          "column": 53
+          "line": 248,
+          "column": 20
         }
       }
     },
@@ -67406,16 +67976,16 @@
         "binop": null
       },
       "value": "target",
-      "start": 9683,
-      "end": 9689,
+      "start": 9798,
+      "end": 9804,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 54
+          "line": 248,
+          "column": 21
         },
         "end": {
-          "line": 247,
-          "column": 60
+          "line": 248,
+          "column": 27
         }
       }
     },
@@ -67432,16 +68002,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9689,
-      "end": 9690,
+      "start": 9804,
+      "end": 9805,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 60
+          "line": 248,
+          "column": 27
         },
         "end": {
-          "line": 247,
-          "column": 61
+          "line": 248,
+          "column": 28
         }
       }
     },
@@ -67458,16 +68028,16 @@
         "binop": null
       },
       "value": "spectating",
-      "start": 9690,
-      "end": 9700,
+      "start": 9805,
+      "end": 9815,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 61
+          "line": 248,
+          "column": 28
         },
         "end": {
-          "line": 247,
-          "column": 71
+          "line": 248,
+          "column": 38
         }
       }
     },
@@ -67485,16 +68055,16 @@
         "updateContext": null
       },
       "value": "||",
-      "start": 9701,
-      "end": 9703,
+      "start": 9816,
+      "end": 9818,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 72
+          "line": 248,
+          "column": 39
         },
         "end": {
-          "line": 247,
-          "column": 74
+          "line": 248,
+          "column": 41
         }
       }
     },
@@ -67511,16 +68081,16 @@
         "binop": null
       },
       "value": "playerID",
-      "start": 9704,
-      "end": 9712,
+      "start": 9819,
+      "end": 9827,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 75
+          "line": 248,
+          "column": 42
         },
         "end": {
-          "line": 247,
-          "column": 83
+          "line": 248,
+          "column": 50
         }
       }
     },
@@ -67538,16 +68108,16 @@
         "updateContext": null
       },
       "value": "===",
-      "start": 9713,
-      "end": 9716,
+      "start": 9828,
+      "end": 9831,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 84
+          "line": 248,
+          "column": 51
         },
         "end": {
-          "line": 247,
-          "column": 87
+          "line": 248,
+          "column": 54
         }
       }
     },
@@ -67564,16 +68134,16 @@
         "binop": null
       },
       "value": "data",
-      "start": 9717,
-      "end": 9721,
+      "start": 9832,
+      "end": 9836,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 88
+          "line": 248,
+          "column": 55
         },
         "end": {
-          "line": 247,
-          "column": 92
+          "line": 248,
+          "column": 59
         }
       }
     },
@@ -67590,16 +68160,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9721,
-      "end": 9722,
+      "start": 9836,
+      "end": 9837,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 92
+          "line": 248,
+          "column": 59
         },
         "end": {
-          "line": 247,
-          "column": 93
+          "line": 248,
+          "column": 60
         }
       }
     },
@@ -67616,16 +68186,357 @@
         "binop": null
       },
       "value": "excluded",
-      "start": 9722,
-      "end": 9730,
+      "start": 9837,
+      "end": 9845,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 93
+          "line": 248,
+          "column": 60
         },
         "end": {
-          "line": 247,
-          "column": 101
+          "line": 248,
+          "column": 68
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "||",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 1,
+        "updateContext": null
+      },
+      "value": "||",
+      "start": 9846,
+      "end": 9848,
+      "loc": {
+        "start": {
+          "line": 248,
+          "column": 69
+        },
+        "end": {
+          "line": 248,
+          "column": 71
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "(",
+        "beforeExpr": true,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 9852,
+      "end": 9853,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 3
+        },
+        "end": {
+          "line": 249,
+          "column": 4
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "attacker",
+      "start": 9853,
+      "end": 9861,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 4
+        },
+        "end": {
+          "line": 249,
+          "column": 12
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "==/!=",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 6,
+        "updateContext": null
+      },
+      "value": "!==",
+      "start": 9862,
+      "end": 9865,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 13
+        },
+        "end": {
+          "line": 249,
+          "column": 16
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "undefined",
+      "start": 9866,
+      "end": 9875,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 17
+        },
+        "end": {
+          "line": 249,
+          "column": 26
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "&&",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 2,
+        "updateContext": null
+      },
+      "value": "&&",
+      "start": 9876,
+      "end": 9878,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 27
+        },
+        "end": {
+          "line": 249,
+          "column": 29
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "target",
+      "start": 9879,
+      "end": 9885,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 30
+        },
+        "end": {
+          "line": 249,
+          "column": 36
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ".",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9885,
+      "end": 9886,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 36
+        },
+        "end": {
+          "line": 249,
+          "column": 37
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "team",
+      "start": 9886,
+      "end": 9890,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 37
+        },
+        "end": {
+          "line": 249,
+          "column": 41
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "==/!=",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 6,
+        "updateContext": null
+      },
+      "value": "===",
+      "start": 9891,
+      "end": 9894,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 42
+        },
+        "end": {
+          "line": 249,
+          "column": 45
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "attacker",
+      "start": 9895,
+      "end": 9903,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 46
+        },
+        "end": {
+          "line": 249,
+          "column": 54
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ".",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 9903,
+      "end": 9904,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 54
+        },
+        "end": {
+          "line": 249,
+          "column": 55
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "team",
+      "start": 9904,
+      "end": 9908,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 55
+        },
+        "end": {
+          "line": 249,
+          "column": 59
         }
       }
     },
@@ -67641,16 +68552,41 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9730,
-      "end": 9731,
+      "start": 9908,
+      "end": 9909,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 101
+          "line": 249,
+          "column": 59
         },
         "end": {
-          "line": 247,
-          "column": 102
+          "line": 249,
+          "column": 60
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ")",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 9909,
+      "end": 9910,
+      "loc": {
+        "start": {
+          "line": 249,
+          "column": 60
+        },
+        "end": {
+          "line": 249,
+          "column": 61
         }
       }
     },
@@ -67666,16 +68602,16 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9732,
-      "end": 9733,
+      "start": 9911,
+      "end": 9912,
       "loc": {
         "start": {
-          "line": 247,
-          "column": 103
+          "line": 249,
+          "column": 62
         },
         "end": {
-          "line": 247,
-          "column": 104
+          "line": 249,
+          "column": 63
         }
       }
     },
@@ -67694,15 +68630,15 @@
         "updateContext": null
       },
       "value": "continue",
-      "start": 9737,
-      "end": 9745,
+      "start": 9916,
+      "end": 9924,
       "loc": {
         "start": {
-          "line": 248,
+          "line": 250,
           "column": 3
         },
         "end": {
-          "line": 248,
+          "line": 250,
           "column": 11
         }
       }
@@ -67719,15 +68655,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9748,
-      "end": 9749,
+      "start": 9927,
+      "end": 9928,
       "loc": {
         "start": {
-          "line": 249,
+          "line": 251,
           "column": 2
         },
         "end": {
-          "line": 249,
+          "line": 251,
           "column": 3
         }
       }
@@ -67747,15 +68683,15 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 9752,
-      "end": 9754,
+      "start": 9931,
+      "end": 9933,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 2
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 4
         }
       }
@@ -67772,15 +68708,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9755,
-      "end": 9756,
+      "start": 9934,
+      "end": 9935,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 5
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 6
         }
       }
@@ -67798,15 +68734,15 @@
         "binop": null
       },
       "value": "distanceBetween",
-      "start": 9756,
-      "end": 9771,
+      "start": 9935,
+      "end": 9950,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 6
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 21
         }
       }
@@ -67823,15 +68759,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9771,
-      "end": 9772,
+      "start": 9950,
+      "end": 9951,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 21
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 22
         }
       }
@@ -67848,15 +68784,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9772,
-      "end": 9773,
+      "start": 9951,
+      "end": 9952,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 22
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 23
         }
       }
@@ -67874,15 +68810,15 @@
         "binop": null
       },
       "value": "posX",
-      "start": 9774,
-      "end": 9778,
+      "start": 9953,
+      "end": 9957,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 24
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 28
         }
       }
@@ -67900,15 +68836,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9778,
-      "end": 9779,
+      "start": 9957,
+      "end": 9958,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 28
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 29
         }
       }
@@ -67926,15 +68862,15 @@
         "binop": null
       },
       "value": "data",
-      "start": 9780,
-      "end": 9784,
+      "start": 9959,
+      "end": 9963,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 30
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 34
         }
       }
@@ -67952,15 +68888,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9784,
-      "end": 9785,
+      "start": 9963,
+      "end": 9964,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 34
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 35
         }
       }
@@ -67978,15 +68914,15 @@
         "binop": null
       },
       "value": "posX",
-      "start": 9785,
-      "end": 9789,
+      "start": 9964,
+      "end": 9968,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 35
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 39
         }
       }
@@ -68004,15 +68940,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9789,
-      "end": 9790,
+      "start": 9968,
+      "end": 9969,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 39
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 40
         }
       }
@@ -68030,15 +68966,15 @@
         "binop": null
       },
       "value": "posY",
-      "start": 9791,
-      "end": 9795,
+      "start": 9970,
+      "end": 9974,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 41
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 45
         }
       }
@@ -68056,15 +68992,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9795,
-      "end": 9796,
+      "start": 9974,
+      "end": 9975,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 45
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 46
         }
       }
@@ -68082,15 +69018,15 @@
         "binop": null
       },
       "value": "data",
-      "start": 9797,
-      "end": 9801,
+      "start": 9976,
+      "end": 9980,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 47
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 51
         }
       }
@@ -68108,15 +69044,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9801,
-      "end": 9802,
+      "start": 9980,
+      "end": 9981,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 51
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 52
         }
       }
@@ -68134,15 +69070,15 @@
         "binop": null
       },
       "value": "posY",
-      "start": 9802,
-      "end": 9806,
+      "start": 9981,
+      "end": 9985,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 52
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 56
         }
       }
@@ -68159,15 +69095,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9807,
-      "end": 9808,
+      "start": 9986,
+      "end": 9987,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 57
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 58
         }
       }
@@ -68185,15 +69121,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9808,
-      "end": 9809,
+      "start": 9987,
+      "end": 9988,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 58
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 59
         }
       }
@@ -68211,15 +69147,15 @@
         "binop": null
       },
       "value": "target",
-      "start": 9810,
-      "end": 9816,
+      "start": 9989,
+      "end": 9995,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 60
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 66
         }
       }
@@ -68236,15 +69172,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9816,
-      "end": 9817,
+      "start": 9995,
+      "end": 9996,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 66
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 67
         }
       }
@@ -68263,15 +69199,15 @@
         "updateContext": null
       },
       "value": "<=",
-      "start": 9818,
-      "end": 9820,
+      "start": 9997,
+      "end": 9999,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 68
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 70
         }
       }
@@ -68289,15 +69225,15 @@
         "binop": null
       },
       "value": "radius",
-      "start": 9821,
-      "end": 9827,
+      "start": 10000,
+      "end": 10006,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 71
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 77
         }
       }
@@ -68314,15 +69250,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9827,
-      "end": 9828,
+      "start": 10006,
+      "end": 10007,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 77
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 78
         }
       }
@@ -68339,15 +69275,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9829,
-      "end": 9830,
+      "start": 10008,
+      "end": 10009,
       "loc": {
         "start": {
-          "line": 250,
+          "line": 252,
           "column": 79
         },
         "end": {
-          "line": 250,
+          "line": 252,
           "column": 80
         }
       }
@@ -68365,15 +69301,15 @@
         "binop": null
       },
       "value": "damage",
-      "start": 9834,
-      "end": 9840,
+      "start": 10013,
+      "end": 10019,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 3
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 9
         }
       }
@@ -68390,15 +69326,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9840,
-      "end": 9841,
+      "start": 10019,
+      "end": 10020,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 9
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 10
         }
       }
@@ -68415,15 +69351,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9841,
-      "end": 9842,
+      "start": 10020,
+      "end": 10021,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 10
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 11
         }
       }
@@ -68441,15 +69377,15 @@
         "binop": null
       },
       "value": "damage",
-      "start": 9843,
-      "end": 9849,
+      "start": 10022,
+      "end": 10028,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 12
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 18
         }
       }
@@ -68467,15 +69403,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9849,
-      "end": 9850,
+      "start": 10028,
+      "end": 10029,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 18
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 19
         }
       }
@@ -68493,15 +69429,15 @@
         "binop": null
       },
       "value": "data",
-      "start": 9851,
-      "end": 9855,
+      "start": 10030,
+      "end": 10034,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 20
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 24
         }
       }
@@ -68519,15 +69455,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9855,
-      "end": 9856,
+      "start": 10034,
+      "end": 10035,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 24
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 25
         }
       }
@@ -68545,15 +69481,15 @@
         "binop": null
       },
       "value": "damage",
-      "start": 9856,
-      "end": 9862,
+      "start": 10035,
+      "end": 10041,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 25
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 31
         }
       }
@@ -68571,15 +69507,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9862,
-      "end": 9863,
+      "start": 10041,
+      "end": 10042,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 31
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 32
         }
       }
@@ -68597,15 +69533,15 @@
         "binop": null
       },
       "value": "player",
-      "start": 9864,
-      "end": 9870,
+      "start": 10043,
+      "end": 10049,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 33
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 39
         }
       }
@@ -68623,15 +69559,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9870,
-      "end": 9871,
+      "start": 10049,
+      "end": 10050,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 39
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 40
         }
       }
@@ -68649,15 +69585,15 @@
         "binop": null
       },
       "value": "playerID",
-      "start": 9872,
-      "end": 9880,
+      "start": 10051,
+      "end": 10059,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 41
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 49
         }
       }
@@ -68675,15 +69611,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9880,
-      "end": 9881,
+      "start": 10059,
+      "end": 10060,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 49
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 50
         }
       }
@@ -68701,15 +69637,15 @@
         "binop": null
       },
       "value": "sentBy",
-      "start": 9882,
-      "end": 9888,
+      "start": 10061,
+      "end": 10067,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 51
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 57
         }
       }
@@ -68727,15 +69663,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9888,
-      "end": 9889,
+      "start": 10067,
+      "end": 10068,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 57
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 58
         }
       }
@@ -68753,15 +69689,15 @@
         "binop": null
       },
       "value": "data",
-      "start": 9890,
-      "end": 9894,
+      "start": 10069,
+      "end": 10073,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 59
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 63
         }
       }
@@ -68779,15 +69715,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9894,
-      "end": 9895,
+      "start": 10073,
+      "end": 10074,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 63
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 64
         }
       }
@@ -68805,15 +69741,15 @@
         "binop": null
       },
       "value": "sentBy",
-      "start": 9895,
-      "end": 9901,
+      "start": 10074,
+      "end": 10080,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 64
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 70
         }
       }
@@ -68830,15 +69766,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9902,
-      "end": 9903,
+      "start": 10081,
+      "end": 10082,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 71
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 72
         }
       }
@@ -68856,15 +69792,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9903,
-      "end": 9904,
+      "start": 10082,
+      "end": 10083,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 72
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 73
         }
       }
@@ -68882,15 +69818,15 @@
         "binop": null
       },
       "value": "room",
-      "start": 9905,
-      "end": 9909,
+      "start": 10084,
+      "end": 10088,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 74
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 78
         }
       }
@@ -68908,15 +69844,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9909,
-      "end": 9910,
+      "start": 10088,
+      "end": 10089,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 78
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 79
         }
       }
@@ -68934,15 +69870,15 @@
         "binop": null
       },
       "value": "socket",
-      "start": 9911,
-      "end": 9917,
+      "start": 10090,
+      "end": 10096,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 80
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 86
         }
       }
@@ -68959,15 +69895,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9917,
-      "end": 9918,
+      "start": 10096,
+      "end": 10097,
       "loc": {
         "start": {
-          "line": 251,
+          "line": 253,
           "column": 86
         },
         "end": {
-          "line": 251,
+          "line": 253,
           "column": 87
         }
       }
@@ -68984,15 +69920,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9921,
-      "end": 9922,
+      "start": 10100,
+      "end": 10101,
       "loc": {
         "start": {
-          "line": 252,
+          "line": 254,
           "column": 2
         },
         "end": {
-          "line": 252,
+          "line": 254,
           "column": 3
         }
       }
@@ -69009,15 +69945,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9924,
-      "end": 9925,
+      "start": 10103,
+      "end": 10104,
       "loc": {
         "start": {
-          "line": 253,
+          "line": 255,
           "column": 1
         },
         "end": {
-          "line": 253,
+          "line": 255,
           "column": 2
         }
       }
@@ -69034,15 +69970,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 9926,
-      "end": 9927,
+      "start": 10105,
+      "end": 10106,
       "loc": {
         "start": {
-          "line": 254,
+          "line": 256,
           "column": 0
         },
         "end": {
-          "line": 254,
+          "line": 256,
           "column": 1
         }
       }
@@ -69060,15 +69996,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 9928,
-      "end": 9928,
+      "start": 10107,
+      "end": 10107,
       "loc": {
         "start": {
-          "line": 255,
+          "line": 257,
           "column": 0
         },
         "end": {
-          "line": 255,
+          "line": 257,
           "column": 0
         }
       }

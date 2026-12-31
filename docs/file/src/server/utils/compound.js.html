@@ -71,6 +71,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getCookie">getCookie</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setCookie">setCookie</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-keyboard">keyboard</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-playCollectSfx">playCollectSfx</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-playHitSfx">playHitSfx</a></span></span></li>
 <li data-ice="doc"><a data-ice="dirPath" class="nav-dir-path" href="identifiers.html#client-js-obj">client/js/obj</a><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/damageindicator.js~DamageIndicator.html">DamageIndicator</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/gameobject.js~GameObject.html">GameObject</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/client/js/obj/maptile.js~MapTile.html">MapTile</a></span></span></li>
@@ -101,6 +103,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damage">damage</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-damageTile">damageTile</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-splash">splash</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-spawnRadioactive">spawnRadioactive</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-resolveCompoundReactions">resolveCompoundReactions</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-computeKillAwards">computeKillAwards</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-findTopDamager">findTopDamager</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-initGlobal">initGlobal</a></span></span></li>
@@ -122,7 +126,9 @@
  */
 import { GLOBAL, getCurrTile, generateID } from &apos;../../client/js/global&apos;
 import { BLUEPRINTS } from &apos;../../client/js/obj/blueprints&apos;
-import { canCraft } from &apos;./atoms&apos;
+import { canCraft, spawnAtom } from &apos;./atoms&apos;
+import { spawnRadioactive } from &apos;./radioactive&apos;
+import { splash } from &apos;./ondamage&apos;
 import { getField, incrementField, setField, deleteObject } from &apos;../server&apos;
 import { addExperience } from &apos;./experience&apos;
 
@@ -198,10 +204,33 @@ export function tickCompound (compound, room, socket) {
 		case &apos;flammable&apos;:
 			if (getCurrTile(compound) === &apos;F&apos; &amp;&amp; !compound.ignited) {
 				setField(true, [&apos;rooms&apos;, room, &apos;compounds&apos;, compound.id, &apos;ignited&apos;])
-				// compound.ignited = true (above statement)
-				// compound.texture = PIXI.loader.resources[GLOBAL.IGNITE_SPRITE].texture; moved to client
 			}
 			break
+		case &apos;radioactive&apos;: {
+			let params = compound.blueprint.params
+			splash({
+				posX: compound.posX,
+				posY: compound.posY,
+				damage: params.damagePerSecond,
+				radius: params.radiationRadius,
+				sentBy: undefined,
+				effect: false
+			}, room, socket)
+
+			// Alpha decay releases helium and (optionally) a daughter isotope (#56)
+			let age = getField([&apos;rooms&apos;, room, &apos;time&apos;, &apos;frames&apos;]) - (compound.createdAt || 0)
+			if (age &gt;= params.decayFrames) {
+				let x = compound.posX
+				let y = compound.posY
+				let product = params.decayProduct
+				deleteObject(&apos;compounds&apos;, compound.id, room, socket)
+				spawnAtom(x, y, &apos;he&apos;, room, &apos;all&apos;, false)
+				if (product !== null &amp;&amp; product !== undefined) {
+					spawnRadioactive(room, product, x, y, true)
+				}
+			}
+			break
+		}
 	}
 
 	if (compound.blueprint.params.evaporate) {

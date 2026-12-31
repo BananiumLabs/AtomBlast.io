@@ -360,6 +360,18 @@ window.esdocSearchIndex = [
     "variable"
   ],
   [
+    "atomblast.io/src/client/js/lib/sfx.js~playcollectsfx",
+    "function/index.html#static-function-playCollectSfx",
+    "<span>playCollectSfx</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/lib/sfx.js</span>",
+    "function"
+  ],
+  [
+    "atomblast.io/src/client/js/lib/sfx.js~playhitsfx",
+    "function/index.html#static-function-playHitSfx",
+    "<span>playHitSfx</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/lib/sfx.js</span>",
+    "function"
+  ],
+  [
     "atomblast.io/src/client/js/app.js~quitgame",
     "function/index.html#static-function-quitGame",
     "<span>quitGame</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/app.js</span>",
@@ -375,6 +387,12 @@ window.esdocSearchIndex = [
     "atomblast.io/src/client/js/pixigame.js~resetaim",
     "function/index.html#static-function-resetAim",
     "<span>resetAim</span> <span class=\"search-result-import-path\">atomblast.io/src/client/js/pixigame.js</span>",
+    "function"
+  ],
+  [
+    "atomblast.io/src/server/utils/reactions.js~resolvecompoundreactions",
+    "function/index.html#static-function-resolveCompoundReactions",
+    "<span>resolveCompoundReactions</span> <span class=\"search-result-import-path\">atomblast.io/src/server/utils/reactions.js</span>",
     "function"
   ],
   [
@@ -441,6 +459,12 @@ window.esdocSearchIndex = [
     "atomblast.io/src/server/utils/atoms.js~spawnatomatvent",
     "function/index.html#static-function-spawnAtomAtVent",
     "<span>spawnAtomAtVent</span> <span class=\"search-result-import-path\">atomblast.io/src/server/utils/atoms.js</span>",
+    "function"
+  ],
+  [
+    "atomblast.io/src/server/utils/radioactive.js~spawnradioactive",
+    "function/index.html#static-function-spawnRadioactive",
+    "<span>spawnRadioactive</span> <span class=\"search-result-import-path\">atomblast.io/src/server/utils/radioactive.js</span>",
     "function"
   ],
   [
@@ -918,6 +942,12 @@ window.esdocSearchIndex = [
     "member"
   ],
   [
+    "src/client/js/lib/sfx.js",
+    "file/src/client/js/lib/sfx.js.html",
+    "src/client/js/lib/sfx.js",
+    "file"
+  ],
+  [
     "src/client/js/obj/blueprints.js",
     "file/src/client/js/obj/blueprints.js.html",
     "src/client/js/obj/blueprints.js",
@@ -994,6 +1024,12 @@ window.esdocSearchIndex = [
     "file/src/client/js/obj/gameobject.js.html",
     "src/client/js/obj/gameobject.js",
     "file"
+  ],
+  [
+    "src/client/js/obj/gameobject.js~gameobject#alpha",
+    "class/src/client/js/obj/gameobject.js~GameObject.html#instance-member-alpha",
+    "src/client/js/obj/gameobject.js~GameObject#alpha",
+    "member"
   ],
   [
     "src/client/js/obj/gameobject.js~gameobject#constructor",
@@ -1401,6 +1437,18 @@ window.esdocSearchIndex = [
     "src/server/utils/ondamage.js",
     "file/src/server/utils/ondamage.js.html",
     "src/server/utils/ondamage.js",
+    "file"
+  ],
+  [
+    "src/server/utils/radioactive.js",
+    "file/src/server/utils/radioactive.js.html",
+    "src/server/utils/radioactive.js",
+    "file"
+  ],
+  [
+    "src/server/utils/reactions.js",
+    "file/src/server/utils/reactions.js.html",
+    "src/server/utils/reactions.js",
     "file"
   ],
   [

@@ -1,22 +1,22 @@
 {
-  "coverage": "50.5%",
-  "expectCount": 200,
-  "actualCount": 101,
+  "coverage": "51.2%",
+  "expectCount": 207,
+  "actualCount": 106,
   "files": {
     "src/client/js/app.js": {
       "expectCount": 28,
       "actualCount": 18,
       "undocumentLines": [
-        15,
-        18,
-        20,
-        26,
-        34,
-        36,
-        39,
-        366,
-        456,
-        567
+        16,
+        19,
+        21,
+        27,
+        35,
+        37,
+        40,
+        367,
+        457,
+        571
       ]
     },
     "src/client/js/global.js": {
@@ -24,7 +24,7 @@
       "actualCount": 4,
       "undocumentLines": [
         5,
-        183
+        185
       ]
     },
     "src/client/js/lib/chat-client.js": {
@@ -65,11 +65,18 @@
         11
       ]
     },
+    "src/client/js/lib/sfx.js": {
+      "expectCount": 4,
+      "actualCount": 3,
+      "undocumentLines": [
+        7
+      ]
+    },
     "src/client/js/obj/blueprints.js": {
       "expectCount": 2,
       "actualCount": 1,
       "undocumentLines": [
-        257
+        338
       ]
     },
     "src/client/js/obj/create.js": {
@@ -93,7 +100,7 @@
       ]
     },
     "src/client/js/obj/gameobject.js": {
-      "expectCount": 18,
+      "expectCount": 19,
       "actualCount": 9,
       "undocumentLines": [
         26,
@@ -104,7 +111,8 @@
         31,
         65,
         66,
-        118
+        118,
+        123
       ]
     },
     "src/client/js/obj/maptile.js": {
@@ -175,9 +183,9 @@
       "expectCount": 9,
       "actualCount": 6,
       "undocumentLines": [
-        20,
-        35,
-        433
+        21,
+        36,
+        397
       ]
     },
     "src/server/server.js": {
@@ -233,6 +241,16 @@
       "undocumentLines": [
         176
       ]
+    },
+    "src/server/utils/radioactive.js": {
+      "expectCount": 1,
+      "actualCount": 1,
+      "undocumentLines": []
+    },
+    "src/server/utils/reactions.js": {
+      "expectCount": 1,
+      "actualCount": 1,
+      "undocumentLines": []
     },
     "src/server/utils/score.js": {
       "expectCount": 2,
