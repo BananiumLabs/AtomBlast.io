@@ -9,6 +9,7 @@ import { player, spritesheet } from '../pixigame.js'
 import { socket, objects } from '../socket.js'
 import { updateCompoundButtons } from '../app.js'
 import { MAP_LAYOUT, TILE_NAMES } from './tiles.js'
+import { BLUEPRINTS } from './blueprints.js'
 import { MapTile } from './maptile.js'
 
 /**
@@ -88,11 +89,16 @@ export function createRenderCompound (data) {
 export function requestCreateCompound (blueprint, xIn, yIn, streamID) {
 	updateCompoundButtons()
 
+	let blueprintKey = Object.keys(BLUEPRINTS).find(key => BLUEPRINTS[key] === blueprint)
+	if (blueprintKey === undefined) {
+		return false
+	}
+
 	let centerX = window.innerWidth / 2
 	let centerY = window.innerHeight / 2
-	// console.log(centerX - cursor.x, cursor.y - centerY)
+	// Only send the blueprint reference; the server resolves its stats (#67)
 	socket.emit('requestCreateCompound', {
-		blueprint: blueprint,
+		blueprint: blueprintKey,
 		sendingTeam: player.team,
 		sender: socket.id,
 		mousePos: {

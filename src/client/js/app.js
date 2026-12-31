@@ -38,12 +38,14 @@ export let joystick = new VirtualJoystick()
 // Starts the game if the name is valid.
 function joinGame() {
 	if (!allBlueprintsSelected()) {
+		errorSound.play()
 		swal('Blueprint(s) not selected', 'Make sure all your blueprint slots are filled before joining a game!', 'error')
 	}
 	// check if the nick is valid
 	else {
 		let validationError = validNick()
 		if (validationError !== null) {
+			errorSound.play()
 			nickErrorText.innerHTML = validationError
 			nickErrorText.style.display = 'inline'
 			return

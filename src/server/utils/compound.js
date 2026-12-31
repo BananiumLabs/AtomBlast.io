@@ -3,6 +3,7 @@
  * Moved from clientside compound.js
  */
 import { GLOBAL, getCurrTile, generateID } from '../../client/js/global'
+import { BLUEPRINTS } from '../../client/js/obj/blueprints'
 import { canCraft } from './atoms'
 import { getField, incrementField, setField, deleteObject } from '../server'
 import { addExperience } from './experience'
@@ -11,7 +12,7 @@ import { addExperience } from './experience'
   * Checks if a compound can be created, deducts craft material, and returns the new compound.
   * Does NOT add the new compound to the objects array.
   * @param data - Data sent from the client.
-  *  - blueprint: The blueprint of the compound to create
+  *  - blueprint: The key of the blueprint in BLUEPRINTS (clients cannot define custom stats)
   *  - sendingTeam: Team of the player who sent this
   *  - mousePos: Mouse position of the player who sent this. Contains x and y components
   *  - sender: Player who sent this
@@ -21,7 +22,9 @@ import { addExperience } from './experience'
   * @param socket - socket.io instance. INDEPENDENT OF PLAYER (any valid socket connection can go here!!!!!)
   */
 export function createCompound (data, room, thisPlayer, socket) {
-	if (!canCraft(thisPlayer, room, data.blueprint)) {
+	// Resolve blueprint serverside so clients cannot forge stats (#67)
+	let blueprint = (typeof data.blueprint === 'string') ? BLUEPRINTS[data.blueprint] : undefined
+	if (blueprint === undefined || !canCraft(thisPlayer, room, blueprint)) {
 		return false
 	}
 
@@ -31,39 +34,34 @@ export function createCompound (data, room, thisPlayer, socket) {
 		id: generateID(),
 		posX: thisPlayer.posX + GLOBAL.PLAYER_RADIUS,
 		posY: thisPlayer.posY - GLOBAL.PLAYER_RADIUS,
-		vx: thisPlayer.vx + data.blueprint.params.speed * Math.cos(theta),
-		vy: thisPlayer.vy + data.blueprint.params.speed * Math.sin(theta),
-		blueprint: data.blueprint,
-		sendingTeam: data.sendingTeam,
-		sender: data.sender
+		vx: thisPlayer.vx + blueprint.params.speed * Math.cos(theta),
+		vy: thisPlayer.vy + blueprint.params.speed * Math.sin(theta),
+		blueprint: blueprint,
+		sendingTeam: thisPlayer.team,
+		sender: thisPlayer.id
 	}
-	// console.log("This player: ");
-	// console.log(thisPlayer);
 	// Add functionality for specific blueprint types
-	if (data.blueprint.type === 'speed') {
-		incrementField(data.blueprint.params.speedFactor * (1 / thisPlayer.speedMult), ['rooms', room, 'players', thisPlayer.id, 'speedMult'])
+	if (blueprint.type === 'speed') {
+		incrementField(blueprint.params.speedFactor * (1 / thisPlayer.speedMult), ['rooms', room, 'players', thisPlayer.id, 'speedMult'])
 	}
-	else if (data.blueprint.type === 'health') {
-		incrementField(data.blueprint.params.healthModifier, ['rooms', room, 'players', thisPlayer.id, 'health'])
+	else if (blueprint.type === 'health') {
+		incrementField(blueprint.params.healthModifier, ['rooms', room, 'players', thisPlayer.id, 'health'])
 		let newHealth = getField(['rooms', room, 'players', thisPlayer.id, 'health'])
 		if (newHealth > GLOBAL.MAX_HEALTH) {
 			setField(GLOBAL.MAX_HEALTH, ['rooms', room, 'players', thisPlayer.id, 'health'])
 		}
 	}
-	else if (data.blueprint.type === 'defense') {
-		setField(data.blueprint.params.defenseModifier, ['rooms', room, 'players', thisPlayer.id, 'shield'])
+	else if (blueprint.type === 'defense') {
+		setField(blueprint.params.defenseModifier, ['rooms', room, 'players', thisPlayer.id, 'shield'])
 	}
-	else if (data.blueprint.type === 'block' || data.blueprint.type === 'acid') {
+	else if (blueprint.type === 'block' || blueprint.type === 'acid') {
 		newCompound.vx = newCompound.vy = 0
 	}
 
-	// Emits the crafting event to update experience
-	// addExperience('CRAFT', socket, room, thisPlayer.id)
-
 	// Remove atoms from inventory
-	if (!data.streamID || data.streamID % data.blueprint.params.compoundsPerCraft === 0 || data.streamID === 1) {
-		for (let atom in data.blueprint.atoms) {
-			incrementField(-data.blueprint.atoms[atom], ['rooms', room, 'players', thisPlayer.id, 'atomList', atom])
+	if (!data.streamID || data.streamID % blueprint.params.compoundsPerCraft === 0 || data.streamID === 1) {
+		for (let atom in blueprint.atoms) {
+			incrementField(-blueprint.atoms[atom], ['rooms', room, 'players', thisPlayer.id, 'atomList', atom])
 		}
 	}
 

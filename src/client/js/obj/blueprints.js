@@ -220,7 +220,7 @@ export const BLUEPRINTS = {
 		name: 'Cyanide',
 		unlocked: true,
 		tooltip: 'Less deadly and more happy than Cyanide and Happiness.',
-		texture: 'cyanide.png',
+		texture: 'gas3.png',
 		type: 'toxic',
 		params: {
 			speed: 2,
@@ -236,7 +236,7 @@ export const BLUEPRINTS = {
 		name: 'Nitric Acid',
 		unlocked: true,
 		tooltip: 'Contains "NO"... as in NO don\'t use this',
-		texture: 'compound_PLACEHOLDER.png',
+		texture: 'gas2.png',
 		type: 'acid',
 		params: {
 			damagePerSecond: 2,

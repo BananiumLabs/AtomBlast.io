@@ -1,6 +1,6 @@
 import { distanceBetween, GLOBAL, getCurrTile, getGlobalLocation } from '../../client/js/global'
 import { deleteObject, getField, setField } from '../server'
-import { damage, damageTile } from './ondamage'
+import { damage, damageTile, splash } from './ondamage'
 import { incrementAtom } from './atoms'
 import { TILE_NAMES, TILES } from '../../client/js/obj/tiles'
 import { getTileID, smartEmit } from './serverutils'
@@ -56,6 +56,19 @@ export function collisionDetect (socket, room, thisPlayer, tempObjects) {
 						sentBy: cmp.sender,
 						id: compound
 					}, room, socket)
+
+					// Ignited compounds and toxic clouds damage everyone in their radius (#46)
+					if (cmp.blueprint.type === 'toxic' || cmp.ignited) {
+						splash({
+							posX: cmp.posX,
+							posY: cmp.posY,
+							damage: dmg,
+							radius: cmp.blueprint.params.splash || GLOBAL.SPLASH_RADIUS,
+							sentBy: cmp.sender,
+							excluded: thisPlayer.id,
+							effect: cmp.ignited
+						}, room, socket)
+					}
 
 					if (cmp.blueprint.type !== 'toxic' && !cmp.ignited) {
 						deleteObject('compounds', compound, room, socket)
