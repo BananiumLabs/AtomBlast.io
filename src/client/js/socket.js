@@ -165,7 +165,9 @@ function setupSocketObjectRetrieval() {
 									for (let atom in objRef.atomList) {
 										updateAtomList(atom)
 									}
-									document.getElementById('health-value').innerHTML = Math.max(0, Math.round(objRef.health))
+									let health = Math.max(0, Math.round(objRef.health))
+									document.getElementById('health-value').innerHTML = health
+									document.getElementById('health-bar-fill').style.width = Math.min(100, (health / GLOBAL.MAX_HEALTH) * 100) + '%'
 									document.getElementById('shield-value').innerHTML = objRef.shield
 								}
 							}
@@ -325,7 +327,7 @@ function setupSocketInfo(chat) {
 
 	// Update timer
 	socket.on('time', (data) => {
-		document.getElementById('timer').innerHTML = '<p>' + data.time + '</p>'
+		document.getElementById('timer-value').innerHTML = data.time
 	})
 
 	// Update scores

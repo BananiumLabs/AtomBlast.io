@@ -298,10 +298,9 @@ canvas {
     outline: none;
 }
 
-#playerNameInput:focus,
-#playerNameInput.focus {
-    border: solid 1px #CCCCCC;
-    box-shadow: 0 0 3px 1px #DDDDDD;
+.menuInputBox:focus {
+    border: solid 1px #673ab7;
+    box-shadow: 0 0 4px 1px rgba(103, 58, 183, 0.25);
 }
 
 #startMenu h3 {
@@ -383,54 +382,211 @@ select:focus {
     z-index: 20;
     width: 100%;
     height: 100%;
+    pointer-events: none;
+    color: #f3f0ff;
 }
 
-#bp-ingame {
+.hud-panel {
+    background: rgba(24, 18, 58, 0.82);
+    border: 1px solid rgba(167, 147, 255, 0.35);
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 0.7rem 1rem;
+    pointer-events: auto;
+    box-sizing: border-box;
+}
+
+.hud-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b9a9ff;
+}
+
+.hud-heading, .stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#left-hud {
     position: absolute;
-    bottom: 2rem;
-    right: 2rem;
-    max-width: 30vw;
-}
-
-.bp-ingame {
-    right: 0;
-}
-
-#right-hud {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
+    top: 1.2rem;
+    left: 1.2rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 2rem;
-    max-width: 30vw;
-    z-index: 21;
+    gap: 0.7rem;
+    width: 15rem;
 }
 
-#atom-count-wrapper {
+#timer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    padding: 0.5rem 1rem;
+}
+
+#timer-value {
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+#player-score #player-score-value {
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+#player-status {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+}
+
+#health-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    margin: 0.3rem 0 0.55rem;
+}
+
+#health-bar-fill {
+    height: 100%;
     width: 100%;
-}
-
-#atom-count-wrapper h3 {
-    text-align: center;
+    background: linear-gradient(90deg, #66bb6a, #9ccc65);
+    transition: width 0.2s ease;
 }
 
 #score {
     position: absolute;
-    top: 2rem;
+    top: 1.2rem;
     left: 50%;
     transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.5rem;
+    padding: 0.55rem 1.2rem;
 }
 
-#player-score {
-    font-size: 3vw;
-    text-align: right;
+.team-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
 }
 
-#player-status {
-    font-size: 1.2vw;
-    margin-top: 0.4rem;
+#right-hud {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 13rem;
+}
+
+#atom-count-wrapper h3 {
+    margin: 0 0 0.55rem;
+    text-align: left;
+}
+
+#atom-count {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+}
+
+#atom-count li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0.55rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 3px solid #9c88ff;
+    font-variant-numeric: tabular-nums;
+}
+
+#bp-ingame {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    width: 19rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+#bp-select-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d4c9ff;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#bp-ingame .slot-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    height: 2.4rem;
+    margin: 0;
+    padding: 0 0.7rem;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e8e4ff;
+    font-size: 0.9rem;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+#bp-ingame .slot-btn .key-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+}
+
+#bp-ingame .slot-btn .slot-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#bp-ingame .slot-btn.craftable {
+    border-left: 3px solid #66bb6a;
+    background: rgba(76, 175, 80, 0.22);
+}
+
+#bp-ingame .slot-btn.uncraftable {
+    opacity: 0.55;
+}
+
+#bp-ingame .slot-btn.selected {
+    border-color: #b39ddb;
+    border-left: 3px solid #b39ddb;
+    background: rgba(124, 77, 255, 0.42);
+    box-shadow: 0 0 12px rgba(149, 117, 255, 0.35);
+    opacity: 1;
 }
 
 #aim-reticle {
@@ -438,8 +594,9 @@ select:focus {
     width: 18px;
     height: 18px;
     margin: -9px 0 0 -9px;
-    border: 2px solid rgba(0, 0, 0, 0.75);
+    border: 2px solid rgba(49, 27, 146, 0.85);
     border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
     pointer-events: none;
     z-index: 25;
 }
@@ -451,79 +608,87 @@ select:focus {
     left: 7px;
     width: 4px;
     height: 4px;
-    background: rgba(0, 0, 0, 0.75);
+    background: #311B92;
     border-radius: 50%;
 }
 
-#timer {
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
-    max-width: 20vw;
-    max-height: 10vh;
-}
-
 .joystickbox {
-    width: 25vw;
-    height: 25vh;
-    top: 2rem;
-    left: 2rem;
-    padding: 1.2rem;
+    width: 22vw;
+    height: 22vh;
+    bottom: 38vh;
+    left: 1.2rem;
     position: absolute;
+    pointer-events: auto;
 }
 
 /* **********
  * *  CHAT  *
  * ********** */
 
-.chatbox {
-    width: 25vw;
-    height: 45vh;
-    bottom: 2rem;
-    left: 2rem;
-    padding: 1.2rem;
-    position: absolute;
-    user-select: none;
+#chatbox {
+    width: 24rem;
+    height: 34vh;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.65rem 0.9rem;
 }
 
-.chatbox .chat-list {
+#chatbox .chat-list {
     padding: 0;
     margin: 0;
     list-style: none;
     box-sizing: border-box;
-    height: 38vh;
+    flex: 1;
     overflow-wrap: break-word;
-    overflow-y: scroll;
+    overflow-y: auto;
 }
 
-.chatbox .chat-list li {
-    padding: 2px;
-    margin: 2px;
+#chatbox .chat-list li {
+    padding: 0.2rem 0.35rem;
+    margin: 0.15rem 0;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    line-height: 1.3;
 }
 
-.chatbox .chat-list li.join {
-    color: #1b47e5;
+#chatbox .chat-list li.join {
+    color: #9ec5ff;
+    background: rgba(100, 150, 255, 0.1);
 }
 
-.chatbox .chat-list li.system {
-    color: #9b59b6;
+#chatbox .chat-list li.system {
+    color: #ce93d8;
+    background: rgba(206, 147, 216, 0.1);
 }
 
-.chatbox .chat-list li.system:before {
+#chatbox .chat-list li.system:before {
     content: "» ";
 }
 
-.chatbox .chat-input {
+#chatbox .chat-input {
     pointer-events: all;
     box-sizing: border-box;
     width: 100%;
-    background: transparent;
-    border: none;
-    border-top: 1px solid #DDD;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(167, 147, 255, 0.3);
+    border-radius: 6px;
+    color: #fff;
+    padding: 0.45rem 0.6rem;
     outline: none;
-    height: 5vh;
-    z-index: 50;
-    transition-duration: 0.7s;
+    height: 2.3rem;
+    font-size: 0.85rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+#chatbox .chat-input::placeholder {
+    color: #a99ccf;
+}
+
+#chatbox .chat-input:focus {
+    border-color: #b39ddb;
+    background: rgba(255, 255, 255, 0.12);
 }
 
 /* ***************************************************
@@ -798,20 +963,6 @@ select:focus {
 
 #team-display li:last-child {
     border-bottom: none;
-}
-
-#atom-count {
-    list-style: none;
-    margin: 0;
-    padding: 0.5rem 1rem;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 5px;
-    text-align: left;
-    font-size: 1.1vw;
-}
-
-#atom-count li {
-    padding: 0.2rem 0;
 }
 
 /* *****************

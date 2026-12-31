@@ -64,7 +64,7 @@ function joinGame() {
 			selectedBlueprints[i - 1] = BLUEPRINTS[cookies.getCookie(GLOBAL.COOKIES[i - 1 + GLOBAL.INPUT_COUNT])]
 
 			// Check whether blueprint is selected!
-			document.getElementById('bp-ingame-' + i).innerHTML = selectedBlueprints[i - 1].name + ' (' + getCompoundFormula(selectedBlueprints[i - 1]) + ')'
+			document.getElementById('bp-ingame-' + i).querySelector('.slot-label').innerHTML = selectedBlueprints[i - 1].name + ' (' + getCompoundFormula(selectedBlueprints[i - 1]) + ')'
 		}
 
 		// Show game window
@@ -515,21 +515,13 @@ export function updateCompoundButtons(selectedSlot) {
 	}
 
 	for (let i = 0; i < selectedBlueprints.length; i++) {
-		if (selectedCompound !== i) {
-			if (canCraft(selectedBlueprints[i])) {
-				document.getElementById('bp-ingame-' + (i + 1)).style.background = '#2ecc71'
-			}
-			else {
-				document.getElementById('bp-ingame-' + (i + 1)).style.background = '#C8C8C8'
-			}
-		}
-		else { // is selected
-			if (canCraft(selectedBlueprints[i])) {
-				document.getElementById('bp-ingame-' + (i + 1)).style.background = '#003CA8'
-			}
-			else {
-				document.getElementById('bp-ingame-' + (i + 1)).style.background = '#3D66D1'
-			}
+		let slot = document.getElementById('bp-ingame-' + (i + 1))
+		let isSelected = (selectedCompound === i)
+		let craftable = canCraft(selectedBlueprints[i])
+		slot.classList.toggle('craftable', craftable)
+		slot.classList.toggle('uncraftable', !craftable)
+		slot.classList.toggle('selected', isSelected)
+		if (isSelected) {
 			document.getElementById('bp-select-label').innerHTML = 'Selected Compound: ' + selectedBlueprints[i].name
 		}
 	}

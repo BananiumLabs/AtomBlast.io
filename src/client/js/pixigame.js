@@ -103,11 +103,11 @@ function registerCallbacks () {
 
 		// Chat box styling on select
 		document.getElementById('chatInput').onfocus = () => {
-			document.getElementById('chatbox').style.boxShadow = '0px 0px 1rem 0px #311B92'
+			document.getElementById('chatbox').style.boxShadow = '0 6px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(149, 117, 255, 0.45)'
 		}
 
 		document.getElementById('chatInput').onblur = () => {
-			document.getElementById('chatbox').style.boxShadow = '0px 0px 1rem 0px rgba(180,180,180)'
+			document.getElementById('chatbox').style.boxShadow = ''
 		}
 
 		// Bind each blueprint key
@@ -350,15 +350,23 @@ export function startGame (emit, teams) {
 	// Init scoreboard
 	if (teams !== undefined) {
 		// Reset scoreboard from previous rounds
-		document.getElementById('score').innerHTML = ''
+		let board = document.getElementById('score')
+		board.innerHTML = '<span class="hud-label">Teams</span>'
 
 		for (let i = 0; i < teams.length; i++) {
-			document.getElementById('score').innerHTML += '-<span id="team-score-' + i + '">0</span>'
-			document.getElementById('team-score-' + i).style.color = '#' + GLOBAL.TEAM_COLORS[i]
+			let chip = document.createElement('span')
+			chip.className = 'team-chip'
+			let score = document.createElement('span')
+			score.id = 'team-score-' + i
+			score.innerHTML = '0'
+			score.style.color = '#' + GLOBAL.TEAM_COLORS[i]
+			chip.appendChild(score)
+			board.appendChild(chip)
 		}
-		document.getElementById('score').style.fontSize = '3vw'
-		document.getElementById('score').innerHTML += '-'
+
 		document.getElementById('player-score-value').innerHTML = '0'
+		document.getElementById('health-value').innerHTML = GLOBAL.MAX_HEALTH
+		document.getElementById('health-bar-fill').style.width = '100%'
 	}
 }
 

@@ -82,14 +82,14 @@ export const GLOBAL = {
 	ATOM_SPAWN_DELAY: 3000, // Atom spawn delay, in milliseconds
 	ATOM_COLLECT_THRESHOLD: 100, // Distance away from center of player that the atom must be before being collected
 
-	// Map and Tiles
-	MAP_SIZE: 2000,
+	// Map and Tiles (14x14 grid, 400px per tile = 5600x5600 world)
+	MAP_SIZE: 5600,
 	SPAWN_POINTS: [
-		{ x: 0, y: 0 },
-		{ x: 6, y: 6 },
-		{ x: 0, y: 6 },
-		{ x: 6, y: 0 }
-	], // Spawn points for different teams
+		{ x: 0, y: 1 },
+		{ x: 12, y: 12 },
+		{ x: 1, y: 12 },
+		{ x: 12, y: 1 }
+	], // Spawn points aligned with the four corner nuclei
 	MAX_SPAWNER_HEALTH: 100,
 	MAX_STRONGHOLD_HEALTH: 200,
 	MAX_NUCLEUS_HEALTH: 300,
@@ -102,17 +102,17 @@ export const GLOBAL = {
 	MAX_RADIOACTIVE: 2, // Maximum simultaneous radioactive compounds per room
 
 	// Drawing
-	DRAW_RADIUS: 1000, // Radius around player in which to draw other objects
+	DRAW_RADIUS: 1200, // Radius around player in which to draw other objects
 	GRID_SPACING: 200, // space between each line on the grid
 	GRID_LINE_STROKE: 1,
 	FRAME_RATE: 60,
 
 	// Colors
 	TEAM_COLORS: [ // Purple, Green, Orange, Red. No prefixes
-		'673ab7',
-		'2e7d32',
-		'ff8f00',
-		'f44336'
+		'9c6bff',
+		'4caf50',
+		'ffb300',
+		'ff5252'
 	],
 
 	IGNITE_SPRITE: 'placeholder_ignited.png',

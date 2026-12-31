@@ -58,47 +58,57 @@
         <div id="hud" class="hidden">
             <div id="aim-reticle" class="hidden"></div>
 
-            <div class="chatbox box" id="chatbox">
-                <ul id="chatList" class="chat-list"></ul>
-                <input id="chatInput" type="text" class="chat-input" placeholder="Chat here..." maxlength="50"
-                    spellcheck="false" />
+            <div id="left-hud">
+                <div id="timer" class="hud-panel">
+                    <span class="hud-label">Time</span>
+                    <span id="timer-value">0:00</span>
+                </div>
+
+                <div id="player-score" class="hud-panel">
+                    <div class="hud-heading">
+                        <span class="hud-label">Score</span>
+                        <span id="player-score-value">0</span>
+                    </div>
+                    <div id="player-status">
+                        <div class="stat-row">
+                            <span class="hud-label">Health</span>
+                            <span id="health-value">100</span>
+                        </div>
+                        <div id="health-bar"><div id="health-bar-fill"></div></div>
+                        <div class="stat-row">
+                            <span class="hud-label">Defense</span>
+                            <span id="shield-value">0</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-
-            <div id="zone_joystick" class="joystickbox"></div>
-
-            <div id="bp-ingame">
-                <div class="btn-slot bp-ingame" id="bp-select-label">-Selected Element: -</div>
-                <button class="button btn-slot bp-ingame" id="bp-ingame-1">-Slot 1-</button>
-                <button class="button btn-slot bp-ingame" id="bp-ingame-2">-Slot 2-</button>
-                <button class="button btn-slot bp-ingame" id="bp-ingame-3">-Slot 3-</button>
-                <button class="button btn-slot bp-ingame" id="bp-ingame-4">-Slot 4-</button>
-            </div>
-
-            <div id="timer">
-                <!-- Auto-filled in script -->
-            </div>
-
-            <div id="score">
+            <div id="score" class="hud-panel">
                 <!-- Auto-filled in script -->
             </div>
 
             <div id="right-hud">
-                <div id="player-score">
-                    Score: <span id="player-score-value">0</span>
-                    <div id="player-status">
-                        Health: <span id="health-value">100</span> | Defense: <span id="shield-value">0</span>
-                    </div>
-                </div>
-
-                <div id="atom-count-wrapper">
-                    <h3>Atom List</h3>
-                    <ul id="atom-count">
-
-                    </ul>
+                <div id="atom-count-wrapper" class="hud-panel">
+                    <h3 class="hud-label">Atom List</h3>
+                    <ul id="atom-count"></ul>
                 </div>
             </div>
 
+            <div id="chatbox" class="hud-panel">
+                <ul id="chatList" class="chat-list"></ul>
+                <input id="chatInput" type="text" class="chat-input" placeholder="Chat here... (-help for commands)" maxlength="50"
+                    spellcheck="false" />
+            </div>
+
+            <div id="zone_joystick" class="joystickbox"></div>
+
+            <div id="bp-ingame" class="hud-panel">
+                <div id="bp-select-label">-Selected Element: -</div>
+                <button class="button btn-slot bp-ingame slot-btn" id="bp-ingame-1"><span class="key-badge">1</span><span class="slot-label">-Slot 1-</span></button>
+                <button class="button btn-slot bp-ingame slot-btn" id="bp-ingame-2"><span class="key-badge">2</span><span class="slot-label">-Slot 2-</span></button>
+                <button class="button btn-slot bp-ingame slot-btn" id="bp-ingame-3"><span class="key-badge">3</span><span class="slot-label">-Slot 3-</span></button>
+                <button class="button btn-slot bp-ingame slot-btn" id="bp-ingame-4"><span class="key-badge">4</span><span class="slot-label">-Slot 4-</span></button>
+            </div>
         </div>
 
     </div>
