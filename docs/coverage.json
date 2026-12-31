@@ -16,7 +16,7 @@
         40,
         349,
         441,
-        555
+        547
       ]
     },
     "src/client/js/global.js": {
@@ -164,7 +164,7 @@
       "actualCount": 1,
       "undocumentLines": [
         132,
-        142
+        149
       ]
     },
     "src/client/js/pixigame.js": {
@@ -185,7 +185,7 @@
       "undocumentLines": [
         21,
         36,
-        397
+        399
       ]
     },
     "src/server/server.js": {

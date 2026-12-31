@@ -225,11 +225,11 @@ function registerCallbacks () {
 
 		// Chat box styling on select
 		document.getElementById(&apos;chatInput&apos;).onfocus = () =&gt; {
-			document.getElementById(&apos;chatbox&apos;).style.boxShadow = &apos;0px 0px 1rem 0px #311B92&apos;
+			document.getElementById(&apos;chatbox&apos;).style.boxShadow = &apos;0 6px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(149, 117, 255, 0.45)&apos;
 		}
 
 		document.getElementById(&apos;chatInput&apos;).onblur = () =&gt; {
-			document.getElementById(&apos;chatbox&apos;).style.boxShadow = &apos;0px 0px 1rem 0px rgba(180,180,180)&apos;
+			document.getElementById(&apos;chatbox&apos;).style.boxShadow = &apos;&apos;
 		}
 
 		// Bind each blueprint key
@@ -472,15 +472,23 @@ export function startGame (emit, teams) {
 	// Init scoreboard
 	if (teams !== undefined) {
 		// Reset scoreboard from previous rounds
-		document.getElementById(&apos;score&apos;).innerHTML = &apos;&apos;
+		let board = document.getElementById(&apos;score&apos;)
+		board.innerHTML = &apos;&lt;span class=&quot;hud-label&quot;&gt;Teams&lt;/span&gt;&apos;
 
 		for (let i = 0; i &lt; teams.length; i++) {
-			document.getElementById(&apos;score&apos;).innerHTML += &apos;-&lt;span id=&quot;team-score-&apos; + i + &apos;&quot;&gt;0&lt;/span&gt;&apos;
-			document.getElementById(&apos;team-score-&apos; + i).style.color = &apos;#&apos; + GLOBAL.TEAM_COLORS[i]
+			let chip = document.createElement(&apos;span&apos;)
+			chip.className = &apos;team-chip&apos;
+			let score = document.createElement(&apos;span&apos;)
+			score.id = &apos;team-score-&apos; + i
+			score.innerHTML = &apos;0&apos;
+			score.style.color = &apos;#&apos; + GLOBAL.TEAM_COLORS[i]
+			chip.appendChild(score)
+			board.appendChild(chip)
 		}
-		document.getElementById(&apos;score&apos;).style.fontSize = &apos;3vw&apos;
-		document.getElementById(&apos;score&apos;).innerHTML += &apos;-&apos;
+
 		document.getElementById(&apos;player-score-value&apos;).innerHTML = &apos;0&apos;
+		document.getElementById(&apos;health-value&apos;).innerHTML = GLOBAL.MAX_HEALTH
+		document.getElementById(&apos;health-bar-fill&apos;).style.width = &apos;100%&apos;
 	}
 }
 
