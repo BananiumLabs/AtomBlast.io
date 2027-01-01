@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js'
-import { app, screenCenterX, screenCenterY, player, spritesheet } from '../pixigame'
+import { app, player, spritesheet, worldToStageX, worldToStageY } from '../pixigame'
 import { GLOBAL } from '../global'
 import { MAP_LAYOUT } from './tiles'
 
@@ -62,8 +62,8 @@ export class GameObject extends PIXI.Sprite {
      */
 	draw () {
 		if (player !== undefined && !this.destroyed) {
-			this.x = screenCenterX + this.posX - player.posX
-			this.y = screenCenterY + player.posY - this.posY
+			this.x = worldToStageX(this.posX)
+			this.y = worldToStageY(this.posY)
 		}
 	}
 

@@ -467,6 +467,14 @@ select:focus {
 #player-status {
     margin-top: 0.55rem;
     font-size: 0.9rem;
+    color: #f7f5ff;
+}
+
+#player-score #health-value,
+#player-score #shield-value {
+    color: #ffffff;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 #health-bar {
@@ -531,13 +539,17 @@ select:focus {
     font-size: 0.9rem;
 }
 
-#atom-count li {
+#hud #atom-count-wrapper #atom-count li {
     display: flex;
     justify-content: space-between;
-    padding: 0.25rem 0.55rem;
+    padding: 0.3rem 0.55rem;
     border-radius: 5px;
-    background: rgba(255, 255, 255, 0.07);
-    border-left: 3px solid #9c88ff;
+    background: rgba(255, 255, 255, 0.16);
+    border-left: 3px solid #b39ddb;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.92rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
     font-variant-numeric: tabular-nums;
 }
 
@@ -560,7 +572,7 @@ select:focus {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-#bp-ingame .slot-btn {
+#hud #bp-ingame .slot-btn {
     position: relative;
     display: flex;
     align-items: center;
@@ -571,9 +583,11 @@ select:focus {
     border-radius: 7px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.06);
-    color: #e8e4ff;
+    color: #f7f5ff;
     font-size: 0.9rem;
+    font-weight: bold;
     text-align: left;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
@@ -602,7 +616,7 @@ select:focus {
 }
 
 #bp-ingame .slot-btn.uncraftable {
-    opacity: 0.55;
+    opacity: 0.78;
 }
 
 #bp-ingame .slot-btn.selected {
@@ -658,7 +672,7 @@ select:focus {
     display: flex;
     flex-direction: column;
     padding: 0.65rem 0.9rem;
-    opacity: 0.45;
+    opacity: 0.6;
     transition: opacity 0.45s ease;
 }
 

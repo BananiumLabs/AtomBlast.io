@@ -130,14 +130,15 @@ function registerCallbacks () {
 			streamID = 0
 		}
 
-		// White canvas background with a soft, desaturated grey map layer
+		// White canvas background with a soft, light grey map layer
 		app.renderer.backgroundColor = 0xFFFFFF
+		app.stage.scale.set(GLOBAL.VIEW_ZOOM)
 		if (mapLayer === undefined) {
 			mapLayer = new PIXI.Container()
 			let mapFilter = new PIXI.filters.ColorMatrixFilter()
 			mapFilter.desaturate()
-			mapFilter.brightness(1.15, true)
-			mapFilter.contrast(-0.2, true)
+			mapFilter.brightness(1.4, true)
+			mapFilter.contrast(-0.35, true)
 			mapLayer.filters = [mapFilter]
 			app.stage.addChild(mapLayer)
 		}
@@ -148,8 +149,8 @@ function registerCallbacks () {
 			screenCenterX = window.innerWidth / 2 - GLOBAL.PLAYER_RADIUS
 			screenCenterY = window.innerHeight / 2 - GLOBAL.PLAYER_RADIUS
 			if (player !== undefined) {
-				player.x = screenCenterX
-				player.y = screenCenterY
+				player.x = screenCenterX / GLOBAL.VIEW_ZOOM
+				player.y = screenCenterY / GLOBAL.VIEW_ZOOM
 			}
 		}
 
@@ -265,6 +266,13 @@ function draw (delta) {
 			}
 		}
 	}
+
+	// Damage indicators
+	if (objects.di !== undefined) {
+		for (let id in objects.di) {
+			objects.di[id].tick()
+		}
+	}
 }
 
 /**
@@ -335,6 +343,20 @@ export function createPlayer (data) {
 
 		return newPlayer
 	}
+}
+
+/**
+ * Converts a world X coordinate into the zoomed stage coordinate centered on the player.
+ */
+export function worldToStageX (posX) {
+	return screenCenterX / GLOBAL.VIEW_ZOOM + posX - player.posX
+}
+
+/**
+ * Converts a world Y coordinate into the zoomed stage coordinate centered on the player.
+ */
+export function worldToStageY (posY) {
+	return screenCenterY / GLOBAL.VIEW_ZOOM + player.posY - posY
 }
 
 /**

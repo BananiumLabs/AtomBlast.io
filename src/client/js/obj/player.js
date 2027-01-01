@@ -30,9 +30,8 @@ export class Player extends GameObject {
 		this.height = GLOBAL.PLAYER_RADIUS * 2
 
 		if (id === socket.id) {
-			// console.log('this player');
-			this.x = screenCenterX
-			this.y = screenCenterY
+			this.x = screenCenterX / GLOBAL.VIEW_ZOOM
+			this.y = screenCenterY / GLOBAL.VIEW_ZOOM
 		}
 		else { // take this player off screen until it can be processed
 			this.hide()
@@ -81,12 +80,18 @@ export class Player extends GameObject {
 		this.textObjects.defensetext.text += this.shield
 		this.textObjects.defensetext.position.set(0, GLOBAL.PLAYER_RADIUS * 9 + 400)
 
-		// create text and assign color
+		// create text with a dark outline so it stays readable on the light grey map
 		for (let item in this.textObjects) {
-			// Add text
 			this.textObjects[item].style = new PIXI.TextStyle({
-				fill: '0x' + GLOBAL.TEAM_COLORS[teamColors[this.team]],
-				fontSize: 120
+				fontFamily: 'Aldrich, sans-serif',
+				fill: '#' + GLOBAL.TEAM_COLORS[teamColors[this.team] || 0],
+				fontSize: 80,
+				stroke: '#1e1638',
+				strokeThickness: 7,
+				dropShadow: true,
+				dropShadowColor: '#000000',
+				dropShadowAlpha: 0.35,
+				dropShadowDistance: 3
 			})
 			this.addChild(this.textObjects[item])
 		}

@@ -1,7 +1,7 @@
 import * as PIXI from 'pixi.js'
 import { TILES } from './tiles'
 import { GLOBAL } from '../global'
-import { mapLayer, player, screenCenterX, screenCenterY, spritesheet } from '../pixigame'
+import { mapLayer, player, spritesheet, worldToStageX, worldToStageY } from '../pixigame'
 /**
  * One Tile component of the map.
  */
@@ -29,7 +29,11 @@ export class MapTile extends PIXI.Sprite {
 			this.hpText = new PIXI.Text('HP: ' + GLOBAL[('MAX_' + TILES[name].type + '_HEALTH').toUpperCase()])
 			// Set style
 			this.hpText.style = new PIXI.TextStyle({
-				fontSize: 36
+				fontFamily: 'Aldrich, sans-serif',
+				fontSize: 28,
+				fill: '#241a48',
+				stroke: '#f4f4f8',
+				strokeThickness: 4
 			})
 			this.addChild(this.hpText)
 		}
@@ -42,8 +46,8 @@ export class MapTile extends PIXI.Sprite {
      */
 	tick () {
 		if (player !== undefined) {
-			this.x = screenCenterX + this.posX - player.posX
-			this.y = screenCenterY + player.posY - this.posY
+			this.x = worldToStageX(this.posX)
+			this.y = worldToStageY(this.posY)
 		}
 	}
 

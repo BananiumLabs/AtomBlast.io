@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js'
-import { app, spritesheet, player, screenCenterX, screenCenterY } from '../pixigame'
+import { app, spritesheet, player, worldToStageX, worldToStageY } from '../pixigame'
 /**
  * One Tile component of the map.
  */
@@ -23,8 +23,11 @@ export class DamageIndicator extends PIXI.Sprite {
 
 		// Set style
 		this.text.style = new PIXI.TextStyle({
-			fontSize: 25,
-			fill: '0xf44336'
+			fontFamily: 'Aldrich, sans-serif',
+			fontSize: 28,
+			fill: '#ff5252',
+			stroke: '#ffffff',
+			strokeThickness: 4
 		})
 
 		this.addChild(this.text)
@@ -36,8 +39,8 @@ export class DamageIndicator extends PIXI.Sprite {
      */
 	tick() {
 		if (player !== undefined) {
-			this.x = screenCenterX + this.posX - player.posX
-			this.y = screenCenterY + player.posY - this.posY
+			this.x = worldToStageX(this.posX)
+			this.y = worldToStageY(this.posY)
 		}
 	}
 }

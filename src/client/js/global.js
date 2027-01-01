@@ -103,6 +103,7 @@ export const GLOBAL = {
 
 	// Drawing
 	DRAW_RADIUS: 1200, // Radius around player in which to draw other objects
+	VIEW_ZOOM: 0.7, // Default zoom-out factor for a wider view of the arena
 	GRID_SPACING: 200, // space between each line on the grid
 	GRID_LINE_STROKE: 1,
 	FRAME_RATE: 60,

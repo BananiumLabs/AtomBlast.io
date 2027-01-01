@@ -386,8 +386,8 @@ function setupSocketInfo(chat) {
 		let effect = new PIXI.Sprite(spritesheet.textures['explosion.png'])
 		effect.anchor.set(0.5, 0.5)
 		effect.width = effect.height = radius * 2
-		effect.x = screenCenterX + data.posX - player.posX
-		effect.y = screenCenterY + player.posY - data.posY
+		effect.x = screenCenterX / GLOBAL.VIEW_ZOOM + data.posX - player.posX
+		effect.y = screenCenterY / GLOBAL.VIEW_ZOOM + player.posY - data.posY
 		app.stage.addChild(effect)
 		setTimeout(() => {
 			app.stage.removeChild(effect)
