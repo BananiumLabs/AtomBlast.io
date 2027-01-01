@@ -55,6 +55,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-worldToStageX">worldToStageX</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-worldToStageY">worldToStageY</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-beginConnection">beginConnection</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-disconnect">disconnect</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-cookieInputs">cookieInputs</a></span></span></li>
@@ -123,7 +125,7 @@
 <pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import * as PIXI from &apos;pixi.js&apos;
 import { TILES } from &apos;./tiles&apos;
 import { GLOBAL } from &apos;../global&apos;
-import { mapLayer, player, screenCenterX, screenCenterY, spritesheet } from &apos;../pixigame&apos;
+import { mapLayer, player, spritesheet, worldToStageX, worldToStageY } from &apos;../pixigame&apos;
 /**
  * One Tile component of the map.
  */
@@ -151,7 +153,11 @@ export class MapTile extends PIXI.Sprite {
 			this.hpText = new PIXI.Text(&apos;HP: &apos; + GLOBAL[(&apos;MAX_&apos; + TILES[name].type + &apos;_HEALTH&apos;).toUpperCase()])
 			// Set style
 			this.hpText.style = new PIXI.TextStyle({
-				fontSize: 36
+				fontFamily: &apos;Aldrich, sans-serif&apos;,
+				fontSize: 28,
+				fill: &apos;#241a48&apos;,
+				stroke: &apos;#f4f4f8&apos;,
+				strokeThickness: 4
 			})
 			this.addChild(this.hpText)
 		}
@@ -164,8 +170,8 @@ export class MapTile extends PIXI.Sprite {
      */
 	tick () {
 		if (player !== undefined) {
-			this.x = screenCenterX + this.posX - player.posX
-			this.y = screenCenterY + player.posY - this.posY
+			this.x = worldToStageX(this.posX)
+			this.y = worldToStageY(this.posY)
 		}
 	}
 

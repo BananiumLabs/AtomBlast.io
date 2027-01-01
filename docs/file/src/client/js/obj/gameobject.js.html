@@ -55,6 +55,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-worldToStageX">worldToStageX</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-worldToStageY">worldToStageY</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-beginConnection">beginConnection</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-disconnect">disconnect</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-cookieInputs">cookieInputs</a></span></span></li>
@@ -121,7 +123,7 @@
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/client/js/obj/gameobject.js</h1>
 <pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import * as PIXI from &apos;pixi.js&apos;
-import { app, screenCenterX, screenCenterY, player, spritesheet } from &apos;../pixigame&apos;
+import { app, player, spritesheet, worldToStageX, worldToStageY } from &apos;../pixigame&apos;
 import { GLOBAL } from &apos;../global&apos;
 import { MAP_LAYOUT } from &apos;./tiles&apos;
 
@@ -184,8 +186,8 @@ export class GameObject extends PIXI.Sprite {
      */
 	draw () {
 		if (player !== undefined &amp;&amp; !this.destroyed) {
-			this.x = screenCenterX + this.posX - player.posX
-			this.y = screenCenterY + player.posY - this.posY
+			this.x = worldToStageX(this.posX)
+			this.y = worldToStageY(this.posY)
 		}
 	}
 

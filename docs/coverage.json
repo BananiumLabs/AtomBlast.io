@@ -1,7 +1,7 @@
 {
-  "coverage": "50.71%",
-  "expectCount": 211,
-  "actualCount": 107,
+  "coverage": "51.17%",
+  "expectCount": 213,
+  "actualCount": 109,
   "files": {
     "src/client/js/app.js": {
       "expectCount": 29,
@@ -24,7 +24,7 @@
       "actualCount": 4,
       "undocumentLines": [
         5,
-        187
+        188
       ]
     },
     "src/client/js/lib/chat-client.js": {
@@ -97,8 +97,8 @@
         18,
         19,
         22,
-        39,
-        40
+        42,
+        43
       ]
     },
     "src/client/js/obj/gameobject.js": {
@@ -129,9 +129,9 @@
         24,
         25,
         29,
-        45,
-        46,
-        50
+        49,
+        50,
+        54
       ]
     },
     "src/client/js/obj/player.js": {
@@ -141,8 +141,9 @@
         7,
         29,
         30,
+        33,
         34,
-        35,
+        41,
         42,
         43,
         44,
@@ -153,12 +154,11 @@
         49,
         50,
         51,
-        52,
+        53,
         54,
         55,
-        56,
-        145,
-        157
+        150,
+        162
       ]
     },
     "src/client/js/obj/tiles.js": {
@@ -170,8 +170,8 @@
       ]
     },
     "src/client/js/pixigame.js": {
-      "expectCount": 22,
-      "actualCount": 16,
+      "expectCount": 24,
+      "actualCount": 18,
       "undocumentLines": [
         18,
         19,

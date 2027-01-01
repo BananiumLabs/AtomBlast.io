@@ -55,6 +55,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-setIngame">setIngame</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-showGameUI">showGameUI</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-startGame">startGame</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-worldToStageX">worldToStageX</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-worldToStageY">worldToStageY</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-beginConnection">beginConnection</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-disconnect">disconnect</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-cookieInputs">cookieInputs</a></span></span></li>
@@ -508,8 +510,8 @@ function setupSocketInfo(chat) {
 		let effect = new PIXI.Sprite(spritesheet.textures[&apos;explosion.png&apos;])
 		effect.anchor.set(0.5, 0.5)
 		effect.width = effect.height = radius * 2
-		effect.x = screenCenterX + data.posX - player.posX
-		effect.y = screenCenterY + player.posY - data.posY
+		effect.x = screenCenterX / GLOBAL.VIEW_ZOOM + data.posX - player.posX
+		effect.y = screenCenterY / GLOBAL.VIEW_ZOOM + player.posY - data.posY
 		app.stage.addChild(effect)
 		setTimeout(() =&gt; {
 			app.stage.removeChild(effect)
