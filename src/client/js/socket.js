@@ -35,6 +35,9 @@ export var objects = {
  */
 export var teamColors = {}
 
+// Last known atom counts for the local player, used to avoid replaying SFX on every sync
+let prevAtomCounts = {}
+
 /**
  * Attempts to connect to the server. Run on 'start game' press.
  *  - Manages connecting to main server vs. devserver
@@ -100,6 +103,7 @@ export function disconnect() {
 	for (let objType in objects) {
 		objects[objType] = {}
 	}
+	prevAtomCounts = {}
 }
 
 /**
@@ -163,7 +167,10 @@ function setupSocketObjectRetrieval() {
 
 								if (objRef.id === socket.id) {
 									for (let atom in objRef.atomList) {
-										updateAtomList(atom)
+										let count = objRef.atomList[atom]
+										let increased = prevAtomCounts[atom] !== undefined && count > prevAtomCounts[atom]
+										updateAtomList(atom, increased)
+										prevAtomCounts[atom] = count
 									}
 									let health = Math.max(0, Math.round(objRef.health))
 									document.getElementById('health-value').innerHTML = health

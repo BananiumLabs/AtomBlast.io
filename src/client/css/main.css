@@ -373,7 +373,7 @@ select:focus {
     align-items: flex-start;
     justify-content: center;
     gap: 2rem;
-    max-width: 86%;
+    max-width: 80%;
     margin: 0 auto;
 }
 
@@ -385,7 +385,7 @@ select:focus {
 }
 
 .menu-main {
-    flex: 0 0 52%;
+    flex: 0 0 40%;
 }
 
 #newsBox {
@@ -513,7 +513,7 @@ select:focus {
     position: absolute;
     top: 1.2rem;
     right: 1.2rem;
-    width: 13rem;
+    width: 10.5rem;
 }
 
 #atom-count-wrapper h3 {
@@ -657,7 +657,7 @@ select:focus {
     display: flex;
     flex-direction: column;
     padding: 0.65rem 0.9rem;
-    opacity: 0.3;
+    opacity: 0.45;
     transition: opacity 0.45s ease;
 }
 

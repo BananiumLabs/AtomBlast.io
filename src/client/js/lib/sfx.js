@@ -3,6 +3,8 @@
  */
 
 let audioContext = null
+let lastCollectSound = 0
+let lastHitSound = 0
 
 function getContext () {
 	if (audioContext === null) {
@@ -23,10 +25,11 @@ function getContext () {
  */
 export function playCollectSfx () {
 	let ctx = getContext()
-	if (ctx === null) {
+	if (ctx === null || ctx.currentTime - lastCollectSound < 0.15) {
 		return
 	}
 	let now = ctx.currentTime
+	lastCollectSound = now
 	let osc = ctx.createOscillator()
 	let gain = ctx.createGain()
 	osc.type = 'sine'
@@ -45,10 +48,11 @@ export function playCollectSfx () {
  */
 export function playHitSfx () {
 	let ctx = getContext()
-	if (ctx === null) {
+	if (ctx === null || ctx.currentTime - lastHitSound < 0.2) {
 		return
 	}
 	let now = ctx.currentTime
+	lastHitSound = now
 	let osc = ctx.createOscillator()
 	let gain = ctx.createGain()
 	osc.type = 'triangle'
