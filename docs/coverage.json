@@ -1,6 +1,6 @@
 {
-  "coverage": "51.44%",
-  "expectCount": 208,
+  "coverage": "50.71%",
+  "expectCount": 211,
   "actualCount": 107,
   "files": {
     "src/client/js/app.js": {
@@ -66,10 +66,12 @@
       ]
     },
     "src/client/js/lib/sfx.js": {
-      "expectCount": 4,
+      "expectCount": 6,
       "actualCount": 3,
       "undocumentLines": [
-        7
+        6,
+        7,
+        9
       ]
     },
     "src/client/js/obj/blueprints.js": {
@@ -180,12 +182,13 @@
       ]
     },
     "src/client/js/socket.js": {
-      "expectCount": 9,
+      "expectCount": 10,
       "actualCount": 6,
       "undocumentLines": [
         21,
         36,
-        399
+        39,
+        406
       ]
     },
     "src/server/server.js": {

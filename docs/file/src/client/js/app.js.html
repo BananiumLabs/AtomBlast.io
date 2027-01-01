@@ -602,8 +602,8 @@ window.onkeydown = (e) =&gt; {
  * Only updates the entry for the particular ID given.
  * @param {string} atomID The ID of the atom to update.
  */
-export function updateAtomList(atomID) {
-	if (atomID !== undefined) {
+export function updateAtomList(atomID, playSound) {
+	if (playSound === true) {
 		playCollectSfx()
 	}
 	let list = document.getElementById(&apos;atom-count&apos;)

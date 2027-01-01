@@ -1,1 +1,39 @@
-[]
+[
+  {
+    "name": "updateAtomList",
+    "filePath": "src/client/js/app.js",
+    "lines": [
+      {
+        "lineNumber": 477,
+        "line": "/**"
+      },
+      {
+        "lineNumber": 478,
+        "line": " * Updates the list of atoms that the player holds."
+      },
+      {
+        "lineNumber": 479,
+        "line": " * Only updates the entry for the particular ID given."
+      },
+      {
+        "lineNumber": 480,
+        "line": " * @param {string} atomID The ID of the atom to update."
+      },
+      {
+        "lineNumber": 481,
+        "line": " */"
+      },
+      {
+        "lineNumber": 482,
+        "line": "export function updateAtomList(atomID, playSound) {"
+      }
+    ],
+    "codeParams": [
+      "atomID",
+      "playSound"
+    ],
+    "docParams": [
+      "atomID"
+    ]
+  }
+]
