@@ -650,6 +650,7 @@ select:focus {
  * ********** */
 
 #chatbox {
+    position: absolute;
     width: 24rem;
     height: 34vh;
     bottom: 1.2rem;
